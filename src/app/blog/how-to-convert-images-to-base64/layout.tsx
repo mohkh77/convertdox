@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'How to Convert Images to Base64: Complete Developer Guide | ConvertDox',
+  title: 'How to Convert Images to Base64: Complete Developer Guide',
   description: 'When and how to convert images to Base64 — with HTML, CSS, JavaScript, and Python examples, plus the performance trade-offs you should know.',
   alternates: { canonical: 'https://convertdox.com/blog/how-to-convert-images-to-base64' },
   openGraph: {

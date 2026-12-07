@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Coin Flip & Dice Roller — Flip Coins Online | ConvertDox',
+  title: 'Free Coin Flip & Dice Roller — Flip Coins Online',
   description: 'Flip a coin or roll dice online. Free virtual coin flip and dice roller for any situation. Roll D6, D20 and custom dice. No signup needed.',
   keywords: 'coin flip, dice roller, virtual coin toss, flip a coin, online dice',
   openGraph: {

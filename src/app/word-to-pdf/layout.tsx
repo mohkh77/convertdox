@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Word to PDF — Convert DOCX to PDF Free | ConvertDox',
+  title: 'Word to PDF — Convert DOCX to PDF Free',
   description: 'Convert Word documents to PDF online. Preserve formatting and fonts. Free DOCX to PDF converter, no signup.',
   alternates: { canonical: 'https://convertdox.com/word-to-pdf' },
   openGraph: {

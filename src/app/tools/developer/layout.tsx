@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Developer Tools — JSON, Base64, UUID, Regex & More | ConvertDox',
+  title: 'Developer Tools — JSON, Base64, UUID, Regex & More',
   description: 'Free online developer tools: JSON formatter, Base64 encoder, URL encoder, CSV to JSON, UUID generator, JWT decoder, hash generator, XML formatter, YAML converter, regex tester, and more.',
   alternates: { canonical: 'https://convertdox.com/tools/developer' },
   openGraph: {

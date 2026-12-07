@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Text to Binary Converter — Free Online Tool | ConvertDox',
+  title: 'Text to Binary Converter — Free Online Tool',
   description: 'Convert text to binary code and binary back to text. Choose space-separated, no-spaces, or 0b-prefixed formats. Also shows ASCII codes and hex equivalents.',
   alternates: { canonical: 'https://convertdox.com/text-to-binary' },
   openGraph: {

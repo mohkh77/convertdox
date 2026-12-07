@@ -105,16 +105,6 @@ export default function PercentageCalculatorPage() {
           </div>
         )}
 
-        {/* FAQ */}
-        <div style={{ marginTop:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',marginBottom:'14px' }}>FAQ</h2>
-          {[{q:'How do I calculate 20% of a number?',a:'Multiply the number by 0.20. Example: 20% of 150 = 150 × 0.20 = 30. Or use the "% of Number" tab above.'},{q:'How do I find percentage change?',a:'Percentage change = ((New Value − Old Value) / Old Value) × 100. Use the "% Change" tab for instant results.'},{q:'What is percentage increase?',a:'Percentage increase = Original + (Original × Rate/100). Example: 200 increased by 25% = 200 + 50 = 250.'}].map((item,i)=>(
-            <details key={i} style={{ border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'14px 18px',marginBottom:'8px',background:'white' }}>
-              <summary style={{ fontWeight:700,fontSize:'14px',color:'#0F2A4A',cursor:'pointer',listStyle:'none',display:'flex',justifyContent:'space-between' }}>{item.q}<span style={{ color:'#E85D04',fontSize:'20px',fontWeight:300 }}>+</span></summary>
-              <p style={{ marginTop:'10px',fontSize:'14px',color:'#64748b',lineHeight:'1.7' }}>{item.a}</p>
-            </details>
-          ))}
-        </div>
       </div>
       <ToolPageSEO
         toolName="Percentage Calculator"

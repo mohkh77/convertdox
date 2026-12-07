@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import NavBar from '@/components/NavBar'
+import FileHandlingNote from '@/components/FileHandlingNote'
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -50,6 +51,7 @@ export default function CoverLetterGenerator() {
       </div>
 
       <div style={{ maxWidth:'860px', margin:'32px auto 0', padding:'0 24px 48px' }}>
+        <FileHandlingNote />
         <div style={{ background:'white', padding:'32px', borderRadius:'16px', boxShadow:'0 1px 3px rgba(0,0,0,0.05)' }}>
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'16px', marginBottom:'20px' }}>
             <div>

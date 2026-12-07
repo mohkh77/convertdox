@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Security Tools — Password Generator, PIN Generator & More | ConvertDox',
+  title: 'Security Tools — Password Generator, PIN Generator & More',
   description: 'Free online security tools: cryptographically secure password generator, password strength checker, PIN generator, and username generator.',
   alternates: { canonical: 'https://convertdox.com/tools/security' },
   openGraph: {

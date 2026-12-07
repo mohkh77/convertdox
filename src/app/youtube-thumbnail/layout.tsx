@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'YouTube Thumbnail Downloader — Free HD Thumbnails | ConvertDox',
+  title: 'YouTube Thumbnail Downloader — Free HD Thumbnails',
   description: 'Download YouTube video thumbnails in HD and maxres quality. Free YouTube thumbnail downloader, no signup.',
   alternates: { canonical: 'https://convertdox.com/youtube-thumbnail' },
   openGraph: {

@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { TOOL_COUNT_LABEL } from '@/lib/tools'
 
 
 // ─── Logo ────────────────────────────────────────────────────────────────────
@@ -140,7 +141,6 @@ const MEGA_MENU: MegaMenu = {
         { name: 'Invoice Generator', href: '/invoice-generator' },
         { name: 'Receipt Generator', href: '/receipt-generator' },
         { name: 'Purchase Order', href: '/purchase-order-generator' },
-        { name: 'Price Quote', href: '/price-quote-generator' },
         { name: 'Letterhead', href: '/letterhead-generator' },
       ]},
       { title: 'Career & Brand', tools: [
@@ -407,7 +407,7 @@ export default function NavBar() {
             <div ref={searchRef} className="cdx-search-w" style={{ position: 'relative' }}>
               <input
                 type="text"
-                placeholder="Search 200+ tools…"
+                placeholder={`Search ${TOOL_COUNT_LABEL} tools…`}
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 onFocus={() => setShowSearch(true)}

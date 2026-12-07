@@ -10,6 +10,7 @@
 */
 'use client'
 import { useState, useEffect } from 'react'
+import { SITE_FILE_HANDLING_SHORT } from '@/lib/file-handling'
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false)
@@ -52,7 +53,7 @@ export default function CookieBanner() {
                 <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'15px',fontWeight:700,color:'#0F2A4A' }}>We use cookies</span>
               </div>
               <p style={{ fontSize:'13px',color:'#64748b',margin:0,lineHeight:'1.5' }}>
-                We use cookies for analytics and personalised ads. Your uploaded files are never stored.{' '}
+                We use cookies for analytics and personalised ads. {SITE_FILE_HANDLING_SHORT}.{' '}
                 <a href="/legal#privacy" style={{ color:'#E85D04',fontWeight:600 }}>Privacy Policy</a>
               </p>
             </div>

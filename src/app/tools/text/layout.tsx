@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Text Tools — Word Counter, Case Converter, Lorem Ipsum & More | ConvertDox',
+  title: 'Text Tools — Word Counter, Case Converter, Lorem Ipsum & More',
   description: 'Free online text tools: word counter, character counter, text case converter, lorem ipsum generator, markdown editor, reverse text, remove duplicates, sort lines, find & replace, and more.',
   alternates: { canonical: 'https://convertdox.com/tools/text' },
   openGraph: {

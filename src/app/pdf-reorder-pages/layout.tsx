@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Reorder PDF Pages — Rearrange PDF Pages Free | ConvertDox',
+  title: 'Reorder PDF Pages — Rearrange PDF Pages Free',
   description: 'Reorder and rearrange pages in PDF files online. Drag and drop pages into any order. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-reorder-pages' },
   openGraph: {

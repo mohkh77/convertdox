@@ -1,7 +1,7 @@
 import LegalPage from '@/components/LegalPage'
 
 export const metadata = {
-  title: 'Copyright & DMCA Policy - ConvertDox',
+  title: 'Copyright & DMCA Policy',
   description: 'ConvertDox DMCA and copyright policy. How to submit takedown notices and report copyright infringement.',
   alternates: { canonical: 'https://convertdox.com/dmca' },
 }

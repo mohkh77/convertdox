@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -63,7 +64,7 @@ export default function WordToPdfPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -122,7 +123,7 @@ export default function WordToPdfPage() {
             { q:'Will my formatting be preserved?', a:'Standard formatting — fonts, headings, tables, images, and page breaks — is preserved. Complex macros and embedded objects may not render.' },
             { q:'How long does it take?', a:'Most files convert in under 30 seconds. Larger documents with many images may take up to 1 minute.' },
             { q:'Is there a file size limit?', a:'Yes, Word files up to 50 MB are supported.' },
-            { q:'Are my files kept private?', a:'Yes. Files are sent over HTTPS and auto-deleted from our servers within 1 hour.' },
+            { q:'Are my files kept private?', a:`Yes. Files are sent over HTTPS. ${FILE_HANDLING.server}` },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
               <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>

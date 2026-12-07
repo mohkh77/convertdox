@@ -1,9 +1,11 @@
 import Link from 'next/link'
 import NavBar from '@/components/NavBar'
+import { TOOL_COUNT_LABEL } from '@/lib/tools'
+import { SITE_FILE_HANDLING } from '@/lib/file-handling'
 
 export const metadata = {
-  title: 'About ConvertDox - Free Online Tools for Everyone',
-  description: 'ConvertDox provides 184+ free online tools for PDF conversion, image processing, AI writing, calculators, and more. Built for everyone, no signup required.',
+  title: { absolute: 'About ConvertDox - Free Online Tools for Everyone' },
+  description: `ConvertDox provides ${TOOL_COUNT_LABEL} free online tools for PDF conversion, image processing, AI writing, calculators, and more. Built for everyone, no signup required.`,
   alternates: { canonical: 'https://convertdox.com/about' },
   robots: { index: true, follow: true },
 }
@@ -40,7 +42,7 @@ export default function AboutPage() {
 
         {/* Stats */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '20px', marginBottom: '32px' }}>
-          <StatCard number="184+" label="Free Tools" />
+          <StatCard number={TOOL_COUNT_LABEL} label="Free Tools" />
           <StatCard number="100%" label="Free Forever" />
           <StatCard number="0" label="Files Stored" />
           <StatCard number="∞" label="Uses Per Day" />
@@ -80,7 +82,7 @@ export default function AboutPage() {
             <Feature icon="🆓" title="100% Free Forever"
               text="No hidden costs, no premium tiers, no credit card required. Every tool, free for everyone." />
             <Feature icon="🔒" title="Privacy First"
-              text="Your files are automatically deleted within 1 hour. We never store, sell, or share your data." />
+              text={`${SITE_FILE_HANDLING} We never sell your data.`} />
             <Feature icon="⚡" title="Lightning Fast"
               text="Most tools work instantly in your browser. Heavy processing happens on our optimized servers." />
             <Feature icon="📱" title="Works Everywhere"
@@ -101,7 +103,7 @@ export default function AboutPage() {
             ConvertDox started in 2026 as a frustration-driven project. After paying for multiple SaaS tools to do basic tasks — compressing PDFs, converting images, generating QR codes — we decided to build a single platform with everything for free.
           </p>
           <p style={{ fontSize: '16px', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
-            What started with a handful of utility tools has grown to <strong>184+ comprehensive tools</strong> across PDF, image, AI, document, calculator, and developer categories — all maintained as completely free with no usage limits.
+            What started with a handful of utility tools has grown to <strong>{TOOL_COUNT_LABEL} comprehensive tools</strong> across PDF, image, AI, document, calculator, and developer categories — all maintained as completely free with no usage limits.
           </p>
           <p style={{ fontSize: '16px', color: '#334155', lineHeight: 1.7, margin: 0 }}>
             We&apos;re constantly adding new tools based on user feedback. If you have a tool idea,{' '}

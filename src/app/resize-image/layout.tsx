@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Resize Image — Change Image Dimensions Free | ConvertDox',
+  title: 'Resize Image — Change Image Dimensions Free',
   description: 'Resize images online to any dimension. Maintain aspect ratio or set custom width and height. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/resize-image' },
   openGraph: {

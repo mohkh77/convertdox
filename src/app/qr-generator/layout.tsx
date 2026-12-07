@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free QR Code Generator — URL, WiFi, Email QR Codes | ConvertDox',
+  title: 'Free QR Code Generator — URL, WiFi, Email QR Codes',
   description: 'Generate QR codes for URLs, WiFi networks, email addresses and more. Free online QR code generator. Download as PNG instantly.',
   keywords: 'QR code generator, free QR code, URL QR code, WiFi QR code, QR generator',
   openGraph: {

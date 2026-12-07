@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Age Calculator — Exact Age, Zodiac & Birthday | ConvertDox',
+  title: 'Free Age Calculator — Exact Age, Zodiac & Birthday',
   description: 'Calculate your exact age in years, months, days, hours and minutes. Find your zodiac sign and next birthday countdown. Free, no signup.',
   keywords: 'age calculator, birthday calculator, zodiac sign calculator, how old am I',
   openGraph: {

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Fun & Decision Tools — Coin Flip, Magic 8 Ball, Random & More | ConvertDox',
+  title: 'Fun & Decision Tools — Coin Flip, Magic 8 Ball, Random & More',
   description: 'Free online fun tools: random number generator, coin flip, stopwatch, magic 8 ball, decision maker, team picker, emoji picker, yes/no picker, morse code, and ASCII art.',
   alternates: { canonical: 'https://convertdox.com/tools/fun' },
   openGraph: {

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'HTML to Markdown Converter — Free Online Tool | ConvertDox',
+  title: 'HTML to Markdown Converter — Free Online Tool',
   description: 'Convert HTML code to clean Markdown format online for free. Supports headings, bold, italic, links, images, lists, and code blocks.',
   alternates: { canonical: 'https://convertdox.com/html-to-markdown' },
   openGraph: {

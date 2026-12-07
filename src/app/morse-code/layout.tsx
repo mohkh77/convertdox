@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Morse Code Translator — Free Online Tool | ConvertDox',
+  title: 'Morse Code Translator — Free Online Tool',
   description: 'Translate text to Morse code and back. Play audio beeps, adjust speed, and view the full Morse reference chart. Free online Morse code converter.',
   alternates: { canonical: 'https://convertdox.com/morse-code' },
   openGraph: {

@@ -7,6 +7,7 @@ import PDFThumbnail from './PDFThumbnail'
 import ZoomPanel from './ZoomPanel'
 import SplitRangesPanel from './SplitRangesPanel'
 import EditorToolbar from './EditorToolbar'
+import { FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'], toolTitle, toolDescription, onComplete, backendUrl }: PDFEditorProps) {
   const [file, setFile] = useState<File | null>(null)
@@ -217,7 +218,7 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
           )}
 
           <div style={{ marginTop: '20px', display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            {[{ icon: '🔒', text: 'Files auto-deleted in 1 hour' }, { icon: '⚡', text: 'Fast processing' }, { icon: '🆓', text: '100% free, no signup' }].map(item => (
+            {[{ icon: '🔒', text: FILE_HANDLING_CHIP.server }, { icon: '⚡', text: 'Fast processing' }, { icon: '🆓', text: '100% free, no signup' }].map(item => (
               <span key={item.text} style={{ fontSize: '13px', color: '#64748b', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
                 {item.icon} {item.text}
               </span>

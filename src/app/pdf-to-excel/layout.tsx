@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'PDF to Excel — Convert PDF Tables to XLSX Free | ConvertDox',
+  title: 'PDF to Excel — Convert PDF Tables to XLSX Free',
   description: 'Convert PDF tables and data to editable Excel spreadsheets online. Extract data accurately. Free PDF to XLSX converter.',
   alternates: { canonical: 'https://convertdox.com/pdf-to-excel' },
   openGraph: {

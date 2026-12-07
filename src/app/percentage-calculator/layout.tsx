@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Percentage Calculator — 5 Types of % Calculations | ConvertDox',
+  title: 'Free Percentage Calculator — 5 Types of % Calculations',
   description: 'Calculate percentages instantly. Find what percentage, percentage of a number, increase/decrease, and more. Free online percentage calculator.',
   keywords: 'percentage calculator, percent calculator, percentage increase, percentage decrease',
   openGraph: {

@@ -1,5 +1,7 @@
 'use client'
 
+import { SITE_FILE_HANDLING } from '@/lib/file-handling'
+
 const FAQS = [
   {
     question: 'Are these tools really free?',
@@ -11,7 +13,7 @@ const FAQS = [
   },
   {
     question: 'Do you store my files?',
-    answer: 'No. Every uploaded file is automatically and permanently deleted within an hour of processing. Many tools process files in memory and delete them within seconds. We have no long-term storage of user files.'
+    answer: `No. ${SITE_FILE_HANDLING} We have no long-term storage of user files.`
   },
   {
     question: 'Is my data sold or shared?',

@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -75,7 +76,7 @@ export default function JpgToPdfPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -130,41 +131,17 @@ export default function JpgToPdfPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Convert Images to PDF</h2>
-          <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your images by clicking "Select Images" or dragging them into the area above.','Reorder images using the ↑ ↓ arrows — the order here determines page order in the PDF.','Click "Convert to PDF".','Your PDF downloads automatically with each image on its own page.'].map((s,i) => (
-              <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'Which image formats are supported?', a:'JPG, PNG, WebP, and BMP are all supported. Each image becomes one page in the PDF.' },
-            { q:'How many images can I add?', a:'Up to 20 images per conversion, each up to 20 MB.' },
-            { q:'Will image quality be preserved?', a:'Yes — images are embedded at their original resolution. No quality is lost during conversion.' },
-            { q:'Are my files safe?', a:'Yes. Files are sent over HTTPS and deleted from our server within 1 hour.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="JPG to PDF"
         whatIs="Converting JPG to PDF means turning one or more image files into a single PDF document. Images are great for individual photos, but when you need to send a set of pictures as one organized file — scanned receipts, photographed documents, a portfolio — a PDF is far more practical. A JPG to PDF converter combines your images into a clean, ordered document that's easy to share, print, and archive."
-        whatIsExtended="Beyond simple convenience, converting images to PDF solves real problems: PDFs keep pages in order, are universally viewable, and look professional. ConvertDox lets you combine multiple JPGs into one PDF with the pages in your chosen order. Your images are processed securely and deleted within minutes, and the output carries no watermark. The tool also handles PNG and other common image formats, not just JPG."
+        whatIsExtended={`Beyond simple convenience, converting images to PDF solves real problems: PDFs keep pages in order, are universally viewable, and look professional. ConvertDox lets you combine multiple JPGs into one PDF with the pages in your chosen order. Your images are processed securely, and the output carries no watermark. ${FILE_HANDLING.server} The tool also handles PNG and other common image formats, not just JPG.`}
         howToUse={[
           'Upload one or more image files by clicking the upload area or dragging them in',
           'Arrange the images into the order you want them to appear in the PDF',
           'Choose page options if available (orientation, margins)',
           'Click Convert to combine the images into a single PDF',
           'Download your PDF — ready to share, print, or store',
-          'Your uploaded images are automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Scanned Receipts', description: 'Combine photos of receipts into one PDF for expense reports, reimbursement, or tax records.' },
@@ -187,7 +164,7 @@ export default function JpgToPdfPage() {
           { question: 'Can I combine multiple images into one PDF?', answer: 'Yes. Upload several images and they\'ll be combined into a single PDF, one image per page, in the order you arrange them.' },
           { question: 'Does it work with PNG and other formats?', answer: 'Yes. The tool handles JPG, PNG, and other common image formats, not just JPG.' },
           { question: 'Will image quality be reduced?', answer: 'Your images are placed into the PDF at their original quality. The file size depends on the resolution of the images you upload.' },
-          { question: 'Are my images private?', answer: 'Yes. Your images are uploaded securely, converted, and automatically deleted from our servers within minutes. We never store or share them.' },
+          { question: 'Are my images private?', answer: `Yes. Your images are uploaded securely and converted. ${FILE_HANDLING.server} We never share them.` },
           { question: 'Can I choose the page order?', answer: 'Yes. Arrange the images into your preferred order before converting, and the PDF will follow that sequence.' },
         ]}
         relatedTools={[

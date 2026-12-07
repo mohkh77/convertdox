@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'About ConvertDox — Free Online Tools Platform',
+  title: { absolute: 'About ConvertDox — Free Online Tools Platform' },
   description: 'Learn about ConvertDox — the free online tools platform. 20+ tools live, no signup, no data stored. PDF, calculators, text tools and more.',
   keywords: 'about convertdox, free online tools, pdf tools, calculator tools',
   openGraph: {

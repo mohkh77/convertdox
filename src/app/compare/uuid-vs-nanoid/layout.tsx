@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'UUID vs NanoID: Which Should You Use? | ConvertDox',
+  title: 'UUID vs NanoID: Which Should You Use?',
   description: 'UUID v4 vs NanoID — length, performance, collision risk, and the practical reasons to choose one over the other in modern applications.',
   alternates: { canonical: 'https://convertdox.com/compare/uuid-vs-nanoid' },
   openGraph: {

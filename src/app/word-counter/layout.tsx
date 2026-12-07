@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Word Counter — Count Words & Characters | ConvertDox',
+  title: 'Free Word Counter — Count Words & Characters',
   description: 'Free online word counter. Count words, characters, sentences and estimate reading time. No signup required.',
   keywords: 'word counter, character count, reading time calculator, word frequency',
   openGraph: {

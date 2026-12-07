@@ -3,6 +3,7 @@ import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import FileAutoDeletedNotice from '@/components/FileAutoDeletedNotice'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp', 'image/bmp']
@@ -86,7 +87,7 @@ export default function ResizeImagePage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -226,33 +227,17 @@ export default function ResizeImagePage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'Will the aspect ratio be maintained?', a:'Yes — if you only set the width, height is calculated automatically. If you set both, the image will be resized to exactly those dimensions (may distort).' },
-            { q:'What formats are supported?', a:'JPG, PNG, WebP, and BMP. The output format matches the input.' },
-            { q:'Is there a file size limit?', a:'Yes, images up to 20 MB are supported.' },
-            { q:'Are my files kept private?', a:'Yes. Files are sent over HTTPS and deleted within 1 hour.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="Image Resizer"
         whatIs="Resizing an image means changing its dimensions — the width and height measured in pixels. This is different from compressing: resizing changes how big the image is, while compression changes how much space it takes up. You resize an image to fit a specific space: a profile picture that needs to be a certain size, a banner with exact dimensions, or a photo that's simply too large for where you want to use it."
-        whatIsExtended="Most images straight from a camera or phone are far larger than they need to be — often several thousand pixels wide. Resizing them down to the size you actually need makes them load faster and fit properly. ConvertDox lets you set exact dimensions or scale by percentage, with the option to keep the original proportions so the image doesn't look stretched. Files are processed securely and deleted within minutes, with no watermark."
+        whatIsExtended={`Most images straight from a camera or phone are far larger than they need to be — often several thousand pixels wide. Resizing them down to the size you actually need makes them load faster and fit properly. ConvertDox lets you set exact dimensions or scale by percentage, with the option to keep the original proportions so the image doesn't look stretched. Files are processed securely, with no watermark. ${FILE_HANDLING.server}`}
         howToUse={[
           'Upload the image you want to resize by clicking the upload area or dragging it in',
           'Enter the new width and height in pixels, or scale by a percentage',
           'Keep the "maintain aspect ratio" option on to avoid stretching the image',
           'Preview the new dimensions before applying',
           'Resize and download the new image, ready to use',
-          'Your original file is automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Profile Pictures', description: 'Resize a photo to the exact dimensions a platform requires for avatars or profile images.' },
@@ -275,7 +260,7 @@ export default function ResizeImagePage() {
           { question: 'What\'s the difference between resizing and compressing?', answer: 'Resizing changes the image dimensions (width and height in pixels). Compressing reduces the file size without necessarily changing dimensions. You can do both for the smallest, best-fitting image.' },
           { question: 'Will resizing reduce quality?', answer: 'Resizing down preserves quality well. Enlarging a small image beyond its original size can make it look blurry, since there\'s no extra detail to add.' },
           { question: 'Can I keep the proportions?', answer: 'Yes. Keep the "maintain aspect ratio" option enabled and the image scales proportionally without stretching.' },
-          { question: 'Are my images private?', answer: 'Yes. Your image is uploaded securely, resized, and automatically deleted from our servers within minutes. We never store or share your files.' },
+          { question: 'Are my images private?', answer: `Yes. Your image is uploaded securely and resized. ${FILE_HANDLING.server} We never share your files.` },
           { question: 'What formats can I resize?', answer: 'Common image formats including JPG, PNG, and WebP are supported.' },
         ]}
         relatedTools={[

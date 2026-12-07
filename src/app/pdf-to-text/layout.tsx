@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'PDF to Text — Extract Text from PDF Free | ConvertDox',
+  title: 'PDF to Text — Extract Text from PDF Free',
   description: 'Extract all text from PDF files online. Download as plain .txt file. Free PDF text extractor, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-to-text' },
   openGraph: {

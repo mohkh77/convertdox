@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { FILE_HANDLING } from '@/lib/file-handling'
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || ''
 
@@ -56,7 +57,7 @@ export default function DeleteFileNowButton({ sessionId, onDeleted }: { sessionI
         🗑️ {state === 'deleting' ? 'Deleting…' : state === 'error' ? 'Try again' : 'Delete my file now'}
       </button>
       <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '6px' }}>
-        Your file is held temporarily so you can keep editing, and auto-deletes within 1 hour. Delete it instantly above.
+        Your file is held temporarily so you can keep editing. {FILE_HANDLING.server} Delete it instantly above.
       </div>
     </div>
   )

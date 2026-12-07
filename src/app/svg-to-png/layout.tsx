@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'SVG to PNG — Convert SVG Vector to PNG Free | ConvertDox',
+  title: 'SVG to PNG — Convert SVG Vector to PNG Free',
   description: 'Convert SVG vector images to PNG format online. Set custom dimensions. Free SVG to PNG converter, no signup.',
   alternates: { canonical: 'https://convertdox.com/svg-to-png' },
   openGraph: {

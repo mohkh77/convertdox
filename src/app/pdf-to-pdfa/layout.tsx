@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'PDF to PDF/A — Convert to Archival PDF Format Free | ConvertDox',
+  title: 'PDF to PDF/A — Convert to Archival PDF Format Free',
   description: 'Convert PDF files to PDF/A archival format online. Ensure long-term document preservation. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-to-pdfa' },
   openGraph: {

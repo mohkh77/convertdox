@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Sign PDF — Add Signature to PDF Free | ConvertDox',
+  title: 'Sign PDF — Add Signature to PDF Free',
   description: 'Sign PDF documents online. Draw, type, or upload your signature. Free electronic signature tool, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-sign' },
   openGraph: {

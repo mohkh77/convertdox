@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
+import { FILE_HANDLING } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -143,7 +144,7 @@ export default function PDFPageCounterPage() {
         )}
 
         <div style={{ background: '#F0FDF4', border: '1.5px solid #BBF7D0', borderRadius: '12px', padding: '14px 16px', marginBottom: '40px', fontSize: '13px', color: '#166534' }}>
-          🔒 <strong>Privacy:</strong> Your PDF is sent to our server only to count pages — it is automatically deleted within 1 hour. No content is read or stored.
+          🔒 <strong>Privacy:</strong> Your PDF is sent to our server only to count pages. {FILE_HANDLING.server} No content is read.
         </div>
 
         <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1.5px solid #e2e8f0' }}>

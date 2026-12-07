@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Discount Calculator — Sale Price & Savings | ConvertDox',
+  title: 'Free Discount Calculator — Sale Price & Savings',
   description: 'Calculate sale price and savings instantly. Enter original price and discount percentage to find your final price. Free discount calculator.',
   keywords: 'discount calculator, sale price calculator, percent off calculator, savings calculator',
   openGraph: {

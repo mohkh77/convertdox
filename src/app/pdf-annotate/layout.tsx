@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Annotate PDF — Add Notes & Highlights to PDF Free | ConvertDox',
+  title: 'Annotate PDF — Add Notes & Highlights to PDF Free',
   description: 'Annotate PDF files with text notes, highlights, and drawings online. Free PDF annotation tool, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-annotate' },
   openGraph: {

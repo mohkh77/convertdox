@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Color Palette Generator — Free Online Tool | ConvertDox',
+  title: 'Color Palette Generator — Free Online Tool',
   description: 'Generate beautiful color palettes from any base color. 5 palette modes: monochromatic, analogous, complementary, triadic, tetradic. Export as CSS or JSON.',
   alternates: { canonical: 'https://convertdox.com/color-palette' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Tip Calculator — Split Bills & Calculate Tips | ConvertDox',
+  title: 'Free Tip Calculator — Split Bills & Calculate Tips',
   description: 'Calculate tips and split bills easily. Free online tip calculator — enter your bill, choose tip percentage, and split among friends. No signup.',
   keywords: 'tip calculator, bill splitter, restaurant tip, gratuity calculator',
   openGraph: {

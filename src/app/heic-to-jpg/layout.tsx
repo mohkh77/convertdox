@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'HEIC to JPG — Convert iPhone Photos Free | ConvertDox',
+  title: 'HEIC to JPG — Convert iPhone Photos Free',
   description: 'Convert HEIC and HEIF photos from iPhone to JPG format online. Works on any device. Free HEIC converter, no signup.',
   alternates: { canonical: 'https://convertdox.com/heic-to-jpg' },
   openGraph: {

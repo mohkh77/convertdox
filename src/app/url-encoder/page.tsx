@@ -6,7 +6,6 @@
 import { useState } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
-import RelatedTools from '@/components/RelatedTools'
 import ToolPageSEO from '@/components/ToolPageSEO'
 
 export default function URLEncoderPage() {
@@ -154,22 +153,7 @@ export default function URLEncoderPage() {
           </div>
         </div>
 
-        {/* FAQ */}
-        <div style={{ marginTop:'36px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',marginBottom:'14px' }}>FAQ</h2>
-          {[
-            { q:'What is URL encoding?', a:'URL encoding converts characters that are not allowed in URLs into a format that can be transmitted. For example, a space becomes %20.' },
-            { q:'When do I need to encode a URL?', a:'When passing data in query strings, when including special characters in URLs, or when working with APIs that require encoded parameters.' },
-            { q:'What is the difference between encodeURI and encodeURIComponent?', a:'encodeURIComponent encodes all special characters including /, ?, # and &. Use it for individual parameter values. encodeURI only encodes characters not allowed in a full URL.' },
-          ].map((item,i) => (
-            <details key={i} style={{ border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'14px 18px',marginBottom:'8px',background:'white' }}>
-              <summary style={{ fontWeight:700,fontSize:'14px',color:'#0F2A4A',cursor:'pointer',listStyle:'none',display:'flex',justifyContent:'space-between' }}>{item.q}<span style={{ color:'#E85D04',fontSize:'20px',fontWeight:300 }}>+</span></summary>
-              <p style={{ marginTop:'10px',fontSize:'14px',color:'#64748b',lineHeight:'1.7' }}>{item.a}</p>
-            </details>
-          ))}
-        </div>
       </div>
-      <RelatedTools currentPath="/url-encoder" />
       <ToolPageSEO
         toolName="URL Encoder & Decoder"
         whatIs="A URL encoder converts text into a format that's safe to use in a web address. URLs can only contain certain characters, so spaces, accented letters, and symbols like &, ?, and = must be converted into a special percent-encoded form (for example, a space becomes %20). A URL decoder reverses this, turning encoded strings back into readable text. This is essential whenever data is passed through a URL, such as in query strings and search parameters."

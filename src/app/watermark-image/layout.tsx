@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Watermark Image — Add Watermark to Photos Free | ConvertDox',
+  title: 'Watermark Image — Add Watermark to Photos Free',
   description: 'Add text or image watermarks to photos online. Protect your images from unauthorized use. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/watermark-image' },
   openGraph: {

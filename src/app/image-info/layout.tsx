@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Image Info — View Image Metadata & Properties Free | ConvertDox',
+  title: 'Image Info — View Image Metadata & Properties Free',
   description: 'View image metadata, dimensions, file size, EXIF data, and color profile online. Free image inspector.',
   alternates: { canonical: 'https://convertdox.com/image-info' },
   openGraph: {

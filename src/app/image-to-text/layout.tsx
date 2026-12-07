@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Image to Text (OCR) — Extract Text from Images Free | ConvertDox',
+  title: 'Image to Text (OCR) — Extract Text from Images Free',
   description: 'Extract text from images using OCR. Convert photos, screenshots, and scans to editable text. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/image-to-text' },
   openGraph: {

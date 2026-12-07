@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Background Remover — Remove Image Background Free | ConvertDox',
+  title: 'Background Remover — Remove Image Background Free',
   description: 'Remove backgrounds from images automatically online. Get a transparent PNG in seconds. Free, no signup required.',
   alternates: { canonical: 'https://convertdox.com/bg-remove' },
   openGraph: {

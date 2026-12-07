@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'HTML Entity Encoder — Free Online Tool | ConvertDox',
+  title: 'HTML Entity Encoder — Free Online Tool',
   description: 'Encode and decode HTML entities online for free. Convert special characters to HTML entities and back with a full reference table.',
   alternates: { canonical: 'https://convertdox.com/html-entities' },
   openGraph: {

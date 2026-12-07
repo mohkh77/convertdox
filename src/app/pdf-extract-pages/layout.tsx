@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Extract PDF Pages — Save Pages as New PDF Free | ConvertDox',
+  title: 'Extract PDF Pages — Save Pages as New PDF Free',
   description: 'Extract specific pages from PDF files and save as a new PDF. Free online page extractor, no signup required.',
   alternates: { canonical: 'https://convertdox.com/pdf-extract-pages' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'QR Code Reader — Scan & Decode QR Codes Free | ConvertDox',
+  title: 'QR Code Reader — Scan & Decode QR Codes Free',
   description: 'Read and decode QR codes from images online. Upload a photo to extract the QR code content. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/qr-reader' },
   openGraph: {

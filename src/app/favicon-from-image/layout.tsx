@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Favicon Generator — Create Favicon from Image Free | ConvertDox',
+  title: 'Favicon Generator — Create Favicon from Image Free',
   description: 'Create favicons for your website from any image online. Generate ICO and PNG favicon files. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/favicon-from-image' },
   openGraph: {

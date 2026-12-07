@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Add Page Numbers to PDF — Free Online Tool | ConvertDox',
+  title: 'Add Page Numbers to PDF — Free Online Tool',
   description: 'Add page numbers to PDF files online. Choose position, font, and style. Free PDF page numbering tool, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-page-numbers' },
   openGraph: {

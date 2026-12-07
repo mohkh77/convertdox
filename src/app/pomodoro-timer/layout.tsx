@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Pomodoro Timer — Free Online Tool | ConvertDox',
+  title: 'Pomodoro Timer — Free Online Tool',
   description: 'Free online Pomodoro timer with work, short break, and long break modes. Boost productivity with the proven 25-minute focus technique.',
   alternates: { canonical: 'https://convertdox.com/pomodoro-timer' },
   openGraph: {

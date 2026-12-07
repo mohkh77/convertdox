@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Online Markdown Editor — Live Preview | ConvertDox',
+  title: 'Free Online Markdown Editor — Live Preview',
   description: 'Write and preview Markdown live in your browser. Free online Markdown editor with real-time HTML preview. No signup needed.',
   keywords: 'markdown editor, markdown preview, online markdown, markdown to html',
   openGraph: {

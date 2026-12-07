@@ -1,7 +1,6 @@
 'use client'
 import { useState } from 'react'
 import NavBar from '@/components/NavBar'
-import RelatedTools from '@/components/RelatedTools'
 import TrustStrip from '@/components/TrustStrip'
 import ToolPageSEO from '@/components/ToolPageSEO'
 
@@ -180,7 +179,6 @@ export default function RegexTesterPage() {
           </div>
         )}
       </div>
-      <RelatedTools currentPath="/regex-tester" />
       <ToolPageSEO
         toolName="Regex Tester"
         whatIs="A regex tester lets you build and test regular expressions against sample text in real time. A regular expression (regex) is a pattern used to search, match, and manipulate text — finding email addresses in a document, validating a phone number format, or extracting specific data from a string. Because regex syntax is notoriously tricky, a tester that highlights matches as you type is invaluable for getting a pattern right before using it in your code."

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Fuel Cost Calculator — Free Online Tool | ConvertDox',
+  title: 'Fuel Cost Calculator — Free Online Tool',
   description: 'Estimate trip fuel cost based on distance, efficiency, fuel price, and passengers. MPG and L/100km supported. Free, in-browser.',
   alternates: { canonical: 'https://convertdox.com/fuel-cost' },
   openGraph: {

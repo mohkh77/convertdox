@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Hash Generator — Free Online Tool | ConvertDox',
+  title: 'Hash Generator — Free Online Tool',
   description: 'Generate MD5, SHA-1, SHA-256, and SHA-512 hashes from any text instantly. Free online cryptographic hash generator tool.',
   alternates: { canonical: 'https://convertdox.com/hash-generator' },
   openGraph: {

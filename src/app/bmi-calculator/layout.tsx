@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free BMI Calculator — Body Mass Index Metric & Imperial | ConvertDox',
+  title: 'Free BMI Calculator — Body Mass Index Metric & Imperial',
   description: 'Calculate your body mass index (BMI) instantly. Supports metric and imperial units. Free BMI calculator with health category information.',
   keywords: 'BMI calculator, body mass index, healthy weight, overweight calculator',
   openGraph: {

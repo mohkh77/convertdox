@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Text Case Converter — UPPER, lower, Title Case | ConvertDox',
+  title: 'Free Text Case Converter — UPPER, lower, Title Case',
   description: 'Convert text to uppercase, lowercase, title case, camelCase, snake_case and more. Free online text case converter tool.',
   keywords: 'text case converter, uppercase, lowercase, title case, camelCase, snake_case',
   openGraph: {

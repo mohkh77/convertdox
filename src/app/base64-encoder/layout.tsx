@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Base64 Encoder & Decoder — Encode & Decode Online | ConvertDox',
+  title: 'Free Base64 Encoder & Decoder — Encode & Decode Online',
   description: 'Encode text to Base64 or decode Base64 strings online. Free Base64 encoder/decoder tool for developers. No signup required.',
   keywords: 'base64 encoder, base64 decoder, base64 converter, encode decode base64',
   openGraph: {

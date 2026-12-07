@@ -1,5 +1,7 @@
 'use client'
 
+import { SITE_FILE_HANDLING } from '@/lib/file-handling'
+
 export default function HomeApproach() {
   return (
     <section style={{
@@ -55,8 +57,7 @@ export default function HomeApproach() {
               color: '#475569',
               margin: 0
             }}>
-              Every uploaded file is permanently deleted within an hour, often
-              within minutes. There&apos;s no archive of your data.
+              {SITE_FILE_HANDLING} There&apos;s no archive of your data.
             </p>
           </div>
 

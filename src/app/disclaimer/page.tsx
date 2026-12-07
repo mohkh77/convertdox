@@ -1,7 +1,7 @@
 import LegalPage from '@/components/LegalPage'
 
 export const metadata = {
-  title: 'Disclaimer - ConvertDox',
+  title: 'Disclaimer',
   description: 'Important disclaimers for using ConvertDox tools.',
 }
 

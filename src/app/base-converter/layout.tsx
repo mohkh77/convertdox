@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Number Base Converter — Free Online Tool | ConvertDox',
+  title: 'Number Base Converter — Free Online Tool',
   description: 'Convert numbers between any bases: binary, octal, decimal, hexadecimal, base 32, base 36. Real-time multi-base conversion with copy buttons.',
   alternates: { canonical: 'https://convertdox.com/base-converter' },
   openGraph: {

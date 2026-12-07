@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Number to Words Converter — Free Online Tool | ConvertDox',
+  title: 'Number to Words Converter — Free Online Tool',
   description: 'Convert any number to written English words instantly. Supports US and UK English, title case, and numbers up to billions. Free, no signup.',
   keywords: 'number to words, number converter, spell number, number in words',
   openGraph: { title: 'Number to Words Converter | ConvertDox', description: 'Convert numbers to English words instantly.', url: 'https://convertdox.com/number-to-words', siteName: 'ConvertDox', type: 'website' },

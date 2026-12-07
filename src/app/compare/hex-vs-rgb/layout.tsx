@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'HEX vs RGB Colors: When to Use Each | ConvertDox',
+  title: 'HEX vs RGB Colors: When to Use Each',
   description: 'HEX vs RGB colours compared — what each format actually represents, when to use each, and how the alpha-channel variants (HEXA, RGBA) fit in.',
   alternates: { canonical: 'https://convertdox.com/compare/hex-vs-rgb' },
   openGraph: {

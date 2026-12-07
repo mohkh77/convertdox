@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Investment Calculator — Free Online Tool | ConvertDox',
+  title: 'Investment Calculator — Free Online Tool',
   description: 'Project the future value of your investments with compound interest, monthly contributions, and adjustable return rates. Free, in-browser.',
   alternates: { canonical: 'https://convertdox.com/investment-calculator' },
   openGraph: {

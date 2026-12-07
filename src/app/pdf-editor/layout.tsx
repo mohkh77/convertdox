@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import { FILE_HANDLING } from '@/lib/file-handling'
 
 export const metadata: Metadata = {
-  title: 'Free PDF Editor — Rotate, Reorder & Delete Pages | ConvertDox',
-  description: 'Edit your PDF pages online for free — rotate, reorder, and delete pages with no signup required. Files auto-deleted within 1 hour. No watermarks.',
+  title: 'Free PDF Editor — Rotate, Reorder & Delete Pages',
+  description: `Edit your PDF pages online for free — rotate, reorder, and delete pages with no signup required. ${FILE_HANDLING.server} No watermarks.`,
   alternates: { canonical: 'https://convertdox.com/pdf-editor' },
   openGraph: {
     title: 'Free PDF Editor | ConvertDox',

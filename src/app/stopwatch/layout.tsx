@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Online Stopwatch & Countdown Timer | ConvertDox',
+  title: 'Free Online Stopwatch & Countdown Timer',
   description: 'Free online stopwatch and countdown timer. Lap timer, pause, reset. Works in your browser with no installation. No signup required.',
   keywords: 'stopwatch, countdown timer, online timer, lap timer, free stopwatch',
   openGraph: {

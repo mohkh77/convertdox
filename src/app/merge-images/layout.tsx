@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Merge Images — Combine Images Online Free | ConvertDox',
+  title: 'Merge Images — Combine Images Online Free',
   description: 'Combine multiple images into one. Stack vertically or place side by side horizontally. Free online image merger, no signup required.',
   alternates: { canonical: 'https://convertdox.com/merge-images' },
   openGraph: {

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import NavBar from '@/components/NavBar'
 
 export const metadata = {
-  title: 'About ConvertDox - Free Online Tools for Everyone',
+  title: { absolute: 'About ConvertDox - Free Online Tools for Everyone' },
   description: 'ConvertDox provides 184+ free online tools for PDF conversion, image processing, AI writing, calculators, and more. Built for everyone, no signup required.',
   alternates: { canonical: 'https://convertdox.com/about' },
   robots: { index: true, follow: true },

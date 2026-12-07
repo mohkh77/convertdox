@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free URL Encoder & Decoder — Encode URLs Online | ConvertDox',
+  title: 'Free URL Encoder & Decoder — Encode URLs Online',
   description: 'Encode or decode URL strings online. Free URL encoder/decoder tool for developers. Handle special characters and percent encoding instantly.',
   keywords: 'url encoder, url decoder, percent encoding, url encode decode, url escape',
   openGraph: {

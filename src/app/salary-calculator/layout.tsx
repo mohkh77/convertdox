@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Salary Calculator — Free Online Tool | ConvertDox',
+  title: 'Salary Calculator — Free Online Tool',
   description: 'Convert hourly to annual salary and vice versa. See your pay broken down as hourly, daily, weekly, bi-weekly, monthly, and yearly rates.',
   alternates: { canonical: 'https://convertdox.com/salary-calculator' },
   openGraph: {

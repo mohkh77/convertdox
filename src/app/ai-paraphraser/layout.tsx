@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'AI Paraphraser — Free Online Paraphrasing Tool | ConvertDox',
+  title: 'AI Paraphraser — Free Online Paraphrasing Tool',
   description: 'Rewrite text in formal, casual, creative, or academic style with AI. Free paraphraser, no signup. Avoid plagiarism naturally.',
   alternates: { canonical: 'https://convertdox.com/ai-paraphraser' },
   openGraph: {

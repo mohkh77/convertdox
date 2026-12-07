@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Add Background to Image — Free Online Tool | ConvertDox',
+  title: 'Add Background to Image — Free Online Tool',
   description: 'Add a color or gradient background to transparent PNG images online. Free background adder, no signup.',
   alternates: { canonical: 'https://convertdox.com/add-image-background' },
   openGraph: {

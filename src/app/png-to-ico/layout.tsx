@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'PNG to ICO — Convert PNG to Icon Free | ConvertDox',
+  title: 'PNG to ICO — Convert PNG to Icon Free',
   description: 'Convert PNG images to ICO icon files for websites and applications. Free PNG to ICO converter, no signup.',
   alternates: { canonical: 'https://convertdox.com/png-to-ico' },
   openGraph: {

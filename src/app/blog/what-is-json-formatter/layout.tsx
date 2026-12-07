@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'What Is a JSON Formatter? Complete Developer Guide (2026) | ConvertDox',
+  title: 'What Is a JSON Formatter? Complete Developer Guide (2026)',
   description: 'Learn what JSON formatters do, the most common JSON validation errors, before/after examples, and how to format any payload in seconds.',
   alternates: { canonical: 'https://convertdox.com/blog/what-is-json-formatter' },
   openGraph: {

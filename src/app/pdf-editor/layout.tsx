@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Free PDF Editor — Rotate, Reorder & Delete Pages | ConvertDox',
+  title: 'Free PDF Editor — Rotate, Reorder & Delete Pages',
   description: 'Edit your PDF pages online for free — rotate, reorder, and delete pages with no signup required. Files auto-deleted within 1 hour. No watermarks.',
   alternates: { canonical: 'https://convertdox.com/pdf-editor' },
   openGraph: {

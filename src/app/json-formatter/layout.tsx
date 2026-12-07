@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free JSON Formatter & Validator — Minify & Beautify JSON | ConvertDox',
+  title: 'Free JSON Formatter & Validator — Minify & Beautify JSON',
   description: 'Format, validate and minify JSON online. Free JSON formatter and beautifier for developers. Syntax highlighting and error detection.',
   keywords: 'json formatter, json validator, json beautifier, json minifier, json viewer',
   openGraph: {

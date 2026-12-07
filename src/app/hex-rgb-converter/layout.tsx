@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free HEX to RGB Converter — Colour Code Converter | ConvertDox',
+  title: 'Free HEX to RGB Converter — Colour Code Converter',
   description: 'Convert HEX colour codes to RGB, HSL, and more. Free online colour converter for designers and developers. No signup required.',
   keywords: 'hex to rgb, rgb to hex, colour converter, color code converter, hex colour',
   openGraph: {

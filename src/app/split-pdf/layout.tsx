@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Split PDF - Visual Page Editor | ConvertDox',
+  title: 'Split PDF - Visual Page Editor',
   description: 'Split PDF files into multiple PDFs visually. Select page ranges, rotate pages, preview thumbnails, and download as ZIP. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/split-pdf' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Convert Image Format — JPG PNG WebP AVIF Free | ConvertDox',
+  title: 'Convert Image Format — JPG PNG WebP AVIF Free',
   description: 'Convert images between JPG, PNG, WebP, AVIF, BMP, and GIF formats online. Free image format converter.',
   alternates: { canonical: 'https://convertdox.com/image-convert' },
   openGraph: {

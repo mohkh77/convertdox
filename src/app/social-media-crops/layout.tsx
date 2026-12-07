@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Social Media Image Resizer — All Platforms Free | ConvertDox',
+  title: 'Social Media Image Resizer — All Platforms Free',
   description: 'Resize images for Twitter, Facebook, Instagram, LinkedIn, and more. All social media sizes in one free tool.',
   alternates: { canonical: 'https://convertdox.com/social-media-crops' },
   openGraph: {

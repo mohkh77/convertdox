@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Slug Generator — Free Online Tool | ConvertDox',
+  title: 'Slug Generator — Free Online Tool',
   description: 'Convert any text or title to a URL-friendly slug instantly. Choose hyphen or underscore separator with real-time preview.',
   alternates: { canonical: 'https://convertdox.com/slug-generator' },
   openGraph: {

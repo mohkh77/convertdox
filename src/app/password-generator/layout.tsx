@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Password Generator — Cryptographically Secure | ConvertDox',
+  title: 'Free Password Generator — Cryptographically Secure',
   description: 'Generate strong, cryptographically secure passwords instantly. Customise length, characters, symbols. Free password generator, no signup.',
   keywords: 'password generator, secure password, strong password, random password generator',
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Water Intake Calculator — Free Online Tool | ConvertDox',
+  title: 'Water Intake Calculator — Free Online Tool',
   description: 'Calculate your optimal daily water intake based on weight, activity level, climate, pregnancy and breastfeeding status. Free, in-browser.',
   alternates: { canonical: 'https://convertdox.com/water-intake' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free CSS Gradient Generator — Build Beautiful Gradients | ConvertDox',
+  title: 'Free CSS Gradient Generator — Build Beautiful Gradients',
   description: 'Create beautiful CSS gradients visually. Customise colours, direction and angle. Copy CSS code instantly. Free CSS gradient generator.',
   keywords: 'css gradient generator, linear gradient, radial gradient, gradient maker, css background',
   openGraph: {

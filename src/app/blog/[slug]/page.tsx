@@ -16,9 +16,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  if (!post) return { title: 'Not Found | ConvertDox' }
+  if (!post) return { title: 'Not Found' }
   return {
-    title: `${post.title} | ConvertDox Blog`,
+    // absolute: the root layout's '%s | ConvertDox' template would otherwise repeat the brand.
+    title: { absolute: `${post.title} | ConvertDox Blog` },
     description: post.description,
     alternates: { canonical: `https://convertdox.com/blog/${slug}` },
     openGraph: {

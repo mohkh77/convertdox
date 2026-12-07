@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Binary to Decimal Converter — Free Online Tool | ConvertDox',
+  title: 'Binary to Decimal Converter — Free Online Tool',
   description: 'Convert between binary, decimal, hexadecimal, and octal numbers instantly. Bidirectional converter with validation and quick examples for common values.',
   alternates: { canonical: 'https://convertdox.com/binary-decimal' },
   openGraph: {

@@ -1,7 +1,7 @@
 import LegalPage from '@/components/LegalPage'
 
 export const metadata = {
-  title: 'Terms of Service - ConvertDox',
+  title: 'Terms of Service',
   description: 'Terms and conditions for using ConvertDox free online tools platform.',
 }
 

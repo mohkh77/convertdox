@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Timestamp Converter — Free Online Tool | ConvertDox',
+  title: 'Timestamp Converter — Free Online Tool',
   description: 'Convert Unix timestamps to human-readable dates and back. Supports ISO 8601, RFC 2822, relative time, week number, and timezone selection.',
   alternates: { canonical: 'https://convertdox.com/timestamp-converter' },
   openGraph: {

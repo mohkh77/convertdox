@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Calorie Calculator — Free Online Tool | ConvertDox',
+  title: 'Calorie Calculator — Free Online Tool',
   description: 'Calculate your BMR and daily calorie needs using the Mifflin-St Jeor formula. Get TDEE, weight loss, and weight gain calorie targets.',
   alternates: { canonical: 'https://convertdox.com/calorie-calculator' },
   openGraph: {

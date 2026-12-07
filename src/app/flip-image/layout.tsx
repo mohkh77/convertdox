@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Flip Image — Mirror Photos Online Free | ConvertDox',
+  title: 'Flip Image — Mirror Photos Online Free',
   description: 'Flip images horizontally or vertically online. Mirror photos in one click. Free image flipper, no signup.',
   alternates: { canonical: 'https://convertdox.com/flip-image' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Retirement Calculator — Free Online Tool | ConvertDox',
+  title: 'Retirement Calculator — Free Online Tool',
   description: 'Project your retirement nest egg and check if you are on track. Includes employer match, expected return, and 4% withdrawal rule.',
   alternates: { canonical: 'https://convertdox.com/retirement-calculator' },
   openGraph: {

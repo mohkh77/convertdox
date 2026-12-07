@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'XML Formatter — Free Online Tool | ConvertDox',
+  title: 'XML Formatter — Free Online Tool',
   description: 'Format, validate, and minify XML code online. Pretty-print XML with 2-space indentation and validate for syntax errors instantly.',
   alternates: { canonical: 'https://convertdox.com/xml-formatter' },
   openGraph: {

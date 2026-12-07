@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Sentence Counter — Free Online Tool | ConvertDox',
+  title: 'Sentence Counter — Free Online Tool',
   description: 'Count sentences, calculate Flesch reading ease and grade level, and analyse your writing at the sentence level. Free, in-browser.',
   alternates: { canonical: 'https://convertdox.com/sentence-counter' },
   openGraph: {

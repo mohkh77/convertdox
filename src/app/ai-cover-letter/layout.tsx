@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'AI Cover Letter Generator — Free Professional Letters | ConvertDox',
+  title: 'AI Cover Letter Generator — Free Professional Letters',
   description: 'Generate professional cover letters in seconds with AI. Enter job title and skills, get a polished letter. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/ai-cover-letter' },
   openGraph: {

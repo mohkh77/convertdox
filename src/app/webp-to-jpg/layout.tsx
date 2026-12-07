@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'WebP to JPG — Convert WebP Images Free | ConvertDox',
+  title: 'WebP to JPG — Convert WebP Images Free',
   description: 'Convert WebP images to JPG format online. Download as standard JPG. Free WebP to JPG converter, no signup.',
   alternates: { canonical: 'https://convertdox.com/webp-to-jpg' },
   openGraph: {

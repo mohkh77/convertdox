@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Anagram Generator — Free Online Tool | ConvertDox',
+  title: 'Anagram Generator — Free Online Tool',
   description: 'Generate all possible letter rearrangements from any word or phrase. Filter to real English words. Free, browser-based, no signup.',
   alternates: { canonical: 'https://convertdox.com/anagram-generator' },
   openGraph: {

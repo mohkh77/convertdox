@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Reverse Text — Free Online Tool | ConvertDox',
+  title: 'Reverse Text — Free Online Tool',
   description: 'Reverse characters, reverse words, reverse lines, flip text upside down, or mirror text instantly. Free online text reversal tool with 5 modes.',
   alternates: { canonical: 'https://convertdox.com/reverse-text' },
   openGraph: {

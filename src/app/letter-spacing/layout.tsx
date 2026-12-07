@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Letter Spacing Generator — Free Online Tool | ConvertDox',
+  title: 'Letter Spacing Generator — Free Online Tool',
   description: 'Add spaces, dots, dashes, or underscores between letters. Perfect for social media bios and design accents. Free, in-browser.',
   alternates: { canonical: 'https://convertdox.com/letter-spacing' },
   openGraph: {

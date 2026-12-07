@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Unit Converter — Length, Weight, Temperature & More | ConvertDox',
+  title: 'Free Unit Converter — Length, Weight, Temperature & More',
   description: 'Convert between units of length, weight, temperature, volume and more. Free online unit converter. No signup required.',
   keywords: 'unit converter, length converter, weight converter, temperature converter, metric imperial',
   openGraph: {

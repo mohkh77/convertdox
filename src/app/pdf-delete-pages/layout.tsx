@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Delete PDF Pages — Remove Pages from PDF Free | ConvertDox',
+  title: 'Delete PDF Pages — Remove Pages from PDF Free',
   description: 'Delete or remove specific pages from PDF files online. Select pages to remove and download. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-delete-pages' },
   openGraph: {

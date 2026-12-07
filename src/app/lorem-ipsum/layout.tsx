@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Free Lorem Ipsum Generator — Placeholder Text | ConvertDox',
+  title: 'Free Lorem Ipsum Generator — Placeholder Text',
   description: 'Generate lorem ipsum placeholder text for your designs and mockups. Choose paragraphs, sentences or words. Free, no signup.',
   keywords: 'lorem ipsum generator, placeholder text, dummy text, filler text',
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Compress PDF — Reduce PDF File Size Free | ConvertDox',
+  title: 'Compress PDF — Reduce PDF File Size Free',
   description: 'Compress PDF files online for free. Reduce file size without losing quality. Fast, secure, no installation required.',
   alternates: { canonical: 'https://convertdox.com/compress-pdf' },
   openGraph: {

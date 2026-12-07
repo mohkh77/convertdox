@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Batch Image Converter — Convert Multiple Images Free | ConvertDox',
+  title: 'Batch Image Converter — Convert Multiple Images Free',
   description: 'Convert multiple images to JPG, PNG, or WebP at once. Free batch image format converter, no signup.',
   alternates: { canonical: 'https://convertdox.com/convert-images-batch' },
   openGraph: {

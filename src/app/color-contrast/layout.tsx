@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Color Contrast Checker — Free Online Tool | ConvertDox',
+  title: 'Color Contrast Checker — Free Online Tool',
   description: 'Check foreground/background color contrast against WCAG AA and AAA accessibility standards. Live text preview. Free, in-browser.',
   alternates: { canonical: 'https://convertdox.com/color-contrast' },
   openGraph: {

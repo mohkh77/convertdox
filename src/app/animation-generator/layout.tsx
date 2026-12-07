@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'CSS Animation Generator — Free Online Tool | ConvertDox',
+  title: 'CSS Animation Generator — Free Online Tool',
   description: 'Build CSS keyframe animations visually with full control over transforms, timing, and easing. Live preview and copyable code.',
   alternates: { canonical: 'https://convertdox.com/animation-generator' },
   openGraph: {

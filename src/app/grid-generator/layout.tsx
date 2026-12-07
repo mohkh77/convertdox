@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'CSS Grid Generator — Free Online Tool | ConvertDox',
+  title: 'CSS Grid Generator — Free Online Tool',
   description: 'Build CSS Grid layouts visually with column and row controls and live preview. Copy generated CSS. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/grid-generator' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Merge PDF — Combine PDF Files Online Free | ConvertDox',
+  title: 'Merge PDF — Combine PDF Files Online Free',
   description: 'Combine multiple PDF files into one document online. Free PDF merger, no signup, drag and drop. Fast and secure.',
   alternates: { canonical: 'https://convertdox.com/merge-pdf' },
   openGraph: {

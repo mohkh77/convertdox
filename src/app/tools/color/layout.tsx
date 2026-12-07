@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Color Tools — HEX RGB, CSS Gradient, Color Palette & More | ConvertDox',
+  title: 'Color Tools — HEX RGB, CSS Gradient, Color Palette & More',
   description: 'Free online color tools: HEX to RGB converter, CSS gradient generator, color palette creator, box shadow generator, border radius tool, and color blindness simulator.',
   alternates: { canonical: 'https://convertdox.com/tools/color' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'PDF Header & Footer — Add to PDF Free | ConvertDox',
+  title: 'PDF Header & Footer — Add to PDF Free',
   description: 'Add custom headers and footers to PDF documents online. Choose text, font, and position. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-header-footer' },
   openGraph: {

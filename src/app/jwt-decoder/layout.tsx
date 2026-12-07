@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'JWT Decoder — Free Online Tool | ConvertDox',
+  title: 'JWT Decoder — Free Online Tool',
   description: 'Decode and inspect JSON Web Tokens (JWT) instantly. View header, payload, and signature with syntax highlighting and expiry status.',
   alternates: { canonical: 'https://convertdox.com/jwt-decoder' },
   openGraph: {

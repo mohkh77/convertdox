@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'YAML to JSON Converter — Free Online Tool | ConvertDox',
+  title: 'YAML to JSON Converter — Free Online Tool',
   description: 'Convert YAML to JSON and JSON to YAML online for free. Bidirectional conversion with error detection and formatted output.',
   alternates: { canonical: 'https://convertdox.com/yaml-to-json' },
   openGraph: {

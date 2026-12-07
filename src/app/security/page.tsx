@@ -1,7 +1,7 @@
 import LegalPage from '@/components/LegalPage'
 
 export const metadata = {
-  title: 'File Security & Auto-Delete Policy - ConvertDox',
+  title: 'File Security & Auto-Delete Policy',
   description: 'How ConvertDox secures your files: HTTPS encryption, isolated processing, and automatic deletion after conversion. Files are never permanently stored.',
   alternates: { canonical: 'https://convertdox.com/security' },
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'All Free Online Tools - 184+ Tools Directory | ConvertDox',
+  title: 'All Free Online Tools - 184+ Tools Directory',
   description: 'Complete directory of 184+ free online tools. PDF tools, image converters, AI writing assistants, calculators, document generators, developer utilities. No signup required.',
   keywords: 'free online tools, online tools directory, free tools list, web tools, online utilities, free converter tools',
   alternates: { canonical: 'https://convertdox.com/all-tools' },

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Password Strength Checker — Free Online Tool | ConvertDox',
+  title: 'Password Strength Checker — Free Online Tool',
   description: 'Check password strength instantly. See score, crack time estimate, checklist of security criteria, and tips to improve. 100% private — no data sent.',
   alternates: { canonical: 'https://convertdox.com/password-strength' },
   openGraph: {

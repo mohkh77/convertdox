@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'EXIF Stripper — Remove Image Metadata Free | ConvertDox',
+  title: 'EXIF Stripper — Remove Image Metadata Free',
   description: 'Remove EXIF metadata, GPS location, and personal data from photos. Protect your privacy online. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/exif-stripper' },
   openGraph: {

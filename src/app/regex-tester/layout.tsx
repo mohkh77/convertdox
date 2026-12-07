@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Regex Tester — Free Online Tool | ConvertDox',
+  title: 'Regex Tester — Free Online Tool',
   description: 'Test and debug regular expressions live with real-time match highlighting. See match count, captured groups, and use common pattern shortcuts.',
   alternates: { canonical: 'https://convertdox.com/regex-tester' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Body Fat Calculator — Free Online Tool | ConvertDox',
+  title: 'Body Fat Calculator — Free Online Tool',
   description: 'Calculate your body fat percentage using the US Navy method or BMI-based formula. Imperial and metric units. Free, in-browser.',
   alternates: { canonical: 'https://convertdox.com/body-fat-calculator' },
   openGraph: {

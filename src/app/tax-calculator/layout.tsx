@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Tax Calculator — Free Online Tool | ConvertDox',
+  title: 'Tax Calculator — Free Online Tool',
   description: 'Estimate your income tax for the US, UK, Canada, and Australia using current tax brackets. Free, in-browser, no signup.',
   alternates: { canonical: 'https://convertdox.com/tax-calculator' },
   openGraph: {

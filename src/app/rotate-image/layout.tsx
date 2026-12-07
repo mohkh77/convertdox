@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Rotate Image — Rotate Photos Online Free | ConvertDox',
+  title: 'Rotate Image — Rotate Photos Online Free',
   description: 'Rotate images 90°, 180°, or 270° online. Fix photo orientation instantly. Free image rotator, no signup.',
   alternates: { canonical: 'https://convertdox.com/rotate-image' },
   openGraph: {

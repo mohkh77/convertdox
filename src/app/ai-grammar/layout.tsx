@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'AI Grammar Checker — Fix Grammar & Spelling Free | ConvertDox',
+  title: 'AI Grammar Checker — Fix Grammar & Spelling Free',
   description: 'Check and fix grammar, spelling, and punctuation errors instantly with AI. Free online grammar checker, no signup required.',
   alternates: { canonical: 'https://convertdox.com/ai-grammar' },
   openGraph: {

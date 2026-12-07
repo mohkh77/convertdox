@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'SQL Formatter — Free Online Tool | ConvertDox',
+  title: 'SQL Formatter — Free Online Tool',
   description: 'Format and beautify SQL queries online for free. Uppercase keywords, add proper indentation, and make your SQL readable instantly.',
   alternates: { canonical: 'https://convertdox.com/sql-formatter' },
   openGraph: {

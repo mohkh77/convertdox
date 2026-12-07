@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Merge Specific PDF Pages — Custom PDF Merge Free | ConvertDox',
+  title: 'Merge Specific PDF Pages — Custom PDF Merge Free',
   description: 'Merge specific pages from multiple PDFs into one document. Select exact pages to combine. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-merge-specific' },
   openGraph: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'PDF to PNG — Convert PDF Pages to Images Free | ConvertDox',
+  title: 'PDF to PNG — Convert PDF Pages to Images Free',
   description: 'Convert PDF pages to high-quality PNG images online. Export every page as a separate image. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-to-png' },
   openGraph: {

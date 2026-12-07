@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import Script from 'next/script'
 import NavBar from '@/components/NavBar'
 import LatestBlogPosts from '@/components/LatestBlogPosts'
-import { TOOLS, CATS } from '@/lib/tools'
+import { TOOLS, CATS, TOOL_COUNT_LABEL } from '@/lib/tools'
 
 const ICON_COLORS: Record<string, string> = {
   'pdf-unlock':'#DC2626','pdf-protect':'#16A34A','pdf-info':'#3B82F6',
@@ -1037,7 +1037,7 @@ const JSON_LD = [
     'name': 'ConvertDox',
     'url': 'https://convertdox.com',
     'logo': 'https://convertdox.com/og-image.png',
-    'description': '180+ free online tools — no signup, files never stored',
+    'description': `${TOOL_COUNT_LABEL} free online tools — no signup, files never stored`,
   },
   {
     '@context': 'https://schema.org',
@@ -1119,14 +1119,14 @@ export default function HomePage() {
         <div style={{ maxWidth:'760px',margin:'0 auto' }}>
           <div style={{ display:'inline-flex',alignItems:'center',gap:'6px',background:'rgba(255,255,255,0.1)',border:'1px solid rgba(255,255,255,0.2)',borderRadius:'999px',padding:'5px 16px',fontSize:'13px',color:'rgba(255,255,255,0.85)',marginBottom:'28px' }}>
             <span style={{ background:'#E85D04',borderRadius:'999px',padding:'1px 8px',fontWeight:700,color:'white',fontSize:'11px' }}>FREE</span>
-            {TOOLS.length}+ Tools Live
+            {TOOL_COUNT_LABEL} Tools Live
           </div>
           <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,5vw,56px)',fontWeight:800,color:'white',lineHeight:1.15,letterSpacing:'-0.5px',margin:'0 0 18px' }}>
             Every Online Tool<br/>You Need —{' '}
             <span style={{ color:'#F48C42' }}>In One Place</span>
           </h1>
           <p style={{ fontSize:'clamp(15px,2vw,18px)',color:'rgba(255,255,255,0.65)',maxWidth:'540px',margin:'0 auto 40px',lineHeight:1.7 }}>
-            PDF, Image, AI, Calculators, Text, QR Code and 180+ more tools. Free. Fast. No installation.
+            {TOOL_COUNT_LABEL} tools for PDF, Image, AI, Calculators, Text, QR Code and more. Free. Fast. No installation.
           </p>
           {/* File Upload Box */}
           <div style={{ maxWidth:'620px',margin:'0 auto 32px' }}>
@@ -1175,7 +1175,7 @@ export default function HomePage() {
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            placeholder={`Search ${TOOLS.length}+ tools — try "PDF", "JSON", "QR Code"...`}
+            placeholder={`Search ${TOOL_COUNT_LABEL} tools — try "PDF", "JSON", "QR Code"...`}
             style={{ width:'100%',padding:'15px 48px 15px 48px',borderRadius:'16px',border:'2px solid #0F2A4A',background:'white',fontFamily:'inherit',fontSize:'15px',color:'#0F2A4A',outline:'none',boxSizing:'border-box',boxShadow:'0 8px 24px rgba(15,42,74,0.12)' }}
           />
           {searchQuery && (
@@ -1196,7 +1196,7 @@ export default function HomePage() {
       {/* Stats bar */}
       <div style={{ background:'#0a1f38',padding:'16px 24px',marginTop:'40px' }}>
         <div style={{ maxWidth:'1200px',margin:'0 auto',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap' }}>
-          {[{num:`${TOOLS.length}+`,label:'Tools Live'},{num:'100%',label:'Free to Use'},{num:'0',label:'Sign-up Needed'},{num:'∞',label:'No File Limit'}].map(s => (
+          {[{num:TOOL_COUNT_LABEL,label:'Tools Live'},{num:'100%',label:'Free to Use'},{num:'0',label:'Sign-up Needed'},{num:'∞',label:'No File Limit'}].map(s => (
             <div key={s.label} style={{ textAlign:'center' }}>
               <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#F48C42' }}>{s.num}</div>
               <div style={{ fontSize:'11.5px',color:'rgba(255,255,255,0.45)',marginTop:'2px',textTransform:'uppercase',letterSpacing:'0.5px' }}>{s.label}</div>
@@ -1214,7 +1214,7 @@ export default function HomePage() {
               Built for everyone — fast, free, secure
             </h2>
             <p style={{ fontSize:'17px',color:'#64748b',maxWidth:'620px',margin:'0 auto',lineHeight:'1.7' }}>
-              ConvertDox brings together 180+ professional tools in one platform —
+              ConvertDox brings together {TOOL_COUNT_LABEL} professional tools in one platform —
               designed with privacy, speed, and simplicity at its core.
             </p>
           </div>
@@ -1228,7 +1228,7 @@ export default function HomePage() {
                   <circle cx="24" cy="24" r="2" fill="#F48C42"/>
                 </svg>
               </div>
-              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>200+ Tools Available</h3>
+              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>{TOOL_COUNT_LABEL} Tools Available</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
                 From PDF conversion and image editing to calculators, text utilities,
                 and developer tools — we support more categories than any other free
@@ -1321,7 +1321,7 @@ export default function HomePage() {
         <div style={{ marginBottom:'28px' }}>
           <div style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',textTransform:'uppercase',letterSpacing:'1px',marginBottom:'6px' }}>All Categories</div>
           <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,34px)',fontWeight:800,color:'#0F2A4A',margin:'0 0 8px' }}>Free Online Tools</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',margin:0 }}>{TOOLS.length}+ tools live. No installation. Works instantly in your browser.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',margin:0 }}>{TOOL_COUNT_LABEL} tools live. No installation. Works instantly in your browser.</p>
         </div>
         <div style={{ display:'flex',gap:'6px',flexWrap:'wrap',marginBottom:'28px' }}>
           {CATS.filter(cat => cat.id !== 'all').map(cat => (

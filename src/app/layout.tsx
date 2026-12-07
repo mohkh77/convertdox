@@ -3,14 +3,15 @@ import Script from 'next/script'
 import './globals.css'
 import CookieBanner from '@/components/CookieBanner'
 import SiteFooter from '@/components/SiteFooter'
+import { TOOL_COUNT_LABEL } from '@/lib/tools'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://convertdox.com'),
   title: {
-    default: 'ConvertDox — 184+ Free Online Tools, No Signup Required',
+    default: `ConvertDox — ${TOOL_COUNT_LABEL} Free Online Tools, No Signup Required`,
     template: '%s | ConvertDox',
   },
-  description: '184+ free online tools for PDF conversion, image processing, AI writing, calculators, and developer utilities. No signup, no installation, files never stored.',
+  description: `${TOOL_COUNT_LABEL} free online tools for PDF conversion, image processing, AI writing, calculators, and developer utilities. No signup, no installation, files never stored.`,
   keywords: ['free online tools', 'pdf converter', 'image converter', 'ai tools', 'free calculators', 'developer tools', 'online utilities', 'convertdox'],
   authors: [{ name: 'ConvertDox' }],
   creator: 'ConvertDox',
@@ -25,20 +26,19 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
     shortcut: '/favicon.ico',
   },
-  manifest: '/manifest.json',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://convertdox.com',
     siteName: 'ConvertDox',
-    title: 'ConvertDox — 184+ Free Online Tools',
+    title: `ConvertDox — ${TOOL_COUNT_LABEL} Free Online Tools`,
     description: 'Every online tool you need in one place. Free, fast, and private.',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'ConvertDox — Free Online Tools' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ConvertDox — 184+ Free Online Tools',
-    description: '184+ free online tools. No signup. Files never stored. 100% free forever.',
+    title: `ConvertDox — ${TOOL_COUNT_LABEL} Free Online Tools`,
+    description: `${TOOL_COUNT_LABEL} free online tools. No signup. Files never stored. 100% free forever.`,
     images: ['/og-image.png'],
     creator: '@convertdox',
   },
@@ -91,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               alternateName: 'ConvertDox - Free Online Tools',
               url: 'https://convertdox.com',
               logo: 'https://convertdox.com/logo.png',
-              description: '184+ free online tools for PDF conversion, image processing, AI writing, calculators, and more. No signup, no installation, files never stored.',
+              description: `${TOOL_COUNT_LABEL} free online tools for PDF conversion, image processing, AI writing, calculators, and more. No signup, no installation, files never stored.`,
               foundingDate: '2026',
               areaServed: 'Worldwide',
               knowsAbout: ['PDF tools', 'Image conversion', 'AI writing tools', 'Document generators', 'Online calculators', 'Developer tools'],

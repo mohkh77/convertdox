@@ -168,6 +168,7 @@ export const TOOLS: Tool[] = [
   { iconType:'pdf-text',     title:'PDF to Word',          desc:'Convert PDF to editable Word',            href:'/pdf-to-word',                 cat:'pdf' },
   { iconType:'html-pdf',     title:'PNG to PDF',           desc:'Convert PNG images to PDF',               href:'/png-to-pdf',                  cat:'pdf' },
   { iconType:'html-pdf',     title:'Word to PDF',          desc:'Convert Word documents to PDF',           href:'/word-to-pdf',                 cat:'pdf' },
+  { iconType:'html-pdf',     title:'JPG to PDF',           desc:'Convert JPG and PNG images to PDF',       href:'/jpg-to-pdf',                  cat:'pdf' },
 
   // === Image Tools ===
   { iconType:'img-compress', title:'Compress Image',       desc:'Reduce image file size',                  href:'/compress-image',              cat:'image' },
@@ -197,6 +198,7 @@ export const TOOLS: Tool[] = [
   // === OCR Tools ===
   { iconType:'ocr-img',      title:'Image to Text (OCR)',  desc:'Extract text from images',                href:'/image-to-text',               cat:'ocr' },
   { iconType:'ocr-pdf',      title:'PDF OCR',              desc:'Extract text from scanned PDFs',          href:'/pdf-ocr',                     cat:'ocr' },
+  { iconType:'ocr-img',      title:'Video to Text',        desc:'Read on-screen text from video frames',   href:'/video-to-text',               cat:'ocr' },
 
   // === Specialty Tools ===
   { iconType:'passport',     title:'Passport Photo Maker', desc:'Create 2×2 inch passport photos',         href:'/passport-photo',              cat:'specialty' },
@@ -213,7 +215,6 @@ export const TOOLS: Tool[] = [
   { iconType:'letterhead',   title:'Letterhead Generator', desc:'Design business letterheads',             href:'/letterhead-generator',        cat:'docs' },
   { iconType:'resume',       title:'Resume Builder',       desc:'Build professional resumes',              href:'/resume-builder',              cat:'docs' },
   { iconType:'biz-card',     title:'Business Card Maker',  desc:'Design business cards',                   href:'/business-card-generator',     cat:'docs' },
-  { iconType:'quote-doc',    title:'Price Quote Generator',desc:'Create professional price quotes',         href:'/price-quote-generator',       cat:'docs' },
 
   // === Utility ===
   { iconType:'pdf-pages',    title:'PDF Page Counter',     desc:'Count pages in PDF files',                href:'/pdf-page-counter',            cat:'util' },
@@ -230,6 +231,11 @@ export const TOOLS: Tool[] = [
   { iconType:'ai', title:'AI Translator',             desc:'Translate to 30+ languages',           href:'/ai-translator',       cat:'ai' },
   { iconType:'ai', title:'AI Tone Changer',           desc:'Adjust text tone (formal, casual)',    href:'/ai-tone-changer',     cat:'ai' },
 ]
+
+// Single source of truth for the tool count shown anywhere on the site (titles, meta, footer, ...).
+// TOOL_COUNT is exact; TOOL_COUNT_LABEL rounds down to the nearest 10 ("180+") so it stays true as tools are added.
+export const TOOL_COUNT = TOOLS.length
+export const TOOL_COUNT_LABEL = `${Math.floor(TOOL_COUNT / 10) * 10}+`
 
 export const COMING: ComingTool[] = [
   { icon:'📄', title:'PDF to Word',         desc:'Convert PDF to editable Word' },

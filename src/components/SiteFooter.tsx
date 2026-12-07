@@ -1,3 +1,5 @@
+import { TOOL_COUNT_LABEL } from '@/lib/tools'
+
 export default function SiteFooter() {
   const year = new Date().getFullYear()
 
@@ -48,7 +50,7 @@ export default function SiteFooter() {
               Convert<span style={{ color: '#E85D04' }}>Dox</span>
             </span>
             <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '13px', margin: 0, lineHeight: 1.6 }}>
-              176+ free online tools. No signup required. Files never stored.
+              {TOOL_COUNT_LABEL} free online tools. No signup required. Files never stored.
             </p>
           </div>
 

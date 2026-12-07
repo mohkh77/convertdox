@@ -4,6 +4,7 @@ import { getPostBySlug, getAllSlugs } from '@/lib/blog/posts'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import type { Metadata } from 'next'
 import NavBar from '@/components/NavBar'
+import { TOOL_COUNT_LABEL } from '@/lib/tools'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -87,7 +88,7 @@ export default async function BlogPostPage({ params }: Props) {
           {/* CTA */}
           <div style={{ marginTop: '48px', padding: '24px', background: '#FEF3C7', border: '1.5px solid #FCD34D', borderRadius: '12px', textAlign: 'center' }}>
             <div style={{ fontSize: '15px', fontWeight: 700, color: '#92400E', marginBottom: '6px' }}>Try ConvertDox Free</div>
-            <div style={{ fontSize: '14px', color: '#92400E', marginBottom: '14px' }}>200+ free online tools. No signup. Files never stored.</div>
+            <div style={{ fontSize: '14px', color: '#92400E', marginBottom: '14px' }}>{TOOL_COUNT_LABEL} free online tools. No signup. Files never stored.</div>
             <Link href="/" style={{ display: 'inline-block', background: '#E85D04', color: 'white', padding: '10px 24px', borderRadius: '8px', fontSize: '14px', fontWeight: 700, textDecoration: 'none' }}>
               Browse All Tools →
             </Link>

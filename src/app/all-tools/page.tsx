@@ -1,8 +1,9 @@
 import Link from 'next/link'
+import { TOOL_COUNT_LABEL } from '@/lib/tools'
 
 export const metadata = {
-  title: 'All Free Online Tools - 184+ Tools Directory',
-  description: 'Complete directory of 184+ free online tools. PDF tools, image converters, AI writing assistants, calculators, document generators, developer utilities. No signup required.',
+  title: `All Free Online Tools - ${TOOL_COUNT_LABEL} Tools Directory`,
+  description: `Complete directory of ${TOOL_COUNT_LABEL} free online tools. PDF tools, image converters, AI writing assistants, calculators, document generators, developer utilities. No signup required.`,
   keywords: 'free online tools, online tools directory, free tools list, web tools, online utilities, free converter tools',
   alternates: { canonical: 'https://convertdox.com/all-tools' },
   robots: { index: true, follow: true }

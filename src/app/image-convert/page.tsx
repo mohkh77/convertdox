@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/bmp', 'image/gif']
@@ -74,7 +75,7 @@ export default function ImageConvertPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -133,14 +134,14 @@ export default function ImageConvertPage() {
       <ToolPageSEO
         toolName="Image Converter"
         whatIs="An image converter changes a picture from one file format to another — for example JPG to PNG, PNG to WebP, or HEIC to JPG. Different formats are good at different things: JPG is small and universal for photos, PNG supports transparency and sharp graphics, and WebP and AVIF are modern formats that offer excellent quality at much smaller sizes. Converting lets you use the right format for the job, or change a file into something a particular app or website will accept."
-        whatIsExtended="Choosing the right format matters more than people realize. JPG is ideal for photographs where small size matters. PNG is best for logos, screenshots, and anything needing transparency. WebP and AVIF deliver the same quality as JPG or PNG at a fraction of the size, which is why modern websites prefer them. ConvertDox converts between all of these formats in your browser-facing workflow, processing securely and deleting your file within minutes, with no watermark."
+        whatIsExtended={`Choosing the right format matters more than people realize. JPG is ideal for photographs where small size matters. PNG is best for logos, screenshots, and anything needing transparency. WebP and AVIF deliver the same quality as JPG or PNG at a fraction of the size, which is why modern websites prefer them. ConvertDox converts between all of these formats on its server, with no watermark. ${FILE_HANDLING.server}`}
         howToUse={[
           'Upload the image you want to convert by clicking the upload area or dragging it in',
           'Choose the output format — JPG, PNG, WebP, or AVIF',
           'Adjust quality settings if available',
           'Convert the image to the new format',
           'Download the converted file, ready to use',
-          'Your original file is automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Web Optimization', description: 'Convert JPG or PNG images to WebP or AVIF to make your website load faster without losing quality.' },
@@ -163,7 +164,7 @@ export default function ImageConvertPage() {
           { question: 'Which formats can I convert between?', answer: 'You can convert between JPG, PNG, WebP, and AVIF. For HEIC files specifically, our HEIC to JPG tool is purpose-built.' },
           { question: 'Which format should I choose?', answer: 'Use JPG for photos and broad compatibility, PNG for graphics and transparency, and WebP or AVIF for the smallest size on modern websites.' },
           { question: 'Will converting reduce quality?', answer: 'Converting to a lossy format like JPG involves some compression. Converting to PNG is lossless but produces larger files. The tool aims to preserve quality.' },
-          { question: 'Are my images private?', answer: 'Yes. Your image is uploaded securely, converted, and automatically deleted from our servers within minutes. We never store or share your files.' },
+          { question: 'Are my images private?', answer: `Yes. Your image is uploaded securely and converted. ${FILE_HANDLING.server} We never share your files.` },
           { question: 'Can I convert many images at once?', answer: 'For multiple files, use our Batch Image Converter to convert them together.' },
         ]}
         relatedTools={[

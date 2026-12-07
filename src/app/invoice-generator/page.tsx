@@ -3,6 +3,7 @@ import { useState } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -195,7 +196,7 @@ export default function InvoiceGeneratorPage() {
             A good invoice includes your business name and contact info, the client&apos;s details, a unique invoice number, payment due date, itemized line items with quantities and unit prices, tax calculations, and any payment terms. Our generator covers all of these automatically.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8 }}>
-            Supports multiple currencies including USD, EUR, GBP, INR, CAD, and AUD. Tax calculation is fully adjustable. All data stays in your browser — nothing is stored on our servers beyond the PDF generation request. ConvertDox is 100% free with no subscription required.
+            Supports multiple currencies including USD, EUR, GBP, INR, CAD, and AUD. Tax calculation is fully adjustable. Your invoice details are sent to our server to generate the PDF. {FILE_HANDLING.server} ConvertDox is 100% free with no subscription required.
           </p>
         </div>
       </div>

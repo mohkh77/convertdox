@@ -2,7 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import PassportEditor from '@/components/PassportEditor'
-
+import { FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const COUNTRIES = [
   { key: 'us',         pxW: 600, pxH: 600, name: 'United States',        flag: '🇺🇸', size: '2×2 in (600×600px)',        bg: 'Plain white or off-white',    bgColor: '#FFFFFF', note: 'Head 25–35mm (chin to crown). Off-white accepted.' },
@@ -123,7 +123,7 @@ export default function PassportPhotoPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP['browser-file']},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>

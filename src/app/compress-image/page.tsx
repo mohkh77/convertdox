@@ -3,6 +3,7 @@ import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import FileAutoDeletedNotice from '@/components/FileAutoDeletedNotice'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp']
@@ -69,7 +70,7 @@ export default function CompressImagePage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -141,14 +142,14 @@ export default function CompressImagePage() {
       <ToolPageSEO
         toolName="Image Compressor"
         whatIs="Compressing an image means reducing its file size while keeping it looking as close to the original as possible. Photos from phones and cameras are often several megabytes each — far larger than needed for websites, email, or messaging. An image compressor removes redundant data and optimizes how the image is stored, producing a much smaller file that loads faster and uploads easily, with little or no visible difference in quality."
-        whatIsExtended="There are two kinds of compression: lossy, which removes some image data to achieve much smaller sizes (ideal for photos), and lossless, which shrinks the file without discarding any detail. ConvertDox balances size and quality so your images stay sharp while getting dramatically lighter. Files are processed securely and deleted within minutes, with no watermark. Smaller images don't just save space — they make websites faster, which improves user experience and search ranking."
+        whatIsExtended={`There are two kinds of compression: lossy, which removes some image data to achieve much smaller sizes (ideal for photos), and lossless, which shrinks the file without discarding any detail. ConvertDox balances size and quality so your images stay sharp while getting dramatically lighter. Files are processed securely, with no watermark. ${FILE_HANDLING.server} Smaller images don't just save space — they make websites faster, which improves user experience and search ranking.`}
         howToUse={[
           'Upload the image you want to compress by clicking the upload area or dragging it in',
           'Wait a moment while the file uploads and the compressor processes it',
           'The tool optimizes the image to reduce its size while preserving quality',
           'Compare the new file size against the original',
           'Download the compressed image, ready to upload, email, or post',
-          'Your original file is automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Faster Websites', description: 'Large images are the most common cause of slow-loading pages. Compress them to speed up your site and improve SEO.' },
@@ -171,7 +172,7 @@ export default function CompressImagePage() {
           { question: 'Will compression make my image look bad?', answer: 'The tool balances size and quality, so most images look virtually identical at a much smaller size. Very high compression can soften fine detail, so review the result if quality is critical.' },
           { question: 'How much smaller will my image get?', answer: 'It varies by image, but photos often shrink by 50–80% with little visible difference. Images that are already optimized compress less.' },
           { question: 'What formats are supported?', answer: 'Common formats including JPG, PNG, and WebP are supported. For converting between formats, use our Image Converter tool.' },
-          { question: 'Are my images private?', answer: 'Yes. Your image is uploaded securely, compressed, and automatically deleted from our servers within minutes. We never store or share your files.' },
+          { question: 'Are my images private?', answer: `Yes. Your image is uploaded securely and compressed. ${FILE_HANDLING.server} We never share your files.` },
           { question: 'Can I compress several images at once?', answer: 'For multiple images, use our Batch Image Compressor to compress them all in one go.' },
         ]}
         relatedTools={[

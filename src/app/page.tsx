@@ -4,6 +4,7 @@ import Script from 'next/script'
 import NavBar from '@/components/NavBar'
 import LatestBlogPosts from '@/components/LatestBlogPosts'
 import { TOOLS, CATS, TOOL_COUNT_LABEL } from '@/lib/tools'
+import { SITE_FILE_HANDLING, SITE_FILE_HANDLING_SHORT } from '@/lib/file-handling'
 
 const ICON_COLORS: Record<string, string> = {
   'pdf-unlock':'#DC2626','pdf-protect':'#16A34A','pdf-info':'#3B82F6',
@@ -1037,7 +1038,7 @@ const JSON_LD = [
     'name': 'ConvertDox',
     'url': 'https://convertdox.com',
     'logo': 'https://convertdox.com/og-image.png',
-    'description': `${TOOL_COUNT_LABEL} free online tools — no signup, files never stored`,
+    'description': `${TOOL_COUNT_LABEL} free online tools — no signup. ${SITE_FILE_HANDLING}`,
   },
   {
     '@context': 'https://schema.org',
@@ -1154,7 +1155,7 @@ export default function HomePage() {
                 onChange={(e) => { const f=e.target.files?.[0]; if(f) handleFileUpload(f) }}/>
             </div>
             <div style={{ display:'flex',justifyContent:'center',gap:'16px',marginTop:'12px',flexWrap:'wrap' as const }}>
-              {[{icon:'🔒',text:'Files never stored'},{icon:'🆓',text:'100% free'},{icon:'⚡',text:'Instant'},{icon:'🚫',text:'No signup'}].map(i=>(
+              {[{icon:'🔒',text:SITE_FILE_HANDLING_SHORT},{icon:'🆓',text:'100% free'},{icon:'⚡',text:'Instant'},{icon:'🚫',text:'No signup'}].map(i=>(
                 <span key={i.text} style={{ fontSize:'11px',color:'rgba(255,255,255,0.5)',display:'flex',alignItems:'center',gap:'4px' }}><span>{i.icon}</span>{i.text}</span>
               ))}
             </div>
@@ -1290,9 +1291,7 @@ export default function HomePage() {
               </div>
               <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Security Guaranteed</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
-                Your files and data are processed securely and deleted instantly after
-                use. We never store, share, or sell your information — your privacy
-                is fully protected. <a href="/legal" style={{ color:'#E85D04',fontWeight:600,textDecoration:'none' }}>Read more about security</a>.
+                {SITE_FILE_HANDLING} We never sell your information. <a href="/legal" style={{ color:'#E85D04',fontWeight:600,textDecoration:'none' }}>Read more about security</a>.
               </p>
             </div>
 
@@ -1388,7 +1387,7 @@ export default function HomePage() {
             <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(180px,1fr))',gap:'14px' }}>
               {[
                 { icon:'🔒', title:'SSL Encrypted', desc:'TLS 1.3 transfer' },
-                { icon:'🛡', title:'No Storage', desc:'Auto-delete policy' },
+                { icon:'🛡', title:'Auto-Delete', desc:SITE_FILE_HANDLING_SHORT },
                 { icon:'🚫', title:'No Tracking', desc:'Privacy first' },
                 { icon:'✅', title:'GDPR Ready', desc:'Compliant practices' },
                 { icon:'⚡', title:'Cloudflare', desc:'Enterprise security' },

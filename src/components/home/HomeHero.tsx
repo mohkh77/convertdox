@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { SITE_FILE_HANDLING, SITE_FILE_HANDLING_SHORT } from '@/lib/file-handling'
 
 export default function HomeHero() {
   return (
@@ -43,7 +44,7 @@ export default function HomeHero() {
           margin: '0 auto 40px'
         }}>
           PDF conversion, image editing, AI writing, calculators, and more —
-          all free, all private. Files deleted within minutes. No accounts.
+          all free. {SITE_FILE_HANDLING} No accounts.
           No tracking. No data sold to third parties.
         </p>
 
@@ -84,7 +85,7 @@ export default function HomeHero() {
           fontSize: '14px',
           color: 'rgba(255,255,255,0.7)'
         }}>
-          <div>✓ Files deleted in minutes</div>
+          <div>✓ {SITE_FILE_HANDLING_SHORT}</div>
           <div>✓ No accounts required</div>
           <div>✓ No third-party trackers</div>
           <div>✓ 100% free forever</div>

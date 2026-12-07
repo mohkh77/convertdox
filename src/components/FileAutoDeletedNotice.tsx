@@ -1,5 +1,7 @@
 'use client'
 
+import { FILE_HANDLING } from '@/lib/file-handling'
+
 export default function FileAutoDeletedNotice() {
   return (
     <div style={{
@@ -17,8 +19,8 @@ export default function FileAutoDeletedNotice() {
     }}>
       <span style={{ fontSize: '16px', flexShrink: 0 }}>🔒</span>
       <span>
-        <strong>Your file was automatically deleted from our servers.</strong>{' '}
-        We remove uploaded files within seconds of processing — nothing is stored or shared.
+        <strong>Your file isn&apos;t kept.</strong>{' '}
+        {FILE_HANDLING.server}
       </span>
     </div>
   )

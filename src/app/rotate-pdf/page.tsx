@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -68,7 +69,7 @@ export default function RotatePdfPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -134,7 +135,7 @@ export default function RotatePdfPage() {
       <ToolPageSEO
         toolName="Rotate PDF"
         whatIs="Rotating a PDF means permanently changing the orientation of one or more pages — turning them 90, 180, or 270 degrees so they display and print the right way up. This is essential when a scanned document comes out sideways or upside down, or when a file mixes portrait and landscape pages that need to be aligned. A PDF rotator fixes the orientation and saves it into the file itself, so the correction sticks no matter where the document is opened."
-        whatIsExtended="There's an important difference between simply viewing a PDF rotated and actually rotating it. Most PDF readers let you turn a page on screen, but that rotation is temporary — reopen the file and it's sideways again. ConvertDox rotates the pages at the file level and saves the result, so the orientation is permanent. Your file is processed securely and deleted from our servers within minutes, with no watermark added."
+        whatIsExtended={`There's an important difference between simply viewing a PDF rotated and actually rotating it. Most PDF readers let you turn a page on screen, but that rotation is temporary — reopen the file and it's sideways again. ConvertDox rotates the pages at the file level and saves the result, so the orientation is permanent. Your file is processed securely, with no watermark added. ${FILE_HANDLING.server}`}
         howToUse={[
           'Upload the PDF you want to rotate by clicking the upload area or dragging the file in',
           'Preview the pages to see which ones need rotating',
@@ -164,7 +165,7 @@ export default function RotatePdfPage() {
           { question: 'Will the rotation be saved permanently?', answer: 'Yes. Unlike rotating a page in a PDF viewer (which is temporary), this saves the new orientation into the file itself, so it stays corrected everywhere.' },
           { question: 'Can I rotate just one page?', answer: 'Yes. You can rotate all pages at once or select specific pages to rotate individually.' },
           { question: 'Does rotating reduce quality?', answer: 'No. Rotation is lossless — it only changes orientation and does not affect the text or image quality of your document.' },
-          { question: 'Are my files private?', answer: 'Yes. Your PDF is uploaded securely, rotated, and automatically deleted from our servers within minutes. We never store or read your files.' },
+          { question: 'Are my files private?', answer: `Yes. Your PDF is uploaded securely and rotated. ${FILE_HANDLING.server} We never read your files.` },
           { question: 'Can I rotate a password-protected PDF?', answer: 'Remove the password first with our Unlock PDF tool, then rotate the unlocked file.' },
         ]}
         relatedTools={[

@@ -4,6 +4,7 @@ import NavBar from '@/components/NavBar'
 import LegalNoticeHigh from '@/components/LegalNoticeHigh'
 import LegalFooter from '@/components/LegalFooter'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -63,7 +64,7 @@ export default function PdfToWordPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -119,14 +120,14 @@ export default function PdfToWordPage() {
       <ToolPageSEO
         toolName="PDF to Word"
         whatIs="Converting PDF to Word means turning a fixed, non-editable PDF document into an editable Word (.docx) file you can change in Microsoft Word, Google Docs, or any word processor. PDFs are designed to look the same everywhere, which makes them great for sharing but frustrating when you need to edit the text. A PDF to Word converter extracts the text, formatting, and layout from the PDF and rebuilds it as an editable document."
-        whatIsExtended="The quality of a PDF-to-Word conversion depends on how the original PDF was created. PDFs generated from text (exported from Word, for example) convert cleanly with editable text and preserved formatting. Scanned PDFs — which are essentially images of pages — are harder, since the text has to be recognized first. ConvertDox processes your file securely and deletes it within minutes, with no watermark on the output."
+        whatIsExtended={`The quality of a PDF-to-Word conversion depends on how the original PDF was created. PDFs generated from text (exported from Word, for example) convert cleanly with editable text and preserved formatting. Scanned PDFs — which are essentially images of pages — are harder, since the text has to be recognized first. ConvertDox processes your file securely, with no watermark on the output. ${FILE_HANDLING.server}`}
         howToUse={[
           'Upload the PDF you want to convert by clicking the upload area or dragging the file in',
           'Wait while the file uploads and the converter analyzes its structure',
           'The tool extracts text and formatting and rebuilds it as a Word document',
           'Download the converted .docx file',
           'Open it in Microsoft Word, Google Docs, or any word processor to edit',
-          'Your original PDF is automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Editing Received Documents', description: 'Someone sent you a PDF you need to revise. Convert it to Word, make your changes, and you\'re done — no retyping.' },
@@ -148,7 +149,7 @@ export default function PdfToWordPage() {
           { question: 'Is the PDF to Word converter free?', answer: 'Yes, completely free with no signup and no watermark added to the converted document.' },
           { question: 'Will the formatting be preserved?', answer: 'For text-based PDFs, formatting like headings, paragraphs, and basic layout is preserved well. Very complex layouts may need minor adjustments after conversion.' },
           { question: 'Can I convert a scanned PDF?', answer: 'Not directly. A scanned PDF is a picture of each page with no text inside it, so there is nothing for the converter to extract. Use our PDF OCR tool to pull the text out of a scanned PDF instead.' },
-          { question: 'Are my files private?', answer: 'Yes. Your PDF is uploaded securely, converted, and automatically deleted from our servers within minutes. We never store or read your documents.' },
+          { question: 'Are my files private?', answer: `Yes. Your PDF is uploaded securely and converted. ${FILE_HANDLING.server} We never read your documents.` },
           { question: 'What format is the output?', answer: 'The output is a .docx file, which opens in Microsoft Word, Google Docs, LibreOffice, and virtually any modern word processor.' },
           { question: 'Is there a file size limit?', answer: 'Yes. PDFs up to 50 MB are supported. Most convert in under 30 seconds; large or complex files can take up to a minute, so keep the tab open.' },
         ]}

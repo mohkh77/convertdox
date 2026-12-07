@@ -3,6 +3,7 @@ import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import FileAutoDeletedNotice from '@/components/FileAutoDeletedNotice'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -61,7 +62,7 @@ export default function PdfToJpgPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -108,14 +109,14 @@ export default function PdfToJpgPage() {
       <ToolPageSEO
         toolName="PDF to JPG"
         whatIs="Converting PDF to JPG means turning the pages of a PDF document into individual JPG image files — one image per page. This is useful when you need to use a PDF page as a picture: posting it on social media, embedding it in a presentation, displaying it on a website, or sharing it where images work better than documents. A PDF to JPG converter renders each page as a high-quality image you can use anywhere images are supported."
-        whatIsExtended="There are good reasons to turn a PDF into images rather than keep it as a document. Images are easier to preview, embed, and post — they display instantly without a PDF reader, and they can't be edited as easily, which is useful for sharing final versions. ConvertDox converts each page to a clear JPG and deletes your file within minutes of processing. For multi-page PDFs, you get an image for each page, with no watermark added."
+        whatIsExtended={`There are good reasons to turn a PDF into images rather than keep it as a document. Images are easier to preview, embed, and post — they display instantly without a PDF reader, and they can't be edited as easily, which is useful for sharing final versions. ConvertDox converts each page to a clear JPG. ${FILE_HANDLING.server} For multi-page PDFs, you get an image for each page, with no watermark added.`}
         howToUse={[
           'Upload the PDF you want to convert by clicking the upload area or dragging the file in',
           'Wait while the file uploads and each page is rendered to an image',
           'Choose quality or resolution options if available',
           'Convert the PDF — each page becomes a separate JPG image',
           'Download the images individually or as a ZIP for multi-page files',
-          'Your original PDF is automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Social Media Posts', description: 'Turn a PDF flyer, certificate, or infographic into an image you can post directly to social platforms.' },
@@ -138,7 +139,7 @@ export default function PdfToJpgPage() {
           { question: 'Does each page become a separate image?', answer: 'Yes. Each page of your PDF is converted into its own JPG image. For multi-page files you can download them together as a ZIP.' },
           { question: 'Can I control the image quality?', answer: 'Where resolution options are available, you can choose higher quality for sharper images or lower for smaller file sizes.' },
           { question: 'Should I use JPG or PNG?', answer: 'JPG is great for pages containing photos and is smaller in size. If your page has sharp text or line art, our PDF to PNG tool may look crisper.' },
-          { question: 'Are my files private?', answer: 'Yes. Your PDF is uploaded securely, converted, and automatically deleted from our servers within minutes. We never store or read your files.' },
+          { question: 'Are my files private?', answer: `Yes. Your PDF is uploaded securely and converted. ${FILE_HANDLING.server} We never read your files.` },
           { question: 'Is there a page or size limit?', answer: 'PDFs up to 100 MB are supported. Very large or high-resolution files take longer to process.' },
         ]}
         relatedTools={[

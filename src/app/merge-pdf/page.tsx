@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -76,7 +77,7 @@ export default function MergePdfPage() {
       {/* Trust strip */}
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}>
               <span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}
             </span>
@@ -189,14 +190,14 @@ export default function MergePdfPage() {
       <ToolPageSEO
         toolName="Merge PDF"
         whatIs="Merging PDF files means combining two or more separate PDF documents into a single file, with the pages arranged in the order you choose. A PDF merger takes individual documents — contracts, scanned pages, reports, invoices — and stitches them together into one cohesive file that's easier to share, print, and archive. Instead of sending five attachments, you send one. Instead of printing documents separately, you print a single file."
-        whatIsExtended="ConvertDox merges PDFs entirely through your browser session — your files are uploaded over an encrypted connection, combined on our server, and then automatically deleted within minutes. There's no watermark added to the output, no page limit, and no signup required. The merged PDF preserves the original quality, fonts, and formatting of each source document, so the result looks exactly like the originals placed back to back."
+        whatIsExtended={`ConvertDox merges PDFs on its server — your files are uploaded over an encrypted connection and combined there. ${FILE_HANDLING.server} There's no watermark added to the output, no page limit, and no signup required. The merged PDF preserves the original quality, fonts, and formatting of each source document, so the result looks exactly like the originals placed back to back.`}
         howToUse={[
           'Click the upload area and select two or more PDF files from your device (or drag and drop them in)',
           'Wait for the files to upload — you\'ll see each document listed once it\'s ready',
           'Drag the files into the order you want them to appear in the final document',
           'Click the Merge button to combine them into a single PDF',
           'Download your merged file — it\'s ready to share, print, or store',
-          'Your uploaded files are automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Combining Contracts', description: 'Merge a signed agreement, its appendices, and supporting exhibits into one clean file for your records or to send to the other party.' },
@@ -216,7 +217,7 @@ export default function MergePdfPage() {
         ]}
         faqs={[
           { question: 'Is merging PDFs free?', answer: 'Yes, completely free with no signup, no watermark, and no page limit. You can merge as many PDFs as you need.' },
-          { question: 'Are my files kept private?', answer: 'Yes. Files are uploaded over an encrypted connection, merged, and automatically deleted from our servers within minutes. We never store, read, or share your documents.' },
+          { question: 'Are my files kept private?', answer: `Yes. Files are uploaded over an encrypted connection and merged. ${FILE_HANDLING.server} We never read or share your documents.` },
           { question: 'Can I change the order of pages?', answer: 'You can arrange the order of the files before merging by dragging them into place. To reorder individual pages within a file, use our PDF Editor tool first.' },
           { question: 'Will merging reduce the quality of my PDFs?', answer: 'No. Merging combines the original files without recompressing them, so text stays sharp and images keep their original resolution.' },
           { question: 'Is there a limit on file size or number of files?', answer: 'Yes. Each PDF can be up to 100 MB, and you can merge up to 20 PDFs at once.' },

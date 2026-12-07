@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Speech to Text — Free Online Tool',
-  description: 'Transcribe your voice to text in real time using your browser. Multiple languages supported. Free, no signup, no upload.',
+  description: 'Transcribe your voice to text in real time using your browser. Multiple languages supported. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/speech-to-text' },
   openGraph: {
     title: 'Speech to Text — Free Online Tool | ConvertDox',

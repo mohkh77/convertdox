@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -63,7 +64,7 @@ export default function CompressPdfPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -122,14 +123,14 @@ export default function CompressPdfPage() {
       <ToolPageSEO
         toolName="Compress PDF"
         whatIs="Compressing a PDF means reducing its file size while keeping the document readable and intact. PDFs often balloon in size because of high-resolution images, embedded fonts, and scanned pages. A PDF compressor shrinks these elements — downsampling images, removing redundant data, and optimizing the file structure — so the document is small enough to email, upload, or store without hitting size limits."
-        whatIsExtended="ConvertDox compresses PDFs on its server and deletes your file within minutes of processing. The goal is the best balance between smaller size and acceptable quality: text stays crisp and readable, while bulky images are optimized to cut the most weight. This is especially useful for email attachments (most providers cap at 25MB), web uploads, and government or job-application portals that enforce strict size limits."
+        whatIsExtended={`ConvertDox compresses PDFs on its server. ${FILE_HANDLING.server} The goal is the best balance between smaller size and acceptable quality: text stays crisp and readable, while bulky images are optimized to cut the most weight. This is especially useful for email attachments (most providers cap at 25MB), web uploads, and government or job-application portals that enforce strict size limits.`}
         howToUse={[
           'Upload the PDF you want to shrink by clicking the upload area or dragging the file in',
           'Wait a moment while the file uploads and the compressor analyzes it',
           'The tool automatically optimizes images and removes redundant data',
           'Review the new file size compared to the original',
           'Download the compressed PDF — ready to email, upload, or archive',
-          'Your original file is automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Email Attachments', description: 'Get a large PDF under the 25MB limit most email providers enforce, so your attachment actually sends.' },
@@ -150,7 +151,7 @@ export default function CompressPdfPage() {
         faqs={[
           { question: 'Is compressing PDFs free?', answer: 'Yes, completely free with no signup and no watermark added to your document.' },
           { question: 'Will compression ruin my document quality?', answer: 'Text remains sharp and readable. Images are optimized, which can slightly reduce their resolution, but the tool aims for a balance that keeps the document looking good.' },
-          { question: 'Are my files private?', answer: 'Yes. Your PDF is uploaded securely, compressed, and automatically deleted from our servers within minutes. We never store or read your files.' },
+          { question: 'Are my files private?', answer: `Yes. Your PDF is uploaded securely and compressed. ${FILE_HANDLING.server} We never read your files.` },
           { question: 'How much smaller will my file get?', answer: 'It depends on the content. Image-heavy and scanned PDFs can shrink by 50% or more, while text-only files compress less because they\'re already small.' },
           { question: 'Can I compress a password-protected PDF?', answer: 'Remove the password first with our Unlock PDF tool, then compress the unlocked file.' },
           { question: 'Is there a file size limit?', answer: 'Yes. PDFs up to 100 MB are supported. Very large files take longer to upload and process.' },

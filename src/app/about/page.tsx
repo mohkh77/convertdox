@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import NavBar from '@/components/NavBar'
 import { TOOL_COUNT_LABEL } from '@/lib/tools'
+import { SITE_FILE_HANDLING } from '@/lib/file-handling'
 
 export const metadata = {
   title: { absolute: 'About ConvertDox - Free Online Tools for Everyone' },
@@ -81,7 +82,7 @@ export default function AboutPage() {
             <Feature icon="🆓" title="100% Free Forever"
               text="No hidden costs, no premium tiers, no credit card required. Every tool, free for everyone." />
             <Feature icon="🔒" title="Privacy First"
-              text="Your files are automatically deleted within 1 hour. We never store, sell, or share your data." />
+              text={`${SITE_FILE_HANDLING} We never sell your data.`} />
             <Feature icon="⚡" title="Lightning Fast"
               text="Most tools work instantly in your browser. Heavy processing happens on our optimized servers." />
             <Feature icon="📱" title="Works Everywhere"

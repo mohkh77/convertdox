@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { TOOL_COUNT_LABEL } from '@/lib/tools'
+import { SITE_FILE_HANDLING } from '@/lib/file-handling'
 
 export const metadata = {
   title: `All Free Online Tools - ${TOOL_COUNT_LABEL} Tools Directory`,
@@ -203,7 +204,7 @@ export default function AllToolsPage() {
             All <span style={{ color: '#E85D04' }}>{totalTools}+ Free</span> Online Tools
           </h1>
           <p style={{ fontSize: '20px', color: '#64748b', lineHeight: 1.6, maxWidth: '700px', margin: '0 auto' }}>
-            Browse our complete collection of free tools. No signup, no installation, files never stored.
+            Browse our complete collection of free tools. No signup, no installation. {SITE_FILE_HANDLING}
           </p>
         </div>
 

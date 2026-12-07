@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
+import { FILE_HANDLING } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -285,7 +286,7 @@ export default function VideoToTextPage() {
         <section>
           <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
-            { q:'Is my video uploaded to a server?', a:'No. Your video stays in your browser and is never uploaded. Only the individual frames you capture are sent for text recognition, which keeps your video private and avoids large uploads.' },
+            { q:'Is my video uploaded to a server?', a:`No. Your video stays in your browser and is never uploaded. Only the individual frames you capture are sent for text recognition, which keeps your video private and avoids large uploads. ${FILE_HANDLING.server}` },
             { q:'How do I get the best results?', a:'Capture frames where the text is large, sharp, and high-contrast. Blurry or fast-moving text is harder to read. The manual capture lets you pick exactly the clearest frames.' },
             { q:'What\'s the difference between manual and auto capture?', a:'Manual lets you scrub to specific moments and grab just the frames with the text you want — best for accuracy. Auto-capture grabs a frame every few seconds across the whole video — convenient, but may produce duplicate text you can clean up with the dedupe option.' },
             { q:'What languages are supported?', a:'Text recognition currently runs in English. Clear printed or on-screen text works best; stylized or handwritten text is harder to read.' },

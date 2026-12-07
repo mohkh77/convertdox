@@ -1,5 +1,7 @@
 'use client'
 
+import { FILE_HANDLING } from '@/lib/file-handling'
+
 interface LegalNoticeMediumProps {
   type: 'personal' | 'financial' | 'legal' | 'privacy'
   customMessage?: string
@@ -10,13 +12,13 @@ const NOTICE_CONFIGS = {
     icon: 'ℹ️',
     title: 'Personal Information Notice',
     bg: '#EFF6FF', border: '#BFDBFE', textColor: '#1E40AF', bodyColor: '#1E3A8A',
-    message: 'This tool helps you create documents with personal information. Your data is processed entirely in your browser and the generated PDF is not stored on our servers. Only share documents containing personal information with trusted parties.',
+    message: `This tool helps you create documents with personal information. The PDF is generated on our server. ${FILE_HANDLING.server} Only share documents containing personal information with trusted parties.`,
   },
   financial: {
     icon: '💼',
     title: 'Financial Document Notice',
     bg: '#F0FDF4', border: '#BBF7D0', textColor: '#166534', bodyColor: '#14532D',
-    message: 'This tool generates financial documents using information you provide. ConvertDox does not store, log, or share any financial information. The generated PDF is created on-demand and not retained. For tax or legal documents, consult with a qualified professional.',
+    message: `This tool generates financial documents using information you provide. ConvertDox does not log or share any financial information. ${FILE_HANDLING.server} For tax or legal documents, consult with a qualified professional.`,
   },
   legal: {
     icon: '📜',
@@ -28,7 +30,7 @@ const NOTICE_CONFIGS = {
     icon: '🛡️',
     title: 'Privacy Tool Notice',
     bg: '#F0FDF4', border: '#BBF7D0', textColor: '#166534', bodyColor: '#14532D',
-    message: 'This tool is designed to protect your privacy by removing sensitive metadata from your files. The original files are processed in-memory and auto-deleted within 1 hour. We do not access, store, or share the metadata being removed.',
+    message: `This tool is designed to protect your privacy by removing sensitive metadata from your files. ${FILE_HANDLING.server} We do not share the metadata being removed.`,
   },
 }
 

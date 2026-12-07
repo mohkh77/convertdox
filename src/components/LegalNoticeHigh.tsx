@@ -1,5 +1,7 @@
 'use client'
 
+import { FILE_HANDLING } from '@/lib/file-handling'
+
 interface LegalNoticeHighProps {
   type: 'copyright' | 'security' | 'privacy' | 'thirdparty'
   toolName: string
@@ -14,7 +16,7 @@ const NOTICE_CONFIGS = {
     title: 'Copyright & Fair Use Notice',
     bg: '#FEF3C7', border: '#FCD34D', textColor: '#92400E', bodyColor: '#78350F',
     points: [
-      { strong: 'Content ownership:', text: 'All content processed belongs to its original creators and copyright holders. This tool does not host, store, or claim ownership of any user-provided content.' },
+      { strong: 'Content ownership:', text: `All content processed belongs to its original creators and copyright holders. This tool does not host or claim ownership of any user-provided content. ${FILE_HANDLING.server}` },
       { strong: 'Permitted uses:', text: 'Personal reference, fair use commentary, criticism, news reporting, teaching, and research as defined under copyright law.' },
       { strong: 'Not permitted:', text: 'Republishing copyrighted content as your own, commercial use without permission from the copyright holder, or violating intellectual property rights.' },
     ],
@@ -27,7 +29,7 @@ const NOTICE_CONFIGS = {
     points: [
       { strong: 'Authorization required:', text: 'You must own this document or have explicit permission from the owner to modify its security settings. Unauthorized modification of documents may violate computer fraud and copyright laws.' },
       { strong: 'Legal compliance:', text: 'This tool is intended for legitimate purposes such as recovering access to your own documents or applying security to documents you own.' },
-      { strong: 'Privacy:', text: 'Documents are processed in-memory and auto-deleted within 1 hour. We do not store, log, or share your file contents.' },
+      { strong: 'Privacy:', text: `${FILE_HANDLING.server} We do not log or share your file contents.` },
     ],
     ackText: 'I confirm that I have authorization to modify this document and will use this tool only for lawful purposes.',
   },
@@ -36,8 +38,8 @@ const NOTICE_CONFIGS = {
     title: 'Privacy & Data Notice',
     bg: '#F3E8FF', border: '#D8B4FE', textColor: '#6B21A8', bodyColor: '#581C87',
     points: [
-      { strong: 'Sensitive data:', text: 'This tool may process content containing personal information. Files are processed in-memory and auto-deleted within 1 hour.' },
-      { strong: 'No tracking:', text: 'We do not log, store, share, or analyze the content of your files. URLs and queries are not retained.' },
+      { strong: 'Sensitive data:', text: `This tool may process content containing personal information. ${FILE_HANDLING.server}` },
+      { strong: 'No tracking:', text: 'We do not log, share, or analyze the content of your files. URLs and queries are not retained.' },
       { strong: 'Your responsibility:', text: 'Do not process content containing third-party personal data without proper authorization (GDPR, CCPA, HIPAA, etc.).' },
     ],
     ackText: 'I understand that I am responsible for ensuring I have the right to process any content I submit through this tool.',

@@ -3,6 +3,7 @@ import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import FileAutoDeletedNotice from '@/components/FileAutoDeletedNotice'
 import ToolPageSEO from '@/components/ToolPageSEO'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -64,7 +65,7 @@ export default function HeicToJpgPage() {
 
       <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
         <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'Files auto-deleted in 1 hour'},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
+          {[{icon:'🔒',text:FILE_HANDLING_CHIP.server},{icon:'🛡',text:'HTTPS encrypted'},{icon:'⚡',text:'Fast processing'},{icon:'🆓',text:'100% free, no signup'}].map(item => (
             <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -120,14 +121,14 @@ export default function HeicToJpgPage() {
       <ToolPageSEO
         toolName="HEIC to JPG"
         whatIs="HEIC is the image format iPhones use by default to save photos — it stores high quality in a small file. The problem is that HEIC isn't widely supported outside Apple devices: many Windows PCs, websites, and apps can't open it. Converting HEIC to JPG turns your iPhone photos into the universal JPG format that works everywhere, so you can share, upload, edit, and view them on any device without compatibility issues."
-        whatIsExtended="If you've ever emailed an iPhone photo to someone on Windows and they couldn't open it, HEIC was the reason. Apple adopted HEIC because it saves space while keeping quality, but the rest of the world still runs on JPG. ConvertDox converts HEIC (and HEIF) files to clean JPG images, preserving the quality of your photos. Files are processed securely and deleted within minutes, with no watermark — so you can convert personal photos with confidence."
+        whatIsExtended={`If you've ever emailed an iPhone photo to someone on Windows and they couldn't open it, HEIC was the reason. Apple adopted HEIC because it saves space while keeping quality, but the rest of the world still runs on JPG. ConvertDox converts HEIC (and HEIF) files to clean JPG images, preserving the quality of your photos. Files are processed securely, with no watermark — so you can convert personal photos with confidence. ${FILE_HANDLING.server}`}
         howToUse={[
           'Upload your HEIC photo by clicking the upload area or dragging it in',
           'Wait while the file uploads and converts',
           'The tool turns the HEIC image into a standard JPG',
           'Adjust quality if the option is available',
           'Download your JPG, ready to use on any device or platform',
-          'Your original file is automatically deleted from our servers within minutes',
+          FILE_HANDLING.server,
         ]}
         useCases={[
           { title: 'Sharing With Windows Users', description: 'Convert iPhone photos to JPG so friends, family, or colleagues on Windows can open them without special software.' },
@@ -150,7 +151,7 @@ export default function HeicToJpgPage() {
           { question: 'Why won\'t my iPhone photos open on Windows?', answer: 'iPhones save photos as HEIC by default, which many Windows PCs and apps can\'t read. Converting to JPG fixes this — JPG opens on virtually any device.' },
           { question: 'Will I lose quality converting HEIC to JPG?', answer: 'The conversion preserves your photo\'s quality. JPG files are slightly larger than HEIC but look the same and work everywhere.' },
           { question: 'Can I stop my iPhone saving as HEIC?', answer: 'Yes. Go to Settings > Camera > Formats and choose "Most Compatible" to capture photos as JPG instead of HEIC.' },
-          { question: 'Are my photos private?', answer: 'Yes. Your photo is uploaded securely, converted, and automatically deleted from our servers within minutes. We never store, view, or share your images.' },
+          { question: 'Are my photos private?', answer: `Yes. Your photo is uploaded securely and converted. ${FILE_HANDLING.server} We never view or share your images.` },
           { question: 'Does it work with HEIF files too?', answer: 'Yes. HEIF files (closely related to HEIC) are also supported and convert to JPG the same way.' },
         ]}
         relatedTools={[

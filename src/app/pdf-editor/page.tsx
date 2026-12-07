@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import DeleteFileNowButton from '@/components/DeleteFileNowButton'
+import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || ''
 
@@ -167,7 +168,7 @@ export default function PdfEditorPage() {
       {/* Trust bar */}
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '16px 24px 0' }}>
         <div style={{ background: '#F0FDF4', border: '1.5px solid #BBF7D0', borderRadius: '12px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' as const, justifyContent: 'center' }}>
-          {[{ icon: '🔒', text: 'Files auto-deleted within 1 hour' }, { icon: '🛡', text: 'HTTPS encrypted' }, { icon: '⚡', text: 'No signup required' }, { icon: '🆓', text: '100% free' }].map(item => (
+          {[{ icon: '🔒', text:FILE_HANDLING_CHIP.server }, { icon: '🛡', text: 'HTTPS encrypted' }, { icon: '⚡', text: 'No signup required' }, { icon: '🆓', text: '100% free' }].map(item => (
             <span key={item.text} style={{ fontSize: '13px', color: '#166534', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ fontSize: '16px' }}>{item.icon}</span>{item.text}
             </span>
@@ -256,7 +257,7 @@ export default function PdfEditorPage() {
 
             {/* Privacy note */}
             <div style={{ marginBottom: '20px', fontSize: '12px', color: '#94a3b8', lineHeight: 1.5 }}>
-              Your file is held securely on our server only while you edit (auto-deletes within 1 hour). Use &quot;Delete my file now&quot; to remove it instantly.
+              Your file is held securely on our server only while you edit. {FILE_HANDLING.server} Use &quot;Delete my file now&quot; to remove it instantly.
             </div>
 
             {/* Page grid */}

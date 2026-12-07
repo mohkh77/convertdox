@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import NavBar from '@/components/NavBar'
+import FileHandlingNote from '@/components/FileHandlingNote'
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -48,6 +49,7 @@ export default function EmailWriter() {
       </div>
 
       <div style={{ maxWidth:'860px', margin:'32px auto 0', padding:'0 24px 48px' }}>
+        <FileHandlingNote />
         <div style={{ background:'white', padding:'32px', borderRadius:'16px', boxShadow:'0 1px 3px rgba(0,0,0,0.05)' }}>
           <div style={{ marginBottom:'20px' }}>
             <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>What is this email about? <span style={{ color:'#E85D04' }}>*</span></label>

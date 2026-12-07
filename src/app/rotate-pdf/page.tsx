@@ -131,30 +131,6 @@ export default function RotatePdfPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Rotate a PDF</h2>
-          <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your PDF by clicking "Select PDF" or dragging it into the area above.','Choose your rotation angle: 90° clockwise, 180°, or 90° counter-clockwise.','Click the orange "Rotate PDF" button.','Your rotated PDF downloads automatically — all pages rotated uniformly.'].map((s,i) => (
-              <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'Does it rotate all pages?', a:'Yes — all pages in the PDF are rotated by the selected angle. Per-page rotation is planned for a future update.' },
-            { q:'Will rotation reduce quality?', a:'No. Rotation is a lossless geometric operation. Text, images, and vector graphics remain at full quality.' },
-            { q:'Is there a file size limit?', a:'Yes, PDFs up to 100 MB are supported.' },
-            { q:'Are my files kept private?', a:'Yes. Files are sent over HTTPS and deleted from our server within 1 hour.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="Rotate PDF"
         whatIs="Rotating a PDF means permanently changing the orientation of one or more pages — turning them 90, 180, or 270 degrees so they display and print the right way up. This is essential when a scanned document comes out sideways or upside down, or when a file mixes portrait and landscape pages that need to be aligned. A PDF rotator fixes the orientation and saves it into the file itself, so the correction sticks no matter where the document is opened."

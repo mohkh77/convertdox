@@ -117,30 +117,6 @@ export default function HeicToJpgPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Convert HEIC to JPG</h2>
-          <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['AirDrop or transfer your HEIC photo from iPhone to your computer.','Upload the .heic file here.','Click "Convert HEIC to JPG" — conversion happens on our server.','Download the JPG and use it anywhere.'].map((s,i) => (
-              <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'Will quality be lost in the conversion?', a:'Minimal quality loss. HEIC uses more efficient compression than JPG. The converted JPG will be slightly larger in file size but visually near-identical at high quality settings.' },
-            { q:'Can I convert multiple HEIC files at once?', a:'Currently single-file conversion is supported. For batch conversion, try our Batch Convert Images tool.' },
-            { q:'Why can\'t Windows open HEIC files?', a:'HEIC requires the HEVC codec which is not included in Windows by default. Converting to JPG is the easiest solution for cross-platform compatibility.' },
-            { q:'Is there a file size limit?', a:'HEIC files up to 50 MB are supported.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="HEIC to JPG"
         whatIs="HEIC is the image format iPhones use by default to save photos — it stores high quality in a small file. The problem is that HEIC isn't widely supported outside Apple devices: many Windows PCs, websites, and apps can't open it. Converting HEIC to JPG turns your iPhone photos into the universal JPG format that works everywhere, so you can share, upload, edit, and view them on any device without compatibility issues."

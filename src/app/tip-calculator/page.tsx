@@ -117,29 +117,6 @@ export default function TipCalculatorPage() {
           </div>
         </div>
 
-        {/* Related */}
-        <div style={{ marginTop:'36px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',marginBottom:'14px' }}>Related Tools</h2>
-          <div style={{ display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'12px' }}>
-            {[{href:'/percentage-calculator',icon:'%',name:'Percentage Calculator',desc:'Quick % math'},{href:'/discount-calculator',icon:'🏷',name:'Discount Calculator',desc:'Sale price finder'},{href:'/bmi-calculator',icon:'⚖️',name:'BMI Calculator',desc:'Body mass index'}].map(t=>(
-              <a key={t.href} href={t.href} style={{ background:'white',border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'14px',textDecoration:'none',display:'flex',gap:'10px',alignItems:'flex-start',boxShadow:'0 2px 8px rgba(15,42,74,0.04)' }}>
-                <div style={{ width:'36px',height:'36px',background:'#FFF7ED',borderRadius:'8px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'18px',flexShrink:0 }}>{t.icon}</div>
-                <div><div style={{ fontSize:'13px',fontWeight:700,color:'#0F2A4A' }}>{t.name}</div><div style={{ fontSize:'12px',color:'#94a3b8',marginTop:'2px' }}>{t.desc}</div></div>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* FAQ */}
-        <div style={{ marginTop:'36px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',marginBottom:'14px' }}>FAQ</h2>
-          {[{q:'How much should I tip?',a:'Standard in the US is 15-20% for sit-down restaurants. 10% for takeout. 20-25% for exceptional service.'},{q:'How does the bill split work?',a:'Enter the number of people and we divide the total (bill + tip) equally among everyone.'},{q:'Is this calculator free?',a:'Yes, 100% free forever. No sign-up needed.'}].map((item,i)=>(
-            <details key={i} style={{ border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'14px 18px',marginBottom:'8px',background:'white' }}>
-              <summary style={{ fontWeight:700,fontSize:'14px',color:'#0F2A4A',cursor:'pointer',listStyle:'none',display:'flex',justifyContent:'space-between',alignItems:'center' }}>{item.q}<span style={{ color:'#E85D04',fontSize:'20px',fontWeight:300 }}>+</span></summary>
-              <p style={{ marginTop:'10px',fontSize:'14px',color:'#64748b',lineHeight:'1.7' }}>{item.a}</p>
-            </details>
-          ))}
-        </div>
       </div>
       <RelatedTools currentPath="/tip-calculator" />
 
@@ -181,6 +158,7 @@ export default function TipCalculatorPage() {
             { q:'How do I tip for takeout?', a:'A flat 10% is customary for takeout where staff bagged and packaged your order. No tip is acceptable for simple counter pickup, especially at quick-service restaurants.' },
             { q:'Is a 20% tip mandatory?', a:'No — tips are gratuities by definition. That said, in tipping cultures (US, Canada) less than 15% for sit-down service is generally read as a complaint. Large parties often have an automatic service charge already added.' },
             { q:'How do I split a bill unevenly?', a:'Use itemized splitting: each person pays their own items plus a proportional share of tax and tip. For a quick fix, sort the bill into rough thirds (cheap / medium / expensive eaters) and assign accordingly.' },
+            { q:'How does the bill split work?', a:'Enter the number of people and we divide the total (bill + tip) equally among everyone.' },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'10px',padding:'14px 18px',marginBottom:'8px' }}>
               <summary style={{ fontSize:'15px',fontWeight:600,color:'#0F2A4A',cursor:'pointer' }}>{faq.q}</summary>

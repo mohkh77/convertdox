@@ -130,22 +130,6 @@ export default function ImageConvertPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'Which format should I choose?', a:'WebP is usually the best choice — it offers excellent compression and is supported in all modern browsers. Use PNG for transparency, JPG for maximum compatibility, AVIF for cutting-edge size reduction.' },
-            { q:'Will quality be lost?', a:'JPG and WebP conversions are lossy by default — some quality loss is expected. PNG is lossless. AVIF offers excellent lossy compression.' },
-            { q:'Is there a file size limit?', a:'Yes, images up to 20 MB are supported.' },
-            { q:'Are my files kept private?', a:'Yes. Files are sent over HTTPS and deleted within 1 hour.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="Image Converter"
         whatIs="An image converter changes a picture from one file format to another — for example JPG to PNG, PNG to WebP, or HEIC to JPG. Different formats are good at different things: JPG is small and universal for photos, PNG supports transparency and sharp graphics, and WebP and AVIF are modern formats that offer excellent quality at much smaller sizes. Converting lets you use the right format for the job, or change a file into something a particular app or website will accept."

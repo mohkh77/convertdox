@@ -283,48 +283,6 @@ export default function WordCounterPage() {
           </div>
         </div>
 
-        {/* ── Related Tools ────────────────────────────────── */}
-        <div style={{ marginTop: '40px' }}>
-          <h2 style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: '20px', fontWeight: 700, color: '#0F2A4A', marginBottom: '14px' }}>
-            Related Tools
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
-            {[
-              { href: '/text-case-converter', icon: '🔤', name: 'Text Case Converter',  desc: 'UPPER, lower, Title case' },
-              { href: '/lorem-ipsum',          icon: '📄', name: 'Lorem Ipsum Generator', desc: 'Placeholder text' },
-              { href: '/password-generator',   icon: '🔑', name: 'Password Generator',    desc: 'Secure passwords' },
-            ].map(tool => (
-              <a key={tool.href} href={tool.href} style={{ background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '14px', textDecoration: 'none', display: 'flex', gap: '10px', alignItems: 'flex-start', transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(15,42,74,0.04)' }}>
-                <div style={{ width: '36px', height: '36px', background: '#FFF7ED', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', flexShrink: 0 }}>{tool.icon}</div>
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#0F2A4A' }}>{tool.name}</div>
-                  <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>{tool.desc}</div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* ── FAQ ──────────────────────────────────────────── */}
-        <div style={{ marginTop: '40px', maxWidth: '720px' }}>
-          <h2 style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: '20px', fontWeight: 700, color: '#0F2A4A', marginBottom: '14px' }}>
-            Frequently Asked Questions
-          </h2>
-          {[
-            { q: 'Is this word counter free?', a: 'Yes, 100% free. No account, no sign-up, no limits. Works instantly in your browser.' },
-            { q: 'Is my text saved or sent to a server?', a: 'No. Your text stays entirely in your browser. Nothing is sent to any server. Complete privacy.' },
-            { q: 'How is reading time calculated?', a: 'Based on the average adult reading speed of 200 words per minute. Speaking time uses 130 words per minute.' },
-            { q: 'What does "unique words" mean?', a: 'The number of different words in your text, ignoring duplicates. High unique word count means more varied vocabulary.' },
-          ].map((item, i) => (
-            <details key={i} style={{ border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '14px 18px', marginBottom: '8px', background: 'white' }}>
-              <summary style={{ fontWeight: 700, fontSize: '14px', color: '#0F2A4A', cursor: 'pointer', listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                {item.q}
-                <span style={{ color: '#E85D04', fontSize: '20px', fontWeight: 300 }}>+</span>
-              </summary>
-              <p style={{ marginTop: '10px', fontSize: '14px', color: '#64748b', lineHeight: '1.7' }}>{item.a}</p>
-            </details>
-          ))}
-        </div>
       </div>
 
       <RelatedTools currentPath="/word-counter" />
@@ -367,6 +325,7 @@ export default function WordCounterPage() {
             { q:'Does it work offline?', a:'After the first visit, the page is cached by your browser, so it generally works offline. For guaranteed offline use, save the page as a bookmark while online.' },
             { q:'Can I count words in multiple languages?', a:'Yes — the counter is Unicode-aware and works with English, French, Spanish, German, Chinese, Japanese, Arabic, Hindi, and more. Note that CJK languages (Chinese, Japanese, Korean) don\'t use spaces between words, so the count reflects characters or runs of characters rather than &ldquo;words&rdquo; in the Western sense.' },
             { q:'How accurate is reading time?', a:'Reading time uses 200 words per minute — the average adult silent reading speed. Speaking time uses 130 words per minute. Both are good estimates for typical prose; technical content reads slower.' },
+            { q:'What does "unique words" mean?', a:'The number of different words in your text, ignoring duplicates. A high unique word count means more varied vocabulary.' },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'10px',padding:'14px 18px',marginBottom:'8px' }}>
               <summary style={{ fontSize:'15px',fontWeight:600,color:'#0F2A4A',cursor:'pointer' }}>{faq.q}</summary>

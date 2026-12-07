@@ -226,22 +226,6 @@ export default function ResizeImagePage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'Will the aspect ratio be maintained?', a:'Yes — if you only set the width, height is calculated automatically. If you set both, the image will be resized to exactly those dimensions (may distort).' },
-            { q:'What formats are supported?', a:'JPG, PNG, WebP, and BMP. The output format matches the input.' },
-            { q:'Is there a file size limit?', a:'Yes, images up to 20 MB are supported.' },
-            { q:'Are my files kept private?', a:'Yes. Files are sent over HTTPS and deleted within 1 hour.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="Image Resizer"
         whatIs="Resizing an image means changing its dimensions — the width and height measured in pixels. This is different from compressing: resizing changes how big the image is, while compression changes how much space it takes up. You resize an image to fit a specific space: a profile picture that needs to be a certain size, a banner with exact dimensions, or a photo that's simply too large for where you want to use it."

@@ -166,21 +166,6 @@ export default function QRGeneratorPage() {
           </div>
         </div>
 
-        {/* FAQ */}
-        <div style={{ marginTop:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',marginBottom:'14px' }}>FAQ</h2>
-          {[
-            { q:'Is this QR code generator free?', a:'Yes, 100% free. No sign-up needed. Generate and download unlimited QR codes.' },
-            { q:'Can I use QR codes for my business?', a:'Absolutely. All QR codes generated here are free to use commercially.' },
-            { q:'How do I scan a QR code?', a:'Open your phone camera and point it at the QR code. Most phones scan automatically without an app.' },
-            { q:'Can I make a WiFi QR code?', a:'Yes! Click the WiFi tab, enter your network name and password, then share the QR code with guests.' },
-          ].map((item,i) => (
-            <details key={i} style={{ border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'14px 18px',marginBottom:'8px',background:'white' }}>
-              <summary style={{ fontWeight:700,fontSize:'14px',color:'#0F2A4A',cursor:'pointer',listStyle:'none',display:'flex',justifyContent:'space-between' }}>{item.q}<span style={{ color:'#E85D04',fontSize:'20px',fontWeight:300 }}>+</span></summary>
-              <p style={{ marginTop:'10px',fontSize:'14px',color:'#64748b',lineHeight:'1.7' }}>{item.a}</p>
-            </details>
-          ))}
-        </div>
       </div>
       <RelatedTools currentPath="/qr-generator" />
 
@@ -222,6 +207,8 @@ export default function QRGeneratorPage() {
             { q:'What is the maximum data in a QR code?', a:'Up to 7,089 numeric characters or 4,296 alphanumeric characters in the largest version. In practice, anything over 300 characters becomes visually dense and harder to scan reliably.' },
             { q:'Can I customize QR code colours?', a:'Yes. Pick any foreground and background colour. The only rule: keep contrast high. Dark-on-light works best; some scanners struggle with light-on-dark or low-contrast pairings.' },
             { q:'Do QR codes expire?', a:'Static QR codes generated here do not expire — there is no server, no account, and no renewal. The code only stops working if the URL or content it points to becomes unavailable.' },
+            { q:'Can I use QR codes for my business?', a:'Absolutely. All QR codes generated here are free to use commercially.' },
+            { q:'Can I make a WiFi QR code?', a:'Yes! Click the WiFi tab, enter your network name and password, then share the QR code with guests.' },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'10px',padding:'14px 18px',marginBottom:'8px' }}>
               <summary style={{ fontSize:'15px',fontWeight:600,color:'#0F2A4A',cursor:'pointer' }}>{faq.q}</summary>

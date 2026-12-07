@@ -115,31 +115,6 @@ export default function PdfToWordPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Convert PDF to Word</h2>
-          <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your PDF by clicking "Select PDF" or dragging it into the area above.','Click "Convert to Word" — our server extracts text and structure from the PDF.','Wait up to 1 minute for large or complex documents.','Your .docx file downloads automatically and can be opened in Microsoft Word or Google Docs.'].map((s,i) => (
-              <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'What kinds of PDFs convert best?', a:'Text-heavy PDFs with simple layouts convert most accurately. Multi-column layouts, complex tables, and documents with many images may lose formatting.' },
-            { q:'Can it convert scanned PDFs?', a:'No. Scanned PDFs are image-only — there is no embedded text to extract. You would need OCR software for those.' },
-            { q:'How long does conversion take?', a:'Most PDFs convert in under 30 seconds. Large or complex files may take up to 1 minute. Please wait and do not close the tab.' },
-            { q:'Is there a file size limit?', a:'Yes, PDFs up to 50 MB are supported.' },
-            { q:'Are my files safe?', a:'Yes. Files are sent over HTTPS and deleted from our server within 1 hour.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <LegalFooter toolName="PDF to Word" type="copyright" />
       <ToolPageSEO
         toolName="PDF to Word"
@@ -172,10 +147,10 @@ export default function PdfToWordPage() {
         faqs={[
           { question: 'Is the PDF to Word converter free?', answer: 'Yes, completely free with no signup and no watermark added to the converted document.' },
           { question: 'Will the formatting be preserved?', answer: 'For text-based PDFs, formatting like headings, paragraphs, and basic layout is preserved well. Very complex layouts may need minor adjustments after conversion.' },
-          { question: 'Can I convert a scanned PDF?', answer: 'Scanned PDFs are images of text, so they convert best after OCR (optical character recognition). Try our PDF OCR tool first if the text in your PDF isn\'t selectable.' },
+          { question: 'Can I convert a scanned PDF?', answer: 'Not directly. A scanned PDF is a picture of each page with no text inside it, so there is nothing for the converter to extract. Use our PDF OCR tool to pull the text out of a scanned PDF instead.' },
           { question: 'Are my files private?', answer: 'Yes. Your PDF is uploaded securely, converted, and automatically deleted from our servers within minutes. We never store or read your documents.' },
           { question: 'What format is the output?', answer: 'The output is a .docx file, which opens in Microsoft Word, Google Docs, LibreOffice, and virtually any modern word processor.' },
-          { question: 'Is there a file size limit?', answer: 'You can convert large files, though very large or image-heavy PDFs take longer to process.' },
+          { question: 'Is there a file size limit?', answer: 'Yes. PDFs up to 50 MB are supported. Most convert in under 30 seconds; large or complex files can take up to a minute, so keep the tab open.' },
         ]}
         relatedTools={[
           { name: 'Word to PDF', slug: 'word-to-pdf', description: 'Convert Word documents to PDF' },

@@ -119,30 +119,6 @@ export default function CompressPdfPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Compress a PDF</h2>
-          <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your PDF by clicking "Select PDF" or dragging it into the area above.','Click the orange "Compress PDF" button.','Our server optimises the file — removing redundant data and compressing images.','Your compressed PDF downloads automatically with a size comparison shown.'].map((s,i) => (
-              <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'How much compression can I expect?', a:'Results vary by PDF content. Image-heavy PDFs often shrink 50–80%. Text-only PDFs compress less, typically 10–30%.' },
-            { q:'Will the quality be reduced?', a:'Slightly for image-heavy PDFs — we use balanced compression that preserves readability. Text and vector graphics are lossless.' },
-            { q:'Is there a file size limit?', a:'Yes, the PDF can be up to 100 MB.' },
-            { q:'Are my files safe?', a:'Yes. Files are sent over HTTPS and auto-deleted from our servers within 1 hour.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="Compress PDF"
         whatIs="Compressing a PDF means reducing its file size while keeping the document readable and intact. PDFs often balloon in size because of high-resolution images, embedded fonts, and scanned pages. A PDF compressor shrinks these elements — downsampling images, removing redundant data, and optimizing the file structure — so the document is small enough to email, upload, or store without hitting size limits."
@@ -177,7 +153,7 @@ export default function CompressPdfPage() {
           { question: 'Are my files private?', answer: 'Yes. Your PDF is uploaded securely, compressed, and automatically deleted from our servers within minutes. We never store or read your files.' },
           { question: 'How much smaller will my file get?', answer: 'It depends on the content. Image-heavy and scanned PDFs can shrink by 50% or more, while text-only files compress less because they\'re already small.' },
           { question: 'Can I compress a password-protected PDF?', answer: 'Remove the password first with our Unlock PDF tool, then compress the unlocked file.' },
-          { question: 'Is there a file size limit?', answer: 'You can compress large files, though very large uploads take longer to process. If a file is extremely large, compress it in stages.' },
+          { question: 'Is there a file size limit?', answer: 'Yes. PDFs up to 100 MB are supported. Very large files take longer to upload and process.' },
         ]}
         relatedTools={[
           { name: 'Merge PDF', slug: 'merge-pdf', description: 'Combine multiple PDFs into one file' },

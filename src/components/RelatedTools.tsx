@@ -1,4 +1,7 @@
 import React from 'react'
+import { TOOLS } from '@/lib/tools'
+
+const LIVE_TOOL_HREFS = new Set(TOOLS.map(t => t.href))
 
 const TOOL_NAMES: Record<string, string> = {
   '/word-counter': 'Word Counter',
@@ -115,7 +118,8 @@ interface RelatedToolsProps {
 }
 
 export default function RelatedTools({ currentPath }: RelatedToolsProps) {
-  const related = TOOL_RELATIONSHIPS[currentPath] ?? DEFAULT_RELATED
+  // Only link to tools that exist in the registry (the map above has a few never-built tools).
+  const related = (TOOL_RELATIONSHIPS[currentPath] ?? DEFAULT_RELATED).filter(href => LIVE_TOOL_HREFS.has(href))
 
   return (
     <div style={{ maxWidth: '720px', margin: '0 auto', padding: '0 20px 40px' }}>

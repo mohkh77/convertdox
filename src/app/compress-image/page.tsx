@@ -138,22 +138,6 @@ export default function CompressImagePage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'What quality setting should I use?', a:'70% is a good default — noticeable compression with acceptable quality. For web images 60-75% is standard. Use 85-90% for print.' },
-            { q:'Which formats are supported?', a:'JPG, PNG, and WebP. Output format matches the input format.' },
-            { q:'Is there a file size limit?', a:'Yes, images up to 20 MB are supported.' },
-            { q:'Are my files kept private?', a:'Yes. Files are sent over HTTPS and deleted within 1 hour.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="Image Compressor"
         whatIs="Compressing an image means reducing its file size while keeping it looking as close to the original as possible. Photos from phones and cameras are often several megabytes each — far larger than needed for websites, email, or messaging. An image compressor removes redundant data and optimizes how the image is stored, producing a much smaller file that loads faster and uploads easily, with little or no visible difference in quality."

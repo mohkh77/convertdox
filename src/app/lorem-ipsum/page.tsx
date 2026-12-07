@@ -137,20 +137,6 @@ export default function LoremIpsumPage() {
           </div>
         )}
 
-        {/* FAQ */}
-        <div style={{ marginTop:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',marginBottom:'14px' }}>FAQ</h2>
-          {[
-            { q:'What is Lorem Ipsum?', a:'Lorem ipsum is placeholder text used in design and publishing. It comes from a scrambled passage of Latin by Cicero, used since the 1500s.' },
-            { q:'Why use Lorem Ipsum?', a:'It allows designers to focus on layout and visual design without being distracted by readable content.' },
-            { q:'Is it free to use?', a:'Yes, completely free. Generate unlimited placeholder text.' },
-          ].map((item,i) => (
-            <details key={i} style={{ border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'14px 18px',marginBottom:'8px',background:'white' }}>
-              <summary style={{ fontWeight:700,fontSize:'14px',color:'#0F2A4A',cursor:'pointer',listStyle:'none',display:'flex',justifyContent:'space-between' }}>{item.q}<span style={{ color:'#E85D04',fontSize:'20px',fontWeight:300 }}>+</span></summary>
-              <p style={{ marginTop:'10px',fontSize:'14px',color:'#64748b',lineHeight:'1.7' }}>{item.a}</p>
-            </details>
-          ))}
-        </div>
       </div>
       <RelatedTools currentPath="/lorem-ipsum" />
 

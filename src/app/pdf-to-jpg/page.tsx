@@ -105,30 +105,6 @@ export default function PdfToJpgPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
-        <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Convert PDF to JPG</h2>
-          <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your PDF by clicking "Select PDF" or dragging it into the area above.','Click "Convert to JPG" — our server renders each page as a high-quality image.','A ZIP file containing one JPG per page downloads automatically.','Open the ZIP to find your images named page-1.jpg, page-2.jpg, etc.'].map((s,i) => (
-              <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'What image quality do I get?', a:'Pages are rendered at 150 DPI by default — crisp enough for most uses. Higher DPI options are planned.' },
-            { q:'Does it convert all pages?', a:'Yes — every page in your PDF becomes a separate JPG image, all bundled in a single ZIP download.' },
-            { q:'What about PNG format?', a:'PNG export is coming soon. For now JPG provides a good balance of quality and file size.' },
-            { q:'Is there a file size limit?', a:'Yes, the PDF can be up to 100 MB.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
-      </div>
       <ToolPageSEO
         toolName="PDF to JPG"
         whatIs="Converting PDF to JPG means turning the pages of a PDF document into individual JPG image files — one image per page. This is useful when you need to use a PDF page as a picture: posting it on social media, embedding it in a presentation, displaying it on a website, or sharing it where images work better than documents. A PDF to JPG converter renders each page as a high-quality image you can use anywhere images are supported."
@@ -163,7 +139,7 @@ export default function PdfToJpgPage() {
           { question: 'Can I control the image quality?', answer: 'Where resolution options are available, you can choose higher quality for sharper images or lower for smaller file sizes.' },
           { question: 'Should I use JPG or PNG?', answer: 'JPG is great for pages containing photos and is smaller in size. If your page has sharp text or line art, our PDF to PNG tool may look crisper.' },
           { question: 'Are my files private?', answer: 'Yes. Your PDF is uploaded securely, converted, and automatically deleted from our servers within minutes. We never store or read your files.' },
-          { question: 'Is there a page or size limit?', answer: 'You can convert multi-page documents, though very large or high-resolution files take longer to process.' },
+          { question: 'Is there a page or size limit?', answer: 'PDFs up to 100 MB are supported. Very large or high-resolution files take longer to process.' },
         ]}
         relatedTools={[
           { name: 'JPG to PDF', slug: 'jpg-to-pdf', description: 'Convert JPG images into a PDF' },

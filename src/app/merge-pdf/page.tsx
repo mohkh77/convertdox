@@ -168,23 +168,6 @@ export default function MergePdfPage() {
       <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Merge PDFs</h2>
-          <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {[
-              'Click "Select PDFs" or drag your PDF files into the upload area.',
-              'Add at least 2 PDF files (up to 20 at a time).',
-              'Reorder them using the ↑ and ↓ arrows — the order here becomes the page order in the merged file.',
-              'Click the orange "Merge PDFs" button.',
-              'Your merged PDF downloads automatically — no email, no signup required.',
-            ].map((step, i) => (
-              <li key={i} style={{ marginBottom:'10px' }}>
-                <strong style={{ color:'#0F2A4A' }}>Step {i + 1}:</strong> {step}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:'14px' }}>
             {[
@@ -202,21 +185,6 @@ export default function MergePdfPage() {
           </div>
         </section>
 
-        <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'Is there a file size limit?', a:'Each PDF can be up to 100 MB. You can merge up to 20 PDFs in one go.' },
-            { q:'Are my files kept private?', a:'Yes. Files are sent over HTTPS, processed immediately, and auto-deleted from our servers within 1 hour. We never share your files.' },
-            { q:'Will merging reduce PDF quality?', a:'No. Merging is a lossless operation — original resolution, fonts, and formatting of every page are preserved exactly.' },
-            { q:'Can I merge password-protected PDFs?', a:'Not yet. Password-protected PDFs need to be unlocked first. We plan to add an unlock feature soon.' },
-            { q:'Why does it take a few seconds?', a:'Your files are uploaded to our server, processed by a PDF engine, then the merged file is sent back. Larger files naturally take a bit longer.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px', color:'#64748b', lineHeight:'1.7', marginTop:'10px', marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
-        </section>
       </div>
       <ToolPageSEO
         toolName="Merge PDF"
@@ -251,7 +219,7 @@ export default function MergePdfPage() {
           { question: 'Are my files kept private?', answer: 'Yes. Files are uploaded over an encrypted connection, merged, and automatically deleted from our servers within minutes. We never store, read, or share your documents.' },
           { question: 'Can I change the order of pages?', answer: 'You can arrange the order of the files before merging by dragging them into place. To reorder individual pages within a file, use our PDF Editor tool first.' },
           { question: 'Will merging reduce the quality of my PDFs?', answer: 'No. Merging combines the original files without recompressing them, so text stays sharp and images keep their original resolution.' },
-          { question: 'Is there a limit on file size or number of files?', answer: 'There\'s no strict limit, though very large files or dozens of documents at once will take longer to upload and process.' },
+          { question: 'Is there a limit on file size or number of files?', answer: 'Yes. Each PDF can be up to 100 MB, and you can merge up to 20 PDFs at once.' },
           { question: 'Can I merge password-protected PDFs?', answer: 'You\'ll need to remove the password first using our Unlock PDF tool, then merge the unlocked files.' },
         ]}
         relatedTools={[

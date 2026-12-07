@@ -9,7 +9,6 @@ import Link from 'next/link'
 import NavBar from '@/components/NavBar'
 import ToolPageSEO from '@/components/ToolPageSEO'
 import TrustStrip from '@/components/TrustStrip'
-import RelatedTools from '@/components/RelatedTools'
 
 export default function BMICalculatorPage() {
   const [unit, setUnit] = useState<'metric'|'imperial'>('metric')
@@ -159,30 +158,9 @@ export default function BMICalculatorPage() {
           </div>
         </div>
 
-        {/* FAQ */}
-        <div style={{ marginTop:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',marginBottom:'14px' }}>FAQ</h2>
-          {[{q:'What is a healthy BMI?',a:'A BMI between 18.5 and 24.9 is considered normal weight for most adults.'},{q:'Is BMI accurate?',a:'BMI is a useful screening tool but has limitations — it doesn\'t account for muscle mass, bone density, or body fat distribution. Always consult a doctor for medical advice.'},{q:'How is BMI calculated?',a:'BMI = weight(kg) ÷ height(m)². In imperial: BMI = (weight(lbs) ÷ height(in)²) × 703.'}].map((item,i)=>(
-            <details key={i} style={{ border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'14px 18px',marginBottom:'8px',background:'white' }}>
-              <summary style={{ fontWeight:700,fontSize:'14px',color:'#0F2A4A',cursor:'pointer',listStyle:'none',display:'flex',justifyContent:'space-between',alignItems:'center' }}>{item.q}<span style={{ color:'#E85D04',fontSize:'20px',fontWeight:300 }}>+</span></summary>
-              <p style={{ marginTop:'10px',fontSize:'14px',color:'#64748b',lineHeight:'1.7' }}>{item.a}</p>
-            </details>
-          ))}
-        </div>
       </div>
-      <RelatedTools currentPath="/bmi-calculator" />
 
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
-        <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the BMI Calculator</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Get your BMI and category in seconds — metric, imperial, or mixed units. No sign-up.</p>
-          <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
-            <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Choose your unit system — metric (kg / cm) or imperial (lbs / ft + in).</li>
-            <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 2:</strong> Enter your height.</li>
-            <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 3:</strong> Enter your weight.</li>
-            <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 4:</strong> Read your BMI value and the category it falls into.</li>
-          </ol>
-        </section>
 
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
@@ -200,22 +178,6 @@ export default function BMICalculatorPage() {
               </div>
             ))}
           </div>
-        </section>
-
-        <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
-          {[
-            { q:'Is BMI accurate for athletes?', a:'Often not. Muscle weighs more than fat, so resistance-trained athletes commonly land in the overweight range despite low body-fat percentages. Pair BMI with a body composition test if you train heavily.' },
-            { q:'What BMI is considered healthy?', a:'For most adults, 18.5 to 24.9 is classified as healthy. In adults over 65, slightly higher BMIs (up to about 27) are associated with the best longevity outcomes.' },
-            { q:'Should I use metric or imperial?', a:'Whichever you\'re more comfortable measuring in. The numerical BMI is identical between the two — the conversion factor is built in.' },
-            { q:'How often should I check BMI?', a:'Every few months is plenty if you\'re a healthy weight. If you\'re actively trying to gain or lose, weekly checks are sufficient — daily fluctuations are mostly water and digestion.' },
-            { q:'Can BMI be misleading?', a:'Yes. It doesn\'t distinguish muscle from fat, doesn\'t account for fat distribution (visceral vs subcutaneous), and varies in clinical meaning across ages and ethnicities. Treat it as one signal, not a verdict.' },
-          ].map(faq => (
-            <details key={faq.q} style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'10px',padding:'14px 18px',marginBottom:'8px' }}>
-              <summary style={{ fontSize:'15px',fontWeight:600,color:'#0F2A4A',cursor:'pointer' }}>{faq.q}</summary>
-              <p style={{ fontSize:'14px',color:'#64748b',lineHeight:'1.7',marginTop:'10px',marginBottom:0 }}>{faq.a}</p>
-            </details>
-          ))}
         </section>
 
         <section>

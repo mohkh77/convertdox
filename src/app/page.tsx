@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import Script from 'next/script'
 import NavBar from '@/components/NavBar'
 import LatestBlogPosts from '@/components/LatestBlogPosts'
-import { TOOLS, CATS, TOOL_COUNT_LABEL } from '@/lib/tools'
+import { TOOLS, CATS, TOOL_COUNT_LABEL, getPopularTools, searchTools } from '@/lib/tools'
 import { SITE_FILE_HANDLING, SITE_FILE_HANDLING_SHORT } from '@/lib/file-handling'
 
 const ICON_COLORS: Record<string, string> = {
@@ -1055,7 +1055,7 @@ const JSON_LD = [
 ]
 
 export default function HomePage() {
-  const [activeCat, setActiveCat] = useState('pdf')
+  const [activeCat, setActiveCat] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [recentTools, setRecentTools] = useState<string[]>([])
   const [, setUploadedFile] = useState<File | null>(null)
@@ -1090,6 +1090,14 @@ export default function HomePage() {
     } catch { /* ignore */ }
   }, [])
 
+  // Pre-fill the search from ?q= (the SearchAction in JSON_LD sends Google's search box here).
+  // Read after mount rather than with useSearchParams, which would make this page render client-side.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('q')
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (q) setSearchQuery(q)
+  }, [])
+
   const trackToolClick = (href: string) => {
     setRecentTools(prev => {
       const deduped = [href, ...prev.filter(h => h !== href)].slice(0, 5)
@@ -1098,13 +1106,22 @@ export default function HomePage() {
     })
   }
 
-  const filtered = TOOLS.filter(tool => {
-    const matchesCategory = activeCat === 'all' || tool.cat === activeCat
-    const matchesSearch = !searchQuery ||
-      tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tool.desc.toLowerCase().includes(searchQuery.toLowerCase())
-    return matchesCategory && matchesSearch
-  })
+  // Typing searches the whole registry; otherwise "All" shows the popular tools and a chip its category.
+  const query = searchQuery.trim()
+  const shown = query ? searchTools(query)
+    : activeCat === 'all' ? getPopularTools()
+    : TOOLS.filter(tool => tool.cat === activeCat)
+  const activeCatLabel = CATS.find(cat => cat.id === activeCat)?.label ?? ''
+  const heading = query ? `Results for “${query}”` : activeCat === 'all' ? 'Popular tools' : activeCatLabel
+
+  const onSearchChange = (value: string) => {
+    setSearchQuery(value)
+    if (value.trim()) setActiveCat('all')
+  }
+  const pickCategory = (id: string) => {
+    setActiveCat(id)
+    setSearchQuery('')
+  }
 
   return (
     <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif",maxWidth:'100%',overflowX:'hidden' }}>
@@ -1115,87 +1132,185 @@ export default function HomePage() {
 
       <NavBar />
 
-      {/* Hero */}
-      <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'80px 24px 64px',textAlign:'center' }}>
+      <style>{`
+        .cdx-hero { padding: 48px 24px 36px; }
+        .cdx-search { width: 100%; padding: 16px 48px; border-radius: 14px; border: 2px solid transparent; background: #fff; font-family: inherit; font-size: 16px; color: #0F2A4A; outline: none; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,0.25); transition: border-color 0.15s; }
+        .cdx-search:focus { border-color: #E85D04; }
+        .cdx-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+        .cdx-drop:focus-visible { outline: 2px solid #F48C42; outline-offset: 2px; }
+        .cdx-tools { max-width: 1200px; margin: 0 auto; padding: 28px 24px 56px; }
+        .cdx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .cdx-tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+        .cdx-tool-card { padding: 20px; gap: 12px; }
+        @media (max-width: 640px) {
+          .cdx-hero { padding: 28px 16px 24px; }
+          .cdx-hero-perks { display: none !important; }
+          .cdx-tools { padding: 20px 16px 40px; }
+          .cdx-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
+          .cdx-chips::-webkit-scrollbar { display: none; }
+          .cdx-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+          .cdx-tool-card { padding: 14px; gap: 8px; }
+        }
+      `}</style>
+
+      {/* Hero — short: title, the search, and a one-line upload */}
+      <div className="cdx-hero" style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',textAlign:'center' }}>
         <div style={{ maxWidth:'760px',margin:'0 auto' }}>
-          <div style={{ display:'inline-flex',alignItems:'center',gap:'6px',background:'rgba(255,255,255,0.1)',border:'1px solid rgba(255,255,255,0.2)',borderRadius:'999px',padding:'5px 16px',fontSize:'13px',color:'rgba(255,255,255,0.85)',marginBottom:'28px' }}>
+          <div style={{ display:'inline-flex',alignItems:'center',gap:'6px',background:'rgba(255,255,255,0.1)',border:'1px solid rgba(255,255,255,0.2)',borderRadius:'999px',padding:'5px 16px',fontSize:'13px',color:'rgba(255,255,255,0.85)',marginBottom:'18px' }}>
             <span style={{ background:'#E85D04',borderRadius:'999px',padding:'1px 8px',fontWeight:700,color:'white',fontSize:'11px' }}>FREE</span>
             {TOOL_COUNT_LABEL} Tools Live
           </div>
-          <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,5vw,56px)',fontWeight:800,color:'white',lineHeight:1.15,letterSpacing:'-0.5px',margin:'0 0 18px' }}>
+          <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(26px,4.5vw,44px)',fontWeight:800,color:'white',lineHeight:1.15,letterSpacing:'-0.5px',margin:'0 0 12px' }}>
             Every Online Tool<br/>You Need —{' '}
             <span style={{ color:'#F48C42' }}>In One Place</span>
           </h1>
-          <p style={{ fontSize:'clamp(15px,2vw,18px)',color:'rgba(255,255,255,0.65)',maxWidth:'540px',margin:'0 auto 40px',lineHeight:1.7 }}>
+          <p style={{ fontSize:'clamp(14px,2vw,17px)',color:'rgba(255,255,255,0.65)',maxWidth:'540px',margin:'0 auto 24px',lineHeight:1.6 }}>
             {TOOL_COUNT_LABEL} tools for PDF, Image, AI, Calculators, Text, QR Code and more. Free. Fast. No installation.
           </p>
-          {/* File Upload Box */}
-          <div style={{ maxWidth:'620px',margin:'0 auto 32px' }}>
-            <div
-              onClick={() => document.getElementById('hero-file-input')?.click()}
-              onDragOver={(e) => { e.preventDefault(); (e.currentTarget as HTMLDivElement).style.borderColor='#E85D04' }}
-              onDragLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor='rgba(255,255,255,0.3)' }}
-              onDrop={(e) => { e.preventDefault(); const f=e.dataTransfer.files[0]; if(f) handleFileUpload(f) }}
-              style={{ background:'rgba(255,255,255,0.06)',border:'2px dashed rgba(255,255,255,0.3)',borderRadius:'16px',padding:'28px 24px',textAlign:'center' as const,cursor:'pointer',transition:'all 0.2s' }}>
-              <div style={{ width:'48px',height:'48px',background:'rgba(232,93,4,0.25)',borderRadius:'12px',margin:'0 auto 10px',display:'flex',alignItems:'center',justifyContent:'center' }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#F48C42" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <polyline points="17 8 12 3 7 8" stroke="#F48C42" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <line x1="12" y1="3" x2="12" y2="15" stroke="#F48C42" strokeWidth="2" strokeLinecap="round"/>
-                </svg>
-              </div>
-              <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'17px',fontWeight:700,color:'white',marginBottom:'4px' }}>Drop your file here</div>
-              <div style={{ fontSize:'13px',color:'rgba(255,255,255,0.6)',marginBottom:'14px' }}>or click to browse from your computer</div>
-              <button style={{ background:'#E85D04',color:'white',padding:'10px 26px',borderRadius:'10px',border:'none',fontSize:'14px',fontWeight:700,cursor:'pointer',fontFamily:'inherit' }}>
-                Upload File →
-              </button>
-              <div style={{ fontSize:'11px',color:'rgba(255,255,255,0.4)',marginTop:'10px' }}>PDF · Word · Excel · PowerPoint · JPG · PNG · TXT · CSV · JSON</div>
-              <input id="hero-file-input" type="file" style={{ display:'none' }}
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.txt,.csv,.json"
-                onChange={(e) => { const f=e.target.files?.[0]; if(f) handleFileUpload(f) }}/>
+
+          {/* Search */}
+          <div role="search" style={{ maxWidth:'680px',margin:'0 auto',position:'relative' }}>
+            <div style={{ position:'absolute',left:'16px',top:'50%',transform:'translateY(-50%)',pointerEvents:'none',display:'flex' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="#64748b" strokeWidth="2"/>
+                <path d="M16.5 16.5l4 4" stroke="#64748b" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
             </div>
-            <div style={{ display:'flex',justifyContent:'center',gap:'16px',marginTop:'12px',flexWrap:'wrap' as const }}>
-              {[{icon:'🔒',text:SITE_FILE_HANDLING_SHORT},{icon:'🆓',text:'100% free'},{icon:'⚡',text:'Instant'},{icon:'🚫',text:'No signup'}].map(i=>(
-                <span key={i.text} style={{ fontSize:'11px',color:'rgba(255,255,255,0.5)',display:'flex',alignItems:'center',gap:'4px' }}><span>{i.icon}</span>{i.text}</span>
-              ))}
-            </div>
+            <input
+              type="search"
+              className="cdx-search"
+              aria-label={`Search ${TOOL_COUNT_LABEL} tools`}
+              enterKeyHint="search"
+              value={searchQuery}
+              onChange={e => onSearchChange(e.target.value)}
+              placeholder={`Search ${TOOL_COUNT_LABEL} tools — try "PDF", "JSON", "QR Code"...`}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                style={{ position:'absolute',right:'14px',top:'50%',transform:'translateY(-50%)',background:'none',border:'none',cursor:'pointer',padding:'4px',fontSize:'18px',color:'#64748b',lineHeight:1 }}
+                aria-label="Clear search"
+              >✕</button>
+            )}
+          </div>
+
+          {/* File upload — one line */}
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label="Upload a file"
+            className="cdx-drop"
+            onClick={() => document.getElementById('hero-file-input')?.click()}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.getElementById('hero-file-input')?.click() } }}
+            onDragOver={(e) => { e.preventDefault(); (e.currentTarget as HTMLDivElement).style.borderColor='#E85D04' }}
+            onDragLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor='rgba(255,255,255,0.3)' }}
+            onDrop={(e) => { e.preventDefault(); const f=e.dataTransfer.files[0]; if(f) handleFileUpload(f) }}
+            style={{ maxWidth:'680px',margin:'12px auto 0',boxSizing:'border-box',display:'flex',alignItems:'center',justifyContent:'center',gap:'10px',flexWrap:'wrap',padding:'10px 16px',border:'1.5px dashed rgba(255,255,255,0.3)',borderRadius:'12px',cursor:'pointer',fontSize:'14px',color:'rgba(255,255,255,0.75)',transition:'border-color 0.2s' }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#F48C42" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <polyline points="17 8 12 3 7 8" stroke="#F48C42" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <line x1="12" y1="3" x2="12" y2="15" stroke="#F48C42" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+            Drop a file or
+            <span style={{ background:'#E85D04',color:'white',padding:'6px 14px',borderRadius:'8px',fontWeight:700,fontSize:'13px' }}>Upload →</span>
+          </div>
+          <input id="hero-file-input" type="file" style={{ display:'none' }}
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.txt,.csv,.json"
+            onChange={(e) => { const f=e.target.files?.[0]; if(f) handleFileUpload(f) }}/>
+          <div className="cdx-hero-perks" style={{ display:'flex',justifyContent:'center',gap:'16px',marginTop:'14px',flexWrap:'wrap' as const }}>
+            {[{icon:'🔒',text:SITE_FILE_HANDLING_SHORT},{icon:'🆓',text:'100% free'},{icon:'⚡',text:'Instant'},{icon:'🚫',text:'No signup'}].map(i=>(
+              <span key={i.text} style={{ fontSize:'11px',color:'rgba(255,255,255,0.5)',display:'flex',alignItems:'center',gap:'4px' }}><span>{i.icon}</span>{i.text}</span>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Search bar — below hero */}
-      <div style={{ background:'white',padding:'32px 24px 0',display:'flex',flexDirection:'column',alignItems:'center' }}>
-        <div style={{ maxWidth:'700px',width:'100%',position:'relative' }}>
-          <div style={{ position:'absolute',left:'16px',top:'50%',transform:'translateY(-50%)',pointerEvents:'none' }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <circle cx="11" cy="11" r="7" stroke="#64748b" strokeWidth="2"/>
-              <path d="M16.5 16.5l4 4" stroke="#64748b" strokeWidth="2" strokeLinecap="round"/>
-            </svg>
-          </div>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            placeholder={`Search ${TOOL_COUNT_LABEL} tools — try "PDF", "JSON", "QR Code"...`}
-            style={{ width:'100%',padding:'15px 48px 15px 48px',borderRadius:'16px',border:'2px solid #0F2A4A',background:'white',fontFamily:'inherit',fontSize:'15px',color:'#0F2A4A',outline:'none',boxSizing:'border-box',boxShadow:'0 8px 24px rgba(15,42,74,0.12)' }}
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              style={{ position:'absolute',right:'14px',top:'50%',transform:'translateY(-50%)',background:'none',border:'none',cursor:'pointer',padding:'4px',fontSize:'18px',color:'#64748b',lineHeight:1 }}
-              aria-label="Clear search"
-            >✕</button>
-          )}
+      {/* Tools — category chips, then the popular tools, one category, or the search results */}
+      <div id="tools" className="cdx-tools">
+        <div className="cdx-chips">
+          {CATS.map(cat => {
+            const on = activeCat === cat.id
+            return (
+              <button key={cat.id} type="button" aria-pressed={on} onClick={() => pickCategory(cat.id)}
+                style={{ flexShrink:0,padding:'8px 16px',borderRadius:'999px',border:'1.5px solid',borderColor:on?'#0F2A4A':'#e2e8f0',background:on?'#0F2A4A':'white',color:on?'white':'#64748b',fontFamily:'inherit',fontSize:'13px',fontWeight:600,cursor:'pointer',whiteSpace:'nowrap',display:'flex',alignItems:'center',gap:'7px',transition:'all 0.15s' }}>
+                <CatIcon type={cat.iconType} active={on} />
+                {cat.id === 'all' ? 'All' : cat.label}
+              </button>
+            )
+          })}
         </div>
-        {searchQuery && (
-          <div style={{ marginTop:'10px',fontSize:'13px',color:'#64748b',paddingBottom:'0' }}>
-            {filtered.length > 0 ? `Found ${filtered.length} tool${filtered.length !== 1 ? 's' : ''}` : 'No tools found'}
+
+        {/* Recently Used */}
+        {recentTools.length > 0 && !query && (
+          <div style={{ marginTop:'24px' }}>
+            <div style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',textTransform:'uppercase',letterSpacing:'1px',marginBottom:'12px' }}>Recently Used</div>
+            <div style={{ display:'flex',gap:'10px',flexWrap:'wrap' }}>
+              {recentTools.map(href => {
+                const tool = TOOLS.find(t => t.href === href)
+                if (!tool) return null
+                return (
+                  <a key={href} href={href}
+                    onClick={() => trackToolClick(href)}
+                    style={{ background:'#FFF7ED',border:'1.5px solid #FED7AA',borderRadius:'10px',padding:'14px',textDecoration:'none',display:'flex',alignItems:'center',gap:'10px',minWidth:'180px' }}>
+                    <div style={{ flex:1 }}>
+                      <div style={{ fontSize:'13px',fontWeight:700,color:'#0F2A4A' }}>{tool.title}</div>
+                      <div style={{ fontSize:'12px',color:'#C2410C',marginTop:'2px' }}>Open again →</div>
+                    </div>
+                  </a>
+                )
+              })}
+            </div>
           </div>
         )}
+
+        <div aria-live="polite">
+          {shown.length > 0 ? (
+            <div style={{ display:'flex',alignItems:'center',gap:'10px',flexWrap:'wrap',margin:'24px 0 16px' }}>
+              <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:0 }}>{heading}</h2>
+              {(query || activeCat !== 'all') && (
+                <span style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',background:'#FFF7ED',padding:'3px 10px',borderRadius:'999px' }}>
+                  {shown.length} tool{shown.length !== 1 ? 's' : ''}
+                </span>
+              )}
+            </div>
+          ) : (
+            <div style={{ textAlign:'center',padding:'48px 16px 24px',color:'#94a3b8' }}>
+              <div style={{ fontSize:'36px',marginBottom:'10px' }}>🔍</div>
+              <p style={{ margin:0 }}>No tools match &ldquo;{query}&rdquo;</p>
+            </div>
+          )}
+        </div>
+
+        {shown.length > 0 && (
+          <div className="cdx-tool-grid">
+            {shown.map(tool => (
+              <a key={tool.href} href={tool.href}
+                onClick={() => trackToolClick(tool.href)}
+                className="cdx-tool-card"
+                style={{ background:'white',border:'1.5px solid #e2e8f0',borderRadius:'16px',textDecoration:'none',display:'flex',flexDirection:'column',boxShadow:'0 2px 8px rgba(15,42,74,0.04)' }}>
+                <div style={{ marginBottom:'4px' }}><ToolIcon type={tool.iconType} /></div>
+                <div>
+                  <div style={{ fontSize:'14px',fontWeight:700,color:'#0F2A4A',marginBottom:'4px' }}>{tool.title}</div>
+                  <div style={{ fontSize:'12.5px',color:'#94a3b8',lineHeight:'1.4' }}>{tool.desc}</div>
+                </div>
+                <div style={{ marginTop:'auto' }}>
+                  <span style={{ fontSize:'12px',fontWeight:600,color:'#E85D04',background:'#FFF7ED',padding:'4px 12px',borderRadius:'999px' }}>Open Tool →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+
+        <div style={{ textAlign:'center',marginTop:'28px' }}>
+          <a href="/all-tools" style={{ display:'inline-block',padding:'11px 22px',borderRadius:'10px',border:'1.5px solid #0F2A4A',color:'#0F2A4A',fontWeight:700,fontSize:'14px',textDecoration:'none' }}>
+            Browse all {TOOL_COUNT_LABEL} tools →
+          </a>
+        </div>
       </div>
 
       {/* Stats bar */}
-      <div style={{ background:'#0a1f38',padding:'16px 24px',marginTop:'40px' }}>
+      <div style={{ background:'#0a1f38',padding:'16px 24px' }}>
         <div style={{ maxWidth:'1200px',margin:'0 auto',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap' }}>
           {[{num:TOOL_COUNT_LABEL,label:'Tools Live'},{num:'100%',label:'Free to Use'},{num:'0',label:'Sign-up Needed'},{num:'∞',label:'No File Limit'}].map(s => (
             <div key={s.label} style={{ textAlign:'center' }}>
@@ -1206,8 +1321,8 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Why ConvertDox - moved here, right after stats */}
-      <div style={{ background:'#ffffff',padding:'56px 24px',borderBottom:'1px solid #e2e8f0' }}>
+      {/* Why ConvertDox */}
+      <div style={{ background:'#ffffff',padding:'56px 24px 8px' }}>
         <div style={{ maxWidth:'1200px',margin:'0 auto' }}>
           <div style={{ textAlign:'center',marginBottom:'48px' }}>
             <div style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',textTransform:'uppercase',letterSpacing:'1.5px',marginBottom:'10px' }}>Why ConvertDox</div>
@@ -1315,70 +1430,8 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Tools grid */}
-      <div id="tools" style={{ maxWidth:'1200px',margin:'0 auto',padding:'56px 24px' }}>
-        <div style={{ marginBottom:'28px' }}>
-          <div style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',textTransform:'uppercase',letterSpacing:'1px',marginBottom:'6px' }}>All Categories</div>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,34px)',fontWeight:800,color:'#0F2A4A',margin:'0 0 8px' }}>Free Online Tools</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',margin:0 }}>{TOOL_COUNT_LABEL} tools live. No installation. Works instantly in your browser.</p>
-        </div>
-        <div style={{ display:'flex',gap:'6px',flexWrap:'wrap',marginBottom:'28px' }}>
-          {CATS.filter(cat => cat.id !== 'all').map(cat => (
-            <button key={cat.id} onClick={() => setActiveCat(cat.id)}
-              style={{ padding:'8px 16px',borderRadius:'999px',border:'1.5px solid',borderColor:activeCat===cat.id?'#0F2A4A':'#e2e8f0',background:activeCat===cat.id?'#0F2A4A':'white',color:activeCat===cat.id?'white':'#64748b',fontFamily:'inherit',fontSize:'13px',fontWeight:600,cursor:'pointer',whiteSpace:'nowrap',display:'flex',alignItems:'center',gap:'7px',transition:'all 0.15s' }}>
-              <CatIcon type={cat.iconType} active={activeCat===cat.id} />
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Recently Used */}
-        {recentTools.length > 0 && !searchQuery && (
-          <div style={{ marginBottom:'32px' }}>
-            <div style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',textTransform:'uppercase',letterSpacing:'1px',marginBottom:'12px' }}>Recently Used</div>
-            <div style={{ display:'flex',gap:'10px',flexWrap:'wrap' }}>
-              {recentTools.map(href => {
-                const tool = TOOLS.find(t => t.href === href)
-                if (!tool) return null
-                return (
-                  <a key={href} href={href}
-                    onClick={() => trackToolClick(href)}
-                    style={{ background:'#FFF7ED',border:'1.5px solid #FED7AA',borderRadius:'10px',padding:'14px',textDecoration:'none',display:'flex',alignItems:'center',gap:'10px',minWidth:'180px' }}>
-                    <div style={{ flex:1 }}>
-                      <div style={{ fontSize:'13px',fontWeight:700,color:'#0F2A4A' }}>{tool.title}</div>
-                      <div style={{ fontSize:'12px',color:'#C2410C',marginTop:'2px' }}>Open again →</div>
-                    </div>
-                  </a>
-                )
-              })}
-            </div>
-          </div>
-        )}
-
-        {filtered.length > 0 ? (
-          <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(240px,1fr))',gap:'14px',marginBottom:'14px' }}>
-            {filtered.map(tool => (
-              <a key={tool.href} href={tool.href}
-                onClick={() => trackToolClick(tool.href)}
-                style={{ background:'white',border:'1.5px solid #e2e8f0',borderRadius:'16px',padding:'20px',textDecoration:'none',display:'flex',flexDirection:'column',gap:'12px',boxShadow:'0 2px 8px rgba(15,42,74,0.04)' }}>
-                <div style={{ marginBottom:'4px' }}><ToolIcon type={tool.iconType} /></div>
-                <div>
-                  <div style={{ fontSize:'14px',fontWeight:700,color:'#0F2A4A',marginBottom:'4px' }}>{tool.title}</div>
-                  <div style={{ fontSize:'12.5px',color:'#94a3b8',lineHeight:'1.4' }}>{tool.desc}</div>
-                </div>
-                <div style={{ marginTop:'auto' }}>
-                  <span style={{ fontSize:'12px',fontWeight:600,color:'#E85D04',background:'#FFF7ED',padding:'4px 12px',borderRadius:'999px' }}>Open Tool →</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div style={{ textAlign:'center',padding:'48px',color:'#94a3b8' }}>
-            <div style={{ fontSize:'36px',marginBottom:'10px' }}>🔍</div>
-            <p>No tools found for &ldquo;{searchQuery}&rdquo;</p>
-          </div>
-        )}
-
+      {/* Trusted & secure — unchanged, last before the blog posts */}
+      <div style={{ maxWidth:'1200px',margin:'0 auto',padding:'0 24px 56px' }}>
         {/* Security badges */}
         <div style={{ background:'white',padding:'40px 0',borderTop:'1px solid #e2e8f0',borderBottom:'1px solid #e2e8f0',marginTop:'48px' }}>
           <div style={{ textAlign:'center' }}>

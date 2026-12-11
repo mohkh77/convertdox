@@ -3,6 +3,7 @@ import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import FileAutoDeletedNotice from '@/components/FileAutoDeletedNotice'
 import { FILE_HANDLING_CHIP } from '@/lib/file-handling'
+import { pageImagesDownload, type PageImagesResult } from '@/lib/page-images'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -10,18 +11,18 @@ export default function PdfToPngPage() {
   const [file, setFile] = useState<File | null>(null)
   const [processing, setProcessing] = useState(false)
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState(false)
+  const [success, setSuccess] = useState<PageImagesResult | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleFile = (f: File | null) => {
     if (!f) return
     if (f.type !== 'application/pdf') { setError('Only PDF files are accepted'); return }
-    setFile(f); setError(''); setSuccess(false)
+    setFile(f); setError(''); setSuccess(null)
   }
 
   const convert = async () => {
     if (!file) return
-    setProcessing(true); setError(''); setSuccess(false)
+    setProcessing(true); setError(''); setSuccess(null)
     try {
       const formData = new FormData()
       formData.append('file', file)
@@ -30,13 +31,15 @@ export default function PdfToPngPage() {
         const data = await res.json().catch(() => ({ error: 'Unknown error' })) as { error?: string }
         throw new Error(data.error ?? `Server error: ${res.status}`)
       }
+      // One page comes back as a single PNG, several as a ZIP: name the file after what arrived.
+      const { fileName, result } = pageImagesDownload(file.name, res.headers.get('content-type'), 'png')
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
-      a.href = url; a.download = 'pdf-pages.zip'
+      a.href = url; a.download = fileName
       document.body.appendChild(a); a.click()
       URL.revokeObjectURL(url); document.body.removeChild(a)
-      setSuccess(true); setFile(null)
+      setSuccess(result); setFile(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to convert PDF. Please try again.')
     } finally {
@@ -94,7 +97,7 @@ export default function PdfToPngPage() {
         )}
 
         {error && <div style={{ marginTop:'16px', background:'#FEE2E2', border:'1.5px solid #FCA5A5', borderRadius:'10px', padding:'12px 16px', color:'#991B1B', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
-        {success && <div style={{ marginTop:'16px', background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'10px', padding:'12px 16px', color:'#166534', fontSize:'14px', fontWeight:600 }}>✅ Converted successfully! Your ZIP of PNG images has downloaded.</div>}
+        {success && <div style={{ marginTop:'16px', background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'10px', padding:'12px 16px', color:'#166534', fontSize:'14px', fontWeight:600 }}>✅ Converted successfully! {success === 'zip' ? 'Your ZIP of PNG images, one per page, has downloaded.' : 'Your PNG image has downloaded.'}</div>}
         {success && <FileAutoDeletedNotice />}
 
         <div style={{ marginTop:'24px', textAlign:'center' as const }}>
@@ -109,7 +112,7 @@ export default function PdfToPngPage() {
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Convert PDF to PNG</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your PDF by clicking "Select PDF" or dragging it into the area above.','Click "Convert to PNG" — our server renders each page as a high-quality image.','A ZIP file containing one PNG per page downloads automatically.','Open the ZIP to find your images named page-1.png, page-2.png, etc.'].map((s,i) => (
+            {['Upload your PDF by clicking "Select PDF" or dragging it into the area above.','Click "Convert to PNG" — our server renders each page as a high-quality image.','The download starts automatically: a one-page PDF gives a single PNG, a longer PDF gives a ZIP with one PNG per page.','Open the ZIP to find your images named page-1.png, page-2.png, etc.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
             ))}
           </ol>
@@ -118,7 +121,7 @@ export default function PdfToPngPage() {
           <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'What image quality do I get?', a:'Pages are rendered at 150 DPI by default — crisp enough for most uses. Higher DPI options are planned.' },
-            { q:'Does it convert all pages?', a:'Yes — every page in your PDF becomes a separate PNG image, all bundled in a single ZIP download.' },
+            { q:'Does it convert all pages?', a:'Yes — every page in your PDF becomes a separate PNG image. A one-page PDF downloads as a single PNG; longer PDFs download as one ZIP.' },
             { q:'Why choose PNG over JPG?', a:'PNG is a lossless format, making it ideal for PDFs with text, diagrams, or sharp lines. File sizes are larger than JPG but image quality is pixel-perfect.' },
             { q:'Is there a file size limit?', a:'Yes, the PDF can be up to 100 MB.' },
           ].map(faq => (

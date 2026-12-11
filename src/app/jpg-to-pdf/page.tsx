@@ -6,6 +6,12 @@ import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
+// The server's limits for /api/pdf/from-jpg, checked here too so nothing is uploaded only to be refused.
+const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp']
+const MAX_FILES = 20
+const MAX_FILE_MB = 20
+const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024
+
 export default function JpgToPdfPage() {
   const [files, setFiles] = useState<File[]>([])
   const [processing, setProcessing] = useState(false)
@@ -13,14 +19,22 @@ export default function JpgToPdfPage() {
   const [success, setSuccess] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp', 'image/bmp']
-
   const handleFiles = (newFiles: FileList | null) => {
     if (!newFiles) return
-    const imgs = Array.from(newFiles).filter(f => ACCEPTED.includes(f.type))
-    if (imgs.length !== newFiles.length) setError('Only image files (JPG, PNG, WebP, BMP) are accepted')
-    else setError('')
-    setFiles(prev => [...prev, ...imgs])
+    const incoming = Array.from(newFiles)
+    const wrongType = incoming.filter(f => !ACCEPTED.includes(f.type))
+    const tooBig = incoming.filter(f => ACCEPTED.includes(f.type) && f.size > MAX_FILE_BYTES)
+    const usable = incoming.filter(f => ACCEPTED.includes(f.type) && f.size <= MAX_FILE_BYTES)
+    const room = Math.max(0, MAX_FILES - files.length)
+    const names = (list: File[]) => list.map(f => f.name).join(', ')
+
+    const problems: string[] = []
+    if (wrongType.length > 0) problems.push(`Only JPG, PNG and WebP images are accepted (not added: ${names(wrongType)})`)
+    if (tooBig.length > 0) problems.push(`Each image must be ${MAX_FILE_MB} MB or smaller (not added: ${names(tooBig)})`)
+    if (usable.length > room) problems.push(`You can convert up to ${MAX_FILES} images at a time (${usable.length - room} not added)`)
+    setError(problems.join('. '))
+
+    setFiles(prev => [...prev, ...usable.slice(0, room)])
     setSuccess(false)
   }
 
@@ -93,8 +107,8 @@ export default function JpgToPdfPage() {
           <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'20px', fontWeight:700, color:'#0F2A4A', marginBottom:'6px' }}>Drop images here</div>
           <div style={{ fontSize:'14px', color:'#64748b', marginBottom:'18px' }}>or click to browse from your computer</div>
           <button style={{ background:'#E85D04', color:'white', padding:'12px 32px', borderRadius:'10px', border:'none', fontSize:'14px', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>Select Images</button>
-          <div style={{ fontSize:'12px', color:'#94a3b8', marginTop:'12px' }}>JPG, PNG, WebP, BMP · Max 20 MB each · Up to 20 images</div>
-          <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/bmp" multiple style={{ display:'none' }} onChange={e => handleFiles(e.target.files)} />
+          <div style={{ fontSize:'12px', color:'#94a3b8', marginTop:'12px' }}>JPG, PNG, WebP · Max {MAX_FILE_MB} MB each · Up to {MAX_FILES} images</div>
+          <input ref={fileInputRef} type="file" accept={ACCEPTED.join(',')} multiple style={{ display:'none' }} onChange={e => handleFiles(e.target.files)} />
         </div>
 
         {files.length > 0 && (
@@ -134,11 +148,10 @@ export default function JpgToPdfPage() {
       <ToolPageSEO
         toolName="JPG to PDF"
         whatIs="Converting JPG to PDF means turning one or more image files into a single PDF document. Images are great for individual photos, but when you need to send a set of pictures as one organized file — scanned receipts, photographed documents, a portfolio — a PDF is far more practical. A JPG to PDF converter combines your images into a clean, ordered document that's easy to share, print, and archive."
-        whatIsExtended={`Beyond simple convenience, converting images to PDF solves real problems: PDFs keep pages in order, are universally viewable, and look professional. ConvertDox lets you combine multiple JPGs into one PDF with the pages in your chosen order. Your images are processed securely, and the output carries no watermark. ${FILE_HANDLING.server} The tool also handles PNG and other common image formats, not just JPG.`}
+        whatIsExtended={`Beyond simple convenience, converting images to PDF solves real problems: PDFs keep pages in order, are universally viewable, and look professional. ConvertDox lets you combine multiple JPGs into one PDF with the pages in your chosen order. Your images are processed securely, and the output carries no watermark. ${FILE_HANDLING.server} The tool also accepts PNG and WebP images, not just JPG.`}
         howToUse={[
           'Upload one or more image files by clicking the upload area or dragging them in',
           'Arrange the images into the order you want them to appear in the PDF',
-          'Choose page options if available (orientation, margins)',
           'Click Convert to combine the images into a single PDF',
           'Download your PDF — ready to share, print, or store',
           FILE_HANDLING.server,
@@ -160,10 +173,10 @@ export default function JpgToPdfPage() {
           'The output has no watermark — it\'s yours to use freely',
         ]}
         faqs={[
-          { question: 'Is JPG to PDF free?', answer: 'Yes, completely free with no signup, no watermark, and no limit on how many images you can combine.' },
+          { question: 'Is JPG to PDF free?', answer: 'Yes, completely free with no signup and no watermark. You can combine up to 20 images, of up to 20 MB each, into one PDF.' },
           { question: 'Can I combine multiple images into one PDF?', answer: 'Yes. Upload several images and they\'ll be combined into a single PDF, one image per page, in the order you arrange them.' },
-          { question: 'Does it work with PNG and other formats?', answer: 'Yes. The tool handles JPG, PNG, and other common image formats, not just JPG.' },
-          { question: 'Will image quality be reduced?', answer: 'Your images are placed into the PDF at their original quality. The file size depends on the resolution of the images you upload.' },
+          { question: 'Does it work with PNG and WebP?', answer: 'Yes. It accepts JPG, PNG and WebP images, and you can mix them in one PDF. Other formats, such as BMP, GIF or HEIC, are not supported.' },
+          { question: 'Will image quality be reduced?', answer: 'JPG and PNG images are placed into the PDF at their original quality. WebP images, and photos that need turning the right way up, are converted at high quality first. The file size depends on the resolution of the images you upload.' },
           { question: 'Are my images private?', answer: `Yes. Your images are uploaded securely and converted. ${FILE_HANDLING.server} We never share them.` },
           { question: 'Can I choose the page order?', answer: 'Yes. Arrange the images into your preferred order before converting, and the PDF will follow that sequence.' },
         ]}

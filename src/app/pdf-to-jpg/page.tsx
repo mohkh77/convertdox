@@ -4,6 +4,7 @@ import NavBar from '@/components/NavBar'
 import FileAutoDeletedNotice from '@/components/FileAutoDeletedNotice'
 import ToolPageSEO from '@/components/ToolPageSEO'
 import { FILE_HANDLING, FILE_HANDLING_CHIP } from '@/lib/file-handling'
+import { pageImagesDownload, type PageImagesResult } from '@/lib/page-images'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -11,18 +12,18 @@ export default function PdfToJpgPage() {
   const [file, setFile] = useState<File | null>(null)
   const [processing, setProcessing] = useState(false)
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState(false)
+  const [success, setSuccess] = useState<PageImagesResult | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleFile = (f: File | null) => {
     if (!f) return
     if (f.type !== 'application/pdf') { setError('Only PDF files are accepted'); return }
-    setFile(f); setError(''); setSuccess(false)
+    setFile(f); setError(''); setSuccess(null)
   }
 
   const convert = async () => {
     if (!file) return
-    setProcessing(true); setError(''); setSuccess(false)
+    setProcessing(true); setError(''); setSuccess(null)
     try {
       const formData = new FormData()
       formData.append('file', file)
@@ -31,13 +32,15 @@ export default function PdfToJpgPage() {
         const data = await res.json().catch(() => ({ error: 'Unknown error' })) as { error?: string }
         throw new Error(data.error ?? `Server error: ${res.status}`)
       }
+      // One page comes back as a single JPG, several as a ZIP: name the file after what arrived.
+      const { fileName, result } = pageImagesDownload(file.name, res.headers.get('content-type'), 'jpg')
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
-      a.href = url; a.download = 'pdf-pages.zip'
+      a.href = url; a.download = fileName
       document.body.appendChild(a); a.click()
       URL.revokeObjectURL(url); document.body.removeChild(a)
-      setSuccess(true); setFile(null)
+      setSuccess(result); setFile(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to convert PDF. Please try again.')
     } finally {
@@ -95,7 +98,7 @@ export default function PdfToJpgPage() {
         )}
 
         {error && <div style={{ marginTop:'16px', background:'#FEE2E2', border:'1.5px solid #FCA5A5', borderRadius:'10px', padding:'12px 16px', color:'#991B1B', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
-        {success && <div style={{ marginTop:'16px', background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'10px', padding:'12px 16px', color:'#166534', fontSize:'14px', fontWeight:600 }}>✅ Converted successfully! Your ZIP of JPG images has downloaded.</div>}
+        {success && <div style={{ marginTop:'16px', background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'10px', padding:'12px 16px', color:'#166534', fontSize:'14px', fontWeight:600 }}>✅ Converted successfully! {success === 'zip' ? 'Your ZIP of JPG images, one per page, has downloaded.' : 'Your JPG image has downloaded.'}</div>}
         {success && <FileAutoDeletedNotice />}
 
         <div style={{ marginTop:'24px', textAlign:'center' as const }}>
@@ -112,10 +115,9 @@ export default function PdfToJpgPage() {
         whatIsExtended={`There are good reasons to turn a PDF into images rather than keep it as a document. Images are easier to preview, embed, and post — they display instantly without a PDF reader, and they can't be edited as easily, which is useful for sharing final versions. ConvertDox converts each page to a clear JPG. ${FILE_HANDLING.server} For multi-page PDFs, you get an image for each page, with no watermark added.`}
         howToUse={[
           'Upload the PDF you want to convert by clicking the upload area or dragging the file in',
-          'Wait while the file uploads and each page is rendered to an image',
-          'Choose quality or resolution options if available',
-          'Convert the PDF — each page becomes a separate JPG image',
-          'Download the images individually or as a ZIP for multi-page files',
+          'Click Convert to JPG — each page is rendered as a separate JPG image at 150 DPI',
+          'The download starts automatically: a one-page PDF gives a single JPG, a longer PDF gives a ZIP with one JPG per page',
+          'Open the ZIP to find your images named page-1.jpg, page-2.jpg and so on',
           FILE_HANDLING.server,
         ]}
         useCases={[
@@ -127,17 +129,16 @@ export default function PdfToJpgPage() {
           { title: 'Image Editing', description: 'Convert a page to JPG so you can open it in an image editor to annotate or mark it up.' },
         ]}
         tips={[
-          'Higher resolution produces sharper images but larger files — match the setting to your use',
-          'For multi-page PDFs, download as a ZIP to keep all the page images organized',
+          'Pages are rendered at 150 DPI, which is sharp on screen, in slides and on web pages',
+          'Multi-page PDFs arrive as one ZIP, with the images numbered in page order',
           'JPG is best for pages with photos; for pages with sharp text and lines, PNG can look cleaner',
-          'Check the output resolution if you plan to print the images rather than view them on screen',
-          'Convert only the pages you need if your PDF is long and you want just a few images',
+          'Need only a few pages? Use Extract PDF Pages first, then convert the smaller PDF',
           'The images carry no watermark and are yours to use freely',
         ]}
         faqs={[
           { question: 'Is PDF to JPG free?', answer: 'Yes, completely free with no signup and no watermark added to the images.' },
-          { question: 'Does each page become a separate image?', answer: 'Yes. Each page of your PDF is converted into its own JPG image. For multi-page files you can download them together as a ZIP.' },
-          { question: 'Can I control the image quality?', answer: 'Where resolution options are available, you can choose higher quality for sharper images or lower for smaller file sizes.' },
+          { question: 'Does each page become a separate image?', answer: 'Yes. Each page of your PDF is converted into its own JPG image. A one-page PDF downloads as a single JPG; a longer PDF downloads as a ZIP with one JPG per page.' },
+          { question: 'Can I control the image quality?', answer: 'No. Every page is rendered at a fixed 150 DPI, which is sharp on screen and in documents. For text-heavy pages, our PDF to PNG tool gives lossless images.' },
           { question: 'Should I use JPG or PNG?', answer: 'JPG is great for pages containing photos and is smaller in size. If your page has sharp text or line art, our PDF to PNG tool may look crisper.' },
           { question: 'Are my files private?', answer: `Yes. Your PDF is uploaded securely and converted. ${FILE_HANDLING.server} We never read your files.` },
           { question: 'Is there a page or size limit?', answer: 'PDFs up to 100 MB are supported. Very large or high-resolution files take longer to process.' },

@@ -1312,7 +1312,7 @@ export default function HomePage() {
       {/* Stats bar */}
       <div style={{ background:'#0a1f38',padding:'16px 24px' }}>
         <div style={{ maxWidth:'1200px',margin:'0 auto',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap' }}>
-          {[{num:TOOL_COUNT_LABEL,label:'Tools Live'},{num:'100%',label:'Free to Use'},{num:'0',label:'Sign-up Needed'},{num:'∞',label:'No File Limit'}].map(s => (
+          {[{num:TOOL_COUNT_LABEL,label:'Tools Live'},{num:'100%',label:'Free to Use'},{num:'0',label:'Sign-up Needed'},{num:String(CATS.filter(cat => cat.id !== 'all').length),label:'Tool Categories'}].map(s => (
             <div key={s.label} style={{ textAlign:'center' }}>
               <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#F48C42' }}>{s.num}</div>
               <div style={{ fontSize:'11.5px',color:'rgba(255,255,255,0.45)',marginTop:'2px',textTransform:'uppercase',letterSpacing:'0.5px' }}>{s.label}</div>
@@ -1373,11 +1373,10 @@ export default function HomePage() {
                   <path d="M24 18v4M22 20l2-2 2 2" stroke="#F48C42" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
-              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Works in the Cloud</h3>
+              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Nothing to Install</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
-                Everything runs in your browser. No software to download, no apps to
-                install, no system resources consumed. Open any tool and start using
-                it immediately.
+                No software to download and no apps to install: open any tool and start
+                using it immediately. {SITE_FILE_HANDLING}
               </p>
             </div>
 

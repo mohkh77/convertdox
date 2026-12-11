@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'JPG to PDF — Convert Images to PDF Free',
-  description: 'Convert JPG, PNG, and other images to PDF online. Combine multiple images into one PDF. Free, no signup.',
+  description: 'Convert JPG, PNG and WebP images to PDF online. Combine up to 20 images into one PDF. Free, no signup.',
   alternates: { canonical: 'https://convertdox.com/jpg-to-pdf' },
   openGraph: {
     title: 'JPG to PDF — Convert Images to PDF Free',

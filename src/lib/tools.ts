@@ -274,6 +274,49 @@ export const CATS: Category[] = [
   { id:'fun',       label:'Fun & Random', iconType:'fun' },
 ]
 
+// The home page's "Popular tools" grid, shown while the search is empty and "All" is selected.
+// Edit freely: each entry is a tool's href from TOOLS above, in display order; an unknown href is skipped.
+export const POPULAR_TOOL_HREFS: string[] = [
+  '/merge-pdf', '/compress-pdf', '/pdf-to-word',      // PDF
+  '/compress-image', '/resize-image', '/bg-remove',   // Image
+  '/ai-grammar',                                      // AI
+  '/word-counter',                                    // Text
+  '/json-formatter',                                  // Developer
+  '/percentage-calculator',                           // Calculators
+  '/qr-generator',                                    // QR Code
+  '/password-generator',                              // Security
+]
+
+export function getPopularTools(): Tool[] {
+  return POPULAR_TOOL_HREFS.flatMap(href => TOOLS.find(t => t.href === href) ?? [])
+}
+
+const wordsOf = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+
+/**
+ * Tools where every word of `query` starts a word of the tool's title, description, category
+ * name or URL ("pdf word" finds PDF to Word but not "password"; "bg" finds /bg-remove).
+ * Title matches come first, then registry order.
+ */
+export function searchTools(query: string): Tool[] {
+  const q = query.trim().toLowerCase()
+  const words = wordsOf(q)
+  if (!words.length) return []
+  const joined = words.length > 1 ? words.join('') : '' // "Wi-Fi" also tries "wifi", "e mail" "email"
+  const matches = (text: string) => {
+    const textWords = wordsOf(text)
+    return words.every(w => textWords.some(tw => tw.startsWith(w))) ||
+      (joined !== '' && textWords.some(tw => tw.startsWith(joined)))
+  }
+  const rank = (title: string) =>
+    title.toLowerCase().startsWith(q) ? 0 : title.toLowerCase().includes(q) ? 1 : matches(title) ? 2 : 3
+  return TOOLS
+    .filter(t => matches(`${t.title} ${t.desc} ${getCategory(t.cat)?.label ?? ''} ${t.href}`))
+    .map((tool, i) => ({ tool, i, r: rank(tool.title) }))
+    .sort((a, b) => a.r - b.r || a.i - b.i)
+    .map(x => x.tool)
+}
+
 export function getToolsByCategory(catId: string): Tool[] {
   if (catId === 'all') return TOOLS
   return TOOLS.filter(t => t.cat === catId)

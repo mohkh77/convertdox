@@ -24,6 +24,18 @@
 .DS_Store
 *.pem
 
+# editor lock files (LibreOffice/OnlyOffice)
+.~lock.*#
+
+# personal and project notes: kept locally, never committed
+/personal notes.md
+/peronal notess.docx
+/.~lock.personal notes.md#
+/.~lock.peronal notess.docx#
+/Technical notes.docx
+/TODO.md
+/CODEX_CONTEXT.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*

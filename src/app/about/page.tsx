@@ -82,7 +82,7 @@ export default function AboutPage() {
             <Feature icon="🆓" title="100% Free Forever"
               text="No hidden costs, no premium tiers, no credit card required. Every tool, free for everyone." />
             <Feature icon="🔒" title="Privacy First"
-              text={`${SITE_FILE_HANDLING} We never sell your data.`} />
+              text={`${SITE_FILE_HANDLING} We never sell your files or what you type.`} />
             <Feature icon="⚡" title="Lightning Fast"
               text="Most tools work instantly in your browser. Heavy processing happens on our optimized servers." />
             <Feature icon="📱" title="Works Everywhere"

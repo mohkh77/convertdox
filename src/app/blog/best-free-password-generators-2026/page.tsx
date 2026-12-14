@@ -77,7 +77,7 @@ export default function Page() {
         <h2 style={H2}>The 10 Best Free Password Generators</h2>
 
         <h3 style={H3}>1. ConvertDox Password Generator</h3>
-        <p style={P}>The <a href="https://convertdox.com/password-generator" style={A}>ConvertDox Password Generator</a> tops the list because it nails the fundamentals: cryptographically secure RNG, fully client-side, no logging, length up to 128 characters, and both random-string and passphrase modes. No account, no upsell, no ads on the generation flow. The result lands in your clipboard with one click.</p>
+        <p style={P}>The <a href="https://convertdox.com/password-generator" style={A}>ConvertDox Password Generator</a> tops the list because it nails the fundamentals: cryptographically secure RNG, fully client-side, no logging, length up to 128 characters, and both random-string and passphrase modes. No account, no upsell. The result lands in your clipboard with one click.</p>
 
         <h3 style={H3}>2. Browser built-in generators (Chrome, Safari, Firefox)</h3>
         <p style={P}>Every major browser now offers strong-password suggestions during sign-up. They&apos;re excellent for daily use because they integrate with the browser&apos;s password manager and sync across devices. The limitation is portability — exporting from one ecosystem to another is awkward.</p>

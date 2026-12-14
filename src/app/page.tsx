@@ -1142,7 +1142,10 @@ export default function HomePage() {
         .cdx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
         .cdx-tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
         .cdx-tool-card { padding: 20px; gap: 12px; }
+        .cdx-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+        .cdx-badge { flex: 0 1 200px; box-sizing: border-box; }
         @media (max-width: 640px) {
+          .cdx-badge { flex-basis: calc(50% - 7px); }
           .cdx-hero { padding: 28px 16px 24px; }
           .cdx-hero-perks { display: none !important; }
           .cdx-tools { padding: 20px 16px 40px; }
@@ -1405,7 +1408,7 @@ export default function HomePage() {
               </div>
               <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Security Guaranteed</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
-                {SITE_FILE_HANDLING} We never sell your information. <a href="/legal" style={{ color:'#E85D04',fontWeight:600,textDecoration:'none' }}>Read more about security</a>.
+                {SITE_FILE_HANDLING} We never sell your files or what you type. <a href="/legal" style={{ color:'#E85D04',fontWeight:600,textDecoration:'none' }}>Read more about security</a>.
               </p>
             </div>
 
@@ -1436,16 +1439,16 @@ export default function HomePage() {
           <div style={{ textAlign:'center' }}>
             <div style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',textTransform:'uppercase',letterSpacing:'1px',marginBottom:'10px' }}>Trusted & Secure</div>
             <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'24px',fontWeight:800,color:'#0F2A4A',marginBottom:'24px' }}>Your data stays private</h2>
-            <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(180px,1fr))',gap:'14px' }}>
+            {/* Centred, wrapping row of equal-width badges (.cdx-badges in the style block above) */}
+            <div className="cdx-badges">
               {[
                 { icon:'🔒', title:'SSL Encrypted', desc:'TLS 1.3 transfer' },
                 { icon:'🛡', title:'Auto-Delete', desc:SITE_FILE_HANDLING_SHORT },
-                { icon:'🚫', title:'No Tracking', desc:'Privacy first' },
-                { icon:'✅', title:'GDPR Ready', desc:'Compliant practices' },
-                { icon:'⚡', title:'Cloudflare', desc:'Enterprise security' },
+                { icon:'🙅', title:'No Account', desc:'No sign-up needed' },
+                { icon:'🌍', title:'Global Edge', desc:'Served worldwide by Vercel' },
                 { icon:'🆓', title:'Always Free', desc:'No hidden fees' },
               ].map(b => (
-                <div key={b.title} style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'16px 12px',textAlign:'center' }}>
+                <div key={b.title} className="cdx-badge" style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'16px 12px',textAlign:'center' }}>
                   <div style={{ fontSize:'28px',marginBottom:'6px' }}>{b.icon}</div>
                   <div style={{ fontSize:'13px',fontWeight:700,color:'#0F2A4A' }}>{b.title}</div>
                   <div style={{ fontSize:'11.5px',color:'#94a3b8',marginTop:'2px' }}>{b.desc}</div>

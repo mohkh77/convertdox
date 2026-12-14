@@ -39,7 +39,7 @@ const NOTICE_CONFIGS = {
     bg: '#F3E8FF', border: '#D8B4FE', textColor: '#6B21A8', bodyColor: '#581C87',
     points: [
       { strong: 'Sensitive data:', text: `This tool may process content containing personal information. ${FILE_HANDLING.server}` },
-      { strong: 'No tracking:', text: 'We do not log, share, or analyze the content of your files. URLs and queries are not retained.' },
+      { strong: 'Your content:', text: 'We do not log, share, or analyze the content of your files. URLs and queries are not retained.' },
       { strong: 'Your responsibility:', text: 'Do not process content containing third-party personal data without proper authorization (GDPR, CCPA, HIPAA, etc.).' },
     ],
     ackText: 'I understand that I am responsible for ensuring I have the right to process any content I submit through this tool.',

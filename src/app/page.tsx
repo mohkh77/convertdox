@@ -1405,7 +1405,7 @@ export default function HomePage() {
               </div>
               <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Security Guaranteed</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
-                {SITE_FILE_HANDLING} We never sell your information. <a href="/legal" style={{ color:'#E85D04',fontWeight:600,textDecoration:'none' }}>Read more about security</a>.
+                {SITE_FILE_HANDLING} We never sell your files or what you type. <a href="/legal" style={{ color:'#E85D04',fontWeight:600,textDecoration:'none' }}>Read more about security</a>.
               </p>
             </div>
 
@@ -1440,7 +1440,7 @@ export default function HomePage() {
               {[
                 { icon:'🔒', title:'SSL Encrypted', desc:'TLS 1.3 transfer' },
                 { icon:'🛡', title:'Auto-Delete', desc:SITE_FILE_HANDLING_SHORT },
-                { icon:'🚫', title:'No Tracking', desc:'Privacy first' },
+                { icon:'🙅', title:'No Account', desc:'No sign-up needed' },
                 { icon:'✅', title:'GDPR Ready', desc:'Compliant practices' },
                 { icon:'⚡', title:'Cloudflare', desc:'Enterprise security' },
                 { icon:'🆓', title:'Always Free', desc:'No hidden fees' },

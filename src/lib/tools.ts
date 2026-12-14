@@ -177,7 +177,7 @@ export const TOOLS: Tool[] = [
   { iconType:'pdf-text',     title:'PDF to Word',          desc:'Convert PDF to editable Word',            href:'/pdf-to-word',                 cat:'pdf', processing:'server' },
   { iconType:'html-pdf',     title:'PNG to PDF',           desc:'Convert PNG images to PDF',               href:'/png-to-pdf',                  cat:'pdf', processing:'server' },
   { iconType:'html-pdf',     title:'Word to PDF',          desc:'Convert Word documents to PDF',           href:'/word-to-pdf',                 cat:'pdf', processing:'server' },
-  { iconType:'html-pdf',     title:'JPG to PDF',           desc:'Convert JPG and PNG images to PDF',       href:'/jpg-to-pdf',                  cat:'pdf', processing:'server' },
+  { iconType:'html-pdf',     title:'JPG to PDF',           desc:'Convert JPG, PNG and WebP images to PDF', href:'/jpg-to-pdf',                  cat:'pdf', processing:'server' },
 
   // === Image Tools ===
   { iconType:'img-compress', title:'Compress Image',       desc:'Reduce image file size',                  href:'/compress-image',              cat:'image', processing:'server' },

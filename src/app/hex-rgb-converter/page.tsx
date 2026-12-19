@@ -48,7 +48,6 @@ export default function HexRgbPage() {
   return (
     <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
       <NavBar />
-      <TrustStrip />
 
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
@@ -59,6 +58,8 @@ export default function HexRgbPage() {
           </div>
         </div>
       </div>
+
+      <TrustStrip />
 
       <div style={{ maxWidth:'700px',margin:'0 auto',padding:'36px 24px' }}>
 

@@ -30,6 +30,39 @@ export const SITE_FILE_HANDLING =
 /** Short site-wide form for chips and tight meta descriptions. */
 export const SITE_FILE_HANDLING_SHORT = 'Uploaded files deleted within 1 hour'
 
+/**
+ * Privacy badge under each tool's header (ToolPrivacyBadge). The green `local` tone is only for
+ * tools whose data never leaves the browser; anything sent to a server gets the navy `remote` tone.
+ */
+export type PrivacyBadge = {
+  tone: 'local' | 'remote'
+  icon: 'shield' | 'lock' | 'ai'
+  title: string
+  sep: ' — ' | ' · '
+  detail: string
+}
+
+export const PRIVACY_BADGE: Record<Processing, PrivacyBadge> = {
+  'browser-file': { tone: 'local', icon: 'shield', title: 'Runs entirely in your browser', sep: ' — ', detail: 'your file is never uploaded' },
+  browser: { tone: 'local', icon: 'shield', title: 'Runs entirely in your browser', sep: ' — ', detail: 'nothing you enter is uploaded' },
+  none: { tone: 'local', icon: 'shield', title: 'Runs entirely in your browser', sep: ' — ', detail: 'nothing you enter is uploaded' },
+  server: { tone: 'remote', icon: 'lock', title: 'Processed securely on our servers', sep: ' · ', detail: 'deleted within 1 hour · never shared or sold' },
+  ai: { tone: 'remote', icon: 'ai', title: 'Your text is sent via our server to OpenAI to generate the result', sep: ' · ', detail: "we don't save it" },
+}
+
+/**
+ * The badge for the tool at `href`, or undefined when there's nothing honest to show: pages
+ * outside the registry, and in-browser tools that call a third-party service.
+ */
+export function getPrivacyBadge(href: string | null | undefined): PrivacyBadge | undefined {
+  if (!href) return undefined
+  const tool = TOOLS.find(t => t.href === href)
+  if (!tool) return undefined
+  const badge = PRIVACY_BADGE[tool.processing]
+  if (badge.tone === 'local' && tool.thirdParty) return undefined
+  return badge
+}
+
 /** The processing type of the tool at `href`, or undefined if it isn't a registered tool. */
 export function getProcessing(href: string | null | undefined): Processing | undefined {
   if (!href) return undefined

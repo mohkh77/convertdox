@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
+import TrustStrip from '@/components/TrustStrip'
 
 export default function BgRemovePage() {
   const [file, setFile] = useState<File | null>(null)
@@ -59,13 +60,7 @@ export default function BgRemovePage() {
         </div>
       </div>
 
-      <div style={{ maxWidth:'1100px', margin:'0 auto', padding:'16px 24px 0' }}>
-        <div style={{ background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'12px', padding:'12px 16px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap' as const, justifyContent:'center' }}>
-          {[{icon:'🔒',text:'100% private — runs on your device'},{icon:'🚫',text:'Nothing uploaded to any server'},{icon:'⚡',text:'No signup'},{icon:'🆓',text:'Free forever'}].map(item => (
-            <span key={item.text} style={{ fontSize:'13px', color:'#166534', fontWeight:600, display:'flex', alignItems:'center', gap:'6px' }}><span style={{ fontSize:'16px' }}>{item.icon}</span>{item.text}</span>
-          ))}
-        </div>
-      </div>
+      <TrustStrip />
 
       <div style={{ maxWidth:'860px', margin:'24px auto 0', padding:'0 24px' }}>
         <div style={{ background:'#EFF6FF', border:'1.5px solid #BFDBFE', borderRadius:'12px', padding:'12px 16px', marginBottom:'16px' }}>

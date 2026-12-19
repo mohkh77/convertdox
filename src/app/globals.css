@@ -200,3 +200,69 @@ body {
   0%   { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* Tool privacy badge and the trust strip around it (ToolPrivacyBadge.tsx, TrustStrip.tsx).
+   Green is only for tools that run entirely in the browser; server and AI tools are navy. */
+.cdx-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+}
+.cdx-trust-extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+.cdx-privacy-badge {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+}
+.cdx-privacy-badge strong { font-weight: 700; }
+.cdx-privacy-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+.cdx-privacy-local {
+  background: #F0FDF4;
+  border: 1.5px solid #86EFAC;
+  color: #166534;
+  font-size: 15px;
+  padding: 12px 18px;
+  box-shadow: 0 1px 3px rgba(22, 101, 52, 0.12);
+}
+.cdx-privacy-local strong { color: #14532D; }
+.cdx-privacy-local .cdx-privacy-icon { background: #16A34A; width: 30px; height: 30px; }
+.cdx-privacy-remote {
+  background: #F1F5F9;
+  border: 1.5px solid #CBD5E1;
+  color: #334155;
+}
+.cdx-privacy-remote strong { color: #0F2A4A; }
+.cdx-privacy-remote .cdx-privacy-icon { background: #0F2A4A; }
+
+@media (max-width: 640px) {
+  .cdx-privacy-badge { width: 100%; padding: 10px 14px; font-size: 14px; }
+  .cdx-privacy-badge strong { display: block; }
+  .cdx-privacy-sep { display: none; }
+  .cdx-privacy-detail { display: block; }
+  .cdx-privacy-detail::first-letter { text-transform: uppercase; }
+}

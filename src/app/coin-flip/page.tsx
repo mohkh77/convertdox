@@ -54,7 +54,6 @@ export default function CoinFlipPage() {
   return (
     <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
       <NavBar />
-      <TrustStrip />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🪙</div>
@@ -64,6 +63,8 @@ export default function CoinFlipPage() {
           </div>
         </div>
       </div>
+
+      <TrustStrip />
 
       <div style={{ maxWidth:'720px',margin:'0 auto',padding:'36px 24px' }}>
 

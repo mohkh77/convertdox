@@ -163,7 +163,7 @@ export default function ReceiptGeneratorPage() {
             Good receipts include your business name and contact details, a unique receipt number, the date of transaction, customer name (optional), itemized list of goods or services, payment method, and the total amount paid including any applicable tax.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8 }}>
-            Receipts are essential for expense tracking, accounting, and tax purposes. Customers often need receipts for warranty claims, expense reimbursements, or returns. Our PDF receipts are professionally formatted and print-ready. Everything runs in your browser — no data is stored.
+            Receipts are essential for expense tracking, accounting, and tax purposes. Customers often need receipts for warranty claims, expense reimbursements, or returns. Our PDF receipts are professionally formatted and print-ready. The PDF is generated on our servers and deleted within 1 hour.
           </p>
         </div>
       </div>

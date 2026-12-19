@@ -67,7 +67,6 @@ export default function QRGeneratorPage() {
   return (
     <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
       <NavBar />
-      <TrustStrip />
 
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
@@ -78,6 +77,8 @@ export default function QRGeneratorPage() {
           </div>
         </div>
       </div>
+
+      <TrustStrip />
 
       <div style={{ maxWidth:'900px',margin:'0 auto',padding:'36px 24px' }}>
         <div style={{ display:'grid',gridTemplateColumns:'1fr 300px',gap:'24px',alignItems:'start' }}>

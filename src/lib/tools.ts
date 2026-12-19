@@ -5,6 +5,8 @@
 //   browser      — works on text/data the user enters, entirely in the browser
 //   none         — calculators, generators, timers etc.: no file-handling claim
 export type Processing = 'server' | 'ai' | 'browser-file' | 'browser' | 'none'
+// `thirdParty: true` marks a tool that calls an outside service from the browser (live prices,
+// YouTube images). It can't claim to run entirely in the browser, so it gets no in-browser badge.
 
 export type Tool = {
   iconType: string
@@ -13,6 +15,7 @@ export type Tool = {
   href: string
   cat: string
   processing: Processing
+  thirdParty?: true
 }
 
 export type Category = {
@@ -35,7 +38,7 @@ export const TOOLS: Tool[] = [
   { iconType:'markdown',        title:'Markdown Editor',         desc:'Write and preview Markdown live',         href:'/markdown-editor',           cat:'text', processing:'browser' },
   // Calculators
   { iconType:'tip',             title:'Tip Calculator',          desc:'Split bills and calculate tips',          href:'/tip-calculator',            cat:'calc', processing:'none' },
-  { iconType:'zakat',           title:'Zakat Calculator',        desc:'Calculate Zakat on cash, gold & silver',  href:'/zakat-calculator',          cat:'calc', processing:'none' },
+  { iconType:'zakat',           title:'Zakat Calculator',        desc:'Calculate Zakat on cash, gold & silver',  href:'/zakat-calculator',          cat:'calc', processing:'none', thirdParty:true },
   { iconType:'bmi',             title:'BMI Calculator',          desc:'Body mass index — metric & imperial',     href:'/bmi-calculator',            cat:'calc', processing:'none' },
   { iconType:'percentage',      title:'Percentage Calculator',   desc:'5 types of percentage calculations',      href:'/percentage-calculator',     cat:'calc', processing:'none' },
   { iconType:'age',             title:'Age Calculator',          desc:'Exact age + zodiac + next birthday',      href:'/age-calculator',            cat:'calc', processing:'none' },
@@ -228,7 +231,7 @@ export const TOOLS: Tool[] = [
   // === Utility ===
   { iconType:'pdf-pages',    title:'PDF Page Counter',     desc:'Count pages in PDF files',                href:'/pdf-page-counter',            cat:'util', processing:'server' },
   { iconType:'meta-gen',     title:'Meta Description',     desc:'Generate SEO meta descriptions',          href:'/meta-description-generator',  cat:'dev', processing:'browser' },
-  { iconType:'yt-thumb',     title:'YouTube Thumbnail',    desc:'Download YouTube thumbnails',             href:'/youtube-thumbnail',           cat:'util', processing:'none' },
+  { iconType:'yt-thumb',     title:'YouTube Thumbnail',    desc:'Download YouTube thumbnails',             href:'/youtube-thumbnail',           cat:'util', processing:'none', thirdParty:true },
 
   // === AI Tools ===
   { iconType:'ai', title:'AI Summarizer',             desc:'Summarize long text instantly',        href:'/ai-summarizer',       cat:'ai', processing:'ai' },

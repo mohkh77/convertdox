@@ -52,7 +52,6 @@ export default function BMICalculatorPage() {
   return (
     <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
       <NavBar />
-      <TrustStrip />
 
       {/* Hero */}
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
@@ -64,6 +63,8 @@ export default function BMICalculatorPage() {
           </div>
         </div>
       </div>
+
+      <TrustStrip />
 
       <div style={{ maxWidth:'720px',margin:'0 auto',padding:'36px 24px' }}>
         <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:'20px',alignItems:'start' }}>

@@ -7,7 +7,7 @@ import PDFThumbnail from './PDFThumbnail'
 import ZoomPanel from './ZoomPanel'
 import SplitRangesPanel from './SplitRangesPanel'
 import EditorToolbar from './EditorToolbar'
-import { FILE_HANDLING_CHIP } from '@/lib/file-handling'
+import ToolPrivacyBadge from '@/components/ToolPrivacyBadge'
 
 export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'], toolTitle, toolDescription, onComplete, backendUrl }: PDFEditorProps) {
   const [file, setFile] = useState<File | null>(null)
@@ -188,7 +188,8 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
       <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: '-apple-system,BlinkMacSystemFont,sans-serif' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '48px 20px' }}>
           <h1 style={{ fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', marginBottom: '8px' }}>{toolTitle}</h1>
-          <p style={{ fontSize: '16px', color: '#64748b', marginBottom: '32px' }}>{toolDescription}</p>
+          <p style={{ fontSize: '16px', color: '#64748b', marginBottom: '20px' }}>{toolDescription}</p>
+          <div style={{ marginBottom: '24px' }}><ToolPrivacyBadge /></div>
 
           <div
             style={{ background: 'white', border: '2px dashed #e2e8f0', borderRadius: '16px', padding: '60px 32px', textAlign: 'center', cursor: uploading ? 'wait' : 'pointer', transition: 'all 0.2s', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}
@@ -218,7 +219,7 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
           )}
 
           <div style={{ marginTop: '20px', display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            {[{ icon: '🔒', text: FILE_HANDLING_CHIP.server }, { icon: '⚡', text: 'Fast processing' }, { icon: '🆓', text: '100% free, no signup' }].map(item => (
+            {[{ icon: '🛡', text: 'HTTPS encrypted' }, { icon: '🆓', text: '100% free, no signup' }].map(item => (
               <span key={item.text} style={{ fontSize: '13px', color: '#64748b', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
                 {item.icon} {item.text}
               </span>

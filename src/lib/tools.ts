@@ -5,8 +5,10 @@
 //   browser      — works on text/data the user enters, entirely in the browser
 //   none         — calculators, generators, timers etc.: no file-handling claim
 export type Processing = 'server' | 'ai' | 'browser-file' | 'browser' | 'none'
-// `thirdParty: true` marks a tool that calls an outside service from the browser (live prices,
-// YouTube images). It can't claim to run entirely in the browser, so it gets no in-browser badge.
+// `thirdParty: true` marks a tool whose input can reach an outside service from the browser: live
+// prices, YouTube images, or the browser's speech services (Chrome sends speech-recognition audio to
+// Google, and online voices send text). It can't claim to run entirely in the browser, so it gets
+// no in-browser badge.
 
 export type Tool = {
   iconType: string
@@ -132,8 +134,8 @@ export const TOOLS: Tool[] = [
   { iconType:'anagram',      title:'Anagram Generator',       desc:'Generate letter rearrangements from any word',            href:'/anagram-generator',           cat:'text', processing:'browser' },
   { iconType:'palindrome',   title:'Palindrome Checker',      desc:'Check if text reads same forwards and backwards',         href:'/palindrome-checker',          cat:'text', processing:'browser' },
   { iconType:'word-freq',    title:'Word Frequency Counter',  desc:'Count word occurrences and visualize frequency',          href:'/word-frequency',              cat:'text', processing:'browser' },
-  { iconType:'tts',          title:'Text to Speech',          desc:'Convert text to spoken audio via browser',                href:'/text-to-speech',              cat:'text', processing:'none' },
-  { iconType:'stt',          title:'Speech to Text',          desc:'Voice transcription in your browser',                     href:'/speech-to-text',              cat:'text', processing:'none' },
+  { iconType:'tts',          title:'Text to Speech',          desc:'Convert text to spoken audio via browser',                href:'/text-to-speech',              cat:'text', processing:'none', thirdParty:true },
+  { iconType:'stt',          title:'Speech to Text',          desc:'Voice transcription in your browser',                     href:'/speech-to-text',              cat:'text', processing:'none', thirdParty:true },
   { iconType:'letter-space', title:'Letter Spacing Generator',desc:'Add spaces/separators between letters',                   href:'/letter-spacing',              cat:'text', processing:'browser' },
   { iconType:'sentence',     title:'Sentence Counter',        desc:'Sentence stats and readability scores',                   href:'/sentence-counter',            cat:'text', processing:'browser' },
   { iconType:'word-counter', title:'Detailed Word Counter',   desc:'Analyze text in detail',                                  href:'/detailed-word-counter',       cat:'text', processing:'browser' },

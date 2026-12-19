@@ -104,9 +104,6 @@ export default function WordCounterPage() {
               Paste your text below — word count, reading time, and more update instantly.
             </p>
           </div>
-          <div style={{ marginLeft: 'auto', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '10px', padding: '8px 16px', fontSize: '12.5px', color: 'rgba(255,255,255,0.7)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            🔒 Text stays in your browser — never uploaded
-          </div>
         </div>
       </div>
 

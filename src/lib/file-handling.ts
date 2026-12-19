@@ -47,7 +47,7 @@ export const PRIVACY_BADGE: Record<Processing, PrivacyBadge> = {
   browser: { tone: 'local', icon: 'shield', title: 'Runs entirely in your browser', sep: ' — ', detail: 'nothing you enter is uploaded' },
   none: { tone: 'local', icon: 'shield', title: 'Runs entirely in your browser', sep: ' — ', detail: 'nothing you enter is uploaded' },
   server: { tone: 'remote', icon: 'lock', title: 'Processed securely on our servers', sep: ' · ', detail: 'deleted within 1 hour · never shared or sold' },
-  ai: { tone: 'remote', icon: 'ai', title: 'Your text is sent to OpenAI to generate the result', sep: ' · ', detail: "we don't save it" },
+  ai: { tone: 'remote', icon: 'ai', title: 'Your text is sent via our server to OpenAI to generate the result', sep: ' · ', detail: "we don't save it" },
 }
 
 /**

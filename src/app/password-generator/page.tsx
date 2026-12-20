@@ -57,13 +57,13 @@ export default function PasswordGeneratorPage() {
   }
 
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🔑</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Password Generator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Password Generator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Generate secure, cryptographically random passwords instantly. Nothing leaves your browser.</p>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function PasswordGeneratorPage() {
           <div style={{ marginBottom:'24px' }}>
             <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'10px' }}>
               <label style={{ fontSize:'14px',fontWeight:700,color:'#0F2A4A' }}>Password Length</label>
-              <div style={{ background:'#0F2A4A',color:'white',borderRadius:'8px',padding:'4px 12px',fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'18px',fontWeight:800 }}>{length}</div>
+              <div style={{ background:'#0F2A4A',color:'white',borderRadius:'8px',padding:'4px 12px',fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'18px',fontWeight:800 }}>{length}</div>
             </div>
             <input type="range" min="4" max="64" value={length} onChange={e=>setLength(parseInt(e.target.value))} style={{ width:'100%',accentColor:'#E85D04',height:'6px',cursor:'pointer' }}/>
             <div style={{ display:'flex',justifyContent:'space-between',fontSize:'11.5px',color:'#94a3b8',marginTop:'5px' }}>
@@ -148,7 +148,7 @@ export default function PasswordGeneratorPage() {
 
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Password Generator</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Password Generator</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Generate a cryptographically strong password in seconds using your browser&apos;s secure random source — never a server.</p>
           <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Choose a length — 16+ characters for important accounts.</li>
@@ -159,7 +159,7 @@ export default function PasswordGeneratorPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px' }}>
             {[
               { icon:'🆕', title:'New Account Sign-ups', desc:'Generate a unique password for every new service.' },
@@ -177,7 +177,7 @@ export default function PasswordGeneratorPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'What makes a password strong?', a:'Length is the biggest factor — every extra character roughly doubles the search space. Add character variety (upper, lower, digit, symbol) and ensure the password is truly random, not a memorable pattern. 16+ random characters is the modern baseline.' },
             { q:'Are generated passwords stored?', a:'No. Passwords are generated locally in your browser using window.crypto.getRandomValues() and never sent anywhere. Once you close the tab, the password is gone unless you saved it yourself.' },
@@ -193,7 +193,7 @@ export default function PasswordGeneratorPage() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Password Generator?</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Password Generator?</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>The thing that ruins most online password generators is also the most basic: they generate the password on a server and send it back to you. That&apos;s a problem because the server now has a record — however briefly — of a credential you&apos;re about to use. The ConvertDox Password Generator generates client-side using the browser&apos;s Web Crypto API, the same cryptographically secure source used by browser autofill and TLS. There is no server roundtrip, no logging, and no telemetry; you can verify this in your browser&apos;s network panel. The tool supports both random-string and passphrase modes, length up to 128 characters, and per-class toggles so you can produce credentials that fit the (sometimes arbitrary) rules of legacy systems. Need a database password without symbols? Toggle them off. Need a 6-digit PIN? Set length to 6 and digits only. Need a 32-character API secret? Done in one click. The generator also exposes a small recent-history panel so you can grab the last few generated values without re-running. Use it once and you&apos;ll stop reusing passwords across sites — which, statistically, is the single most important thing you can do to protect your online accounts in 2026.</p>
         </section>
       </div>

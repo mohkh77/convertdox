@@ -59,13 +59,13 @@ export default function AspectRatioPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>📐</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Aspect Ratio Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Aspect Ratio Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Calculate ratios, scale dimensions, and explore resolutions</p>
           </div>
         </div>
@@ -110,17 +110,17 @@ export default function AspectRatioPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ background: '#0F2A4A', borderRadius: '16px', padding: '20px', textAlign: 'center' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>Aspect Ratio</div>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '36px', fontWeight: 900, color: '#F48C42' }}>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '36px', fontWeight: 900, color: '#F48C42' }}>
                 {w > 0 && h > 0 ? `${ratioW}:${ratioH}` : '—'}
               </div>
             </div>
             <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '16px', textAlign: 'center' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>Megapixels</div>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '24px', fontWeight: 800, color: '#0F2A4A' }}>{mp} MP</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '24px', fontWeight: 800, color: '#0F2A4A' }}>{mp} MP</div>
             </div>
             <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '16px', textAlign: 'center' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>Resolution</div>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '20px', fontWeight: 800, color: '#0F2A4A' }}>{w} × {h}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '20px', fontWeight: 800, color: '#0F2A4A' }}>{w} × {h}</div>
             </div>
           </div>
         </div>

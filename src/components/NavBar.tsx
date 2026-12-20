@@ -364,7 +364,7 @@ export default function NavBar() {
           {/* Logo */}
           <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '9px', flexShrink: 0 }}>
             <Logo />
-            <span style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '21px', fontWeight: 800, color: '#0F2A4A', letterSpacing: '-0.5px' }}>
+            <span style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '21px', fontWeight: 800, color: '#0F2A4A', letterSpacing: '-0.5px' }}>
               Convert<span style={{ color: '#E85D04' }}>Dox</span>
             </span>
           </Link>

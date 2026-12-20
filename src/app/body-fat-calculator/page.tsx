@@ -62,13 +62,13 @@ export default function BodyFatCalculatorPage() {
   const w = unit === 'imperial' ? 'lbs' : 'kg'
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>💪</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Body Fat Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Body Fat Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>US Navy method or BMI-based estimate.</p>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function BodyFatCalculatorPage() {
 
         <div style={{ marginTop: '20px', background: '#fff', border: `2px solid ${cat.color}`, borderRadius: '14px', padding: '24px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Body fat percentage</div>
-          <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '56px', fontWeight: 800, color: cat.color, lineHeight: 1 }}>{bodyFat.toFixed(1)}%</div>
+          <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '56px', fontWeight: 800, color: cat.color, lineHeight: 1 }}>{bodyFat.toFixed(1)}%</div>
           <div style={{ fontSize: '15px', color: cat.color, fontWeight: 700, marginTop: '6px' }}>{cat.label}</div>
           <div style={{ marginTop: '16px', height: '14px', background: '#f1f5f9', borderRadius: '7px', overflow: 'hidden', position: 'relative' }}>
             <div style={{ width: `${Math.min(100, bodyFat * 2)}%`, height: '100%', background: `linear-gradient(90deg, #3B82F6, #16A34A, #F59E0B, #DC2626)` }} />
@@ -131,11 +131,11 @@ export default function BodyFatCalculatorPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: '12px', marginTop: '14px' }}>
           <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '14px', textAlign: 'center' }}>
-            <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A' }}>{fatMass} {w}</div>
+            <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A' }}>{fatMass} {w}</div>
             <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>Fat mass</div>
           </div>
           <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '14px', textAlign: 'center' }}>
-            <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A' }}>{leanMass} {w}</div>
+            <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A' }}>{leanMass} {w}</div>
             <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>Lean mass</div>
           </div>
         </div>

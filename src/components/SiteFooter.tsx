@@ -47,7 +47,7 @@ export default function SiteFooter() {
 
           {/* Brand */}
           <div>
-            <span style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '20px', fontWeight: 800, color: 'white', display: 'block', marginBottom: '10px' }}>
+            <span style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '20px', fontWeight: 800, color: 'white', display: 'block', marginBottom: '10px' }}>
               Convert<span style={{ color: '#E85D04' }}>Dox</span>
             </span>
             <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '13px', margin: 0, lineHeight: 1.6 }}>

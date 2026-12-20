@@ -74,7 +74,7 @@ function ConvertContent() {
   const fileSizeMB = fileInfo ? (fileInfo.size / 1024 / 1024).toFixed(2) : '0'
 
   return (
-    <div style={{ minHeight:'100vh', background:'#f8fafc', fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'#f8fafc', fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <div style={{ maxWidth:'760px', margin:'0 auto', padding:'40px 24px' }}>
@@ -99,7 +99,7 @@ function ConvertContent() {
 
         {/* Heading */}
         <div style={{ textAlign:'center' as const, marginBottom:'24px' }}>
-          <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'6px' }}>Great Job! 🎉</div>
+          <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'6px' }}>Great Job! 🎉</div>
           <div style={{ fontSize:'15px', color:'#64748b' }}>Which format do you want to convert to?</div>
         </div>
 
@@ -133,7 +133,7 @@ function ConvertContent() {
 
         {/* Available tools hint */}
         <div style={{ background:'white', border:'1px solid #e2e8f0', borderRadius:'14px', padding:'20px', marginTop:'32px' }}>
-          <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'15px', fontWeight:700, color:'#0F2A4A', marginBottom:'10px' }}>
+          <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'15px', fontWeight:700, color:'#0F2A4A', marginBottom:'10px' }}>
             💡 Available now for {fileExt.toUpperCase()} files
           </div>
           <div style={{ display:'flex', flexWrap:'wrap' as const, gap:'8px' }}>
@@ -160,7 +160,7 @@ function ConvertContent() {
 export default function ConvertPage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif", color:'#64748b' }}>
+      <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', fontFamily:"var(--font-jakarta),system-ui,sans-serif", color:'#64748b' }}>
         Loading...
       </div>
     }>

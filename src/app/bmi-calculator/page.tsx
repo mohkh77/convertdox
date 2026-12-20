@@ -50,7 +50,7 @@ export default function BMICalculatorPage() {
   const inputStyle = { width:'100%',padding:'13px 16px',border:'1.5px solid #e2e8f0',borderRadius:'11px',fontFamily:'inherit',fontSize:'16px',fontWeight:600,color:'#0F2A4A',outline:'none',background:'white' }
 
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       {/* Hero */}
@@ -58,7 +58,7 @@ export default function BMICalculatorPage() {
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>⚖️</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>BMI Calculator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>BMI Calculator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Calculate your Body Mass Index instantly. Supports metric and imperial units.</p>
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function BMICalculatorPage() {
             {bmiR && info ? (
               <div style={{ background:info.bg,border:`2px solid ${info.border}`,borderRadius:'20px',padding:'24px',textAlign:'center' }}>
                 <div style={{ fontSize:'13px',fontWeight:700,color:info.color,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'8px' }}>Your BMI</div>
-                <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'64px',fontWeight:800,color:info.color,lineHeight:1 }}>{bmiR}</div>
+                <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'64px',fontWeight:800,color:info.color,lineHeight:1 }}>{bmiR}</div>
                 <div style={{ fontSize:'18px',fontWeight:700,color:info.color,marginTop:'10px',marginBottom:'16px' }}>{info.label}</div>
 
                 {/* Gauge bar */}
@@ -164,7 +164,7 @@ export default function BMICalculatorPage() {
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px' }}>
             {[
               { icon:'🩺', title:'Health Checkups', desc:'Track BMI between annual physicals to spot trends.' },
@@ -182,7 +182,7 @@ export default function BMICalculatorPage() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox BMI Calculator?</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox BMI Calculator?</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>BMI is the most widely cited health metric in the world and the most-misunderstood. The ConvertDox BMI Calculator gives you the number quickly and — importantly — pairs it with the category and a clear interpretation, so you don&apos;t leave wondering what 24.7 actually means. The calculator supports both metric (kilograms and centimetres) and imperial (pounds and feet/inches) units, and you can mix and match if you happen to know your weight in kilos but your height in feet. The math is identical between the two: BMI = weight in kilograms divided by height in metres squared, with a 703 conversion factor when inputs are in pounds and inches. Because the calculation runs in your browser, your weight and height are never sent over the network — relevant if you&apos;d rather not see your stats logged in a third-party analytics dashboard. The tool deliberately includes context around the result rather than just spitting a number: the category (underweight / normal / overweight / obese), what the category is generally taken to mean, and a reminder that BMI has known limitations for athletes, the elderly, pregnant women, and people of different ethnic backgrounds. For a deeper look at the formula and the alternatives, our companion <Link href="/blog/how-to-calculate-bmi-accurately" style={{ color:'#E85D04',fontWeight:600 }}>BMI guide</Link> walks through everything in detail.</p>
         </section>
       </div>

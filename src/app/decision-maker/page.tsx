@@ -48,13 +48,13 @@ export default function DecisionMakerPage() {
   const isNo = result === 'NO'
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🎯</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Decision Maker</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Decision Maker</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Let randomness make the tough calls for you</p>
           </div>
         </div>
@@ -124,7 +124,7 @@ export default function DecisionMakerPage() {
         {result && !spinning && (
           <div style={{ background: isYes ? '#dcfce7' : isNo ? '#fee2e2' : '#eff6ff', border: `2px solid ${isYes ? '#16a34a' : isNo ? '#dc2626' : '#3b82f6'}`, borderRadius: '20px', padding: '36px', textAlign: 'center', marginBottom: '28px' }}>
             <div style={{ fontSize: '14px', color: '#64748b', marginBottom: '10px' }}>{question}</div>
-            <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(32px,6vw,64px)', fontWeight: 900, color: isYes ? '#15803d' : isNo ? '#dc2626' : '#1d4ed8', letterSpacing: '1px' }}>
+            <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(32px,6vw,64px)', fontWeight: 900, color: isYes ? '#15803d' : isNo ? '#dc2626' : '#1d4ed8', letterSpacing: '1px' }}>
               {result}
             </div>
           </div>

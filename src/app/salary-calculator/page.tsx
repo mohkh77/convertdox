@@ -47,13 +47,13 @@ export default function SalaryCalculatorPage() {
   const fmt = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>💼</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Salary Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Salary Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Convert hourly ↔ annual salary across all time periods</p>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function SalaryCalculatorPage() {
               {FREQUENCIES.map((f, i) => (
                 <div key={f.key} style={{ padding: '14px 20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', background: i % 2 === 0 ? 'white' : '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
                   <div style={{ fontWeight: 600, color: '#0F2A4A' }}>{f.label}</div>
-                  <div style={{ fontWeight: 700, color: '#E85D04', fontFamily: "'Space Grotesk',sans-serif", fontSize: '16px' }}>{fmt(result[f.key])}</div>
+                  <div style={{ fontWeight: 700, color: '#E85D04', fontFamily: "var(--font-grotesk),sans-serif", fontSize: '16px' }}>{fmt(result[f.key])}</div>
                 </div>
               ))}
             </div>

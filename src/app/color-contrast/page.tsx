@@ -44,13 +44,13 @@ export default function ColorContrastPage() {
   const suggestion = failingAA ? 'Try darkening the foreground or lightening the background.' : null
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>♿</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Color Contrast Checker</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Color Contrast Checker</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>WCAG AA &amp; AAA accessibility contrast ratio checker.</p>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function ColorContrastPage() {
 
         <div style={{ marginTop: '20px', background: '#fff', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '24px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Contrast ratio</div>
-          <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '52px', fontWeight: 800, color: '#0F2A4A', lineHeight: 1 }}>{ratio.toFixed(2)}:1</div>
+          <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '52px', fontWeight: 800, color: '#0F2A4A', lineHeight: 1 }}>{ratio.toFixed(2)}:1</div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '12px', marginTop: '14px' }}>

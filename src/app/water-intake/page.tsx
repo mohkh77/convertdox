@@ -32,13 +32,13 @@ export default function WaterIntakePage() {
   }, [unit, weight, activity, climate, pregnant, breastfeeding])
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>💧</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Water Intake Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Water Intake Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Daily hydration needs based on weight, activity, and climate.</p>
           </div>
         </div>
@@ -91,14 +91,14 @@ export default function WaterIntakePage() {
             { label: 'Bottles (500 ml)', val: calc.bottles.toFixed(1) },
           ].map(s => (
             <div key={s.label} style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE', borderRadius: '12px', padding: '16px', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '28px', fontWeight: 800, color: '#1D4ED8' }}>{s.val}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '28px', fontWeight: 800, color: '#1D4ED8' }}>{s.val}</div>
               <div style={{ fontSize: '11.5px', color: '#1E40AF', marginTop: '4px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{s.label}</div>
             </div>
           ))}
         </div>
 
         <div style={{ marginTop: '20px', background: '#fff', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
-          <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '16px', fontWeight: 700, color: '#0F2A4A', margin: '0 0 14px' }}>Hourly schedule (spread over 14 waking hours)</h2>
+          <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '16px', fontWeight: 700, color: '#0F2A4A', margin: '0 0 14px' }}>Hourly schedule (spread over 14 waking hours)</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(120px,1fr))', gap: '8px' }}>
             {Array.from({ length: 14 }).map((_, i) => (
               <div key={i} style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '8px', padding: '10px', textAlign: 'center' }}>
@@ -110,7 +110,7 @@ export default function WaterIntakePage() {
         </div>
 
         <div style={{ marginTop: '20px', background: '#FFF7ED', border: '1.5px solid #FED7AA', borderRadius: '12px', padding: '16px 20px' }}>
-          <h3 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '14px', fontWeight: 700, color: '#9A3412', margin: '0 0 8px' }}>Hydration tips</h3>
+          <h3 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '14px', fontWeight: 700, color: '#9A3412', margin: '0 0 8px' }}>Hydration tips</h3>
           <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13px', color: '#9A3412', lineHeight: 1.7 }}>
             <li>Start your morning with a glass of water before coffee.</li>
             <li>Keep a refillable bottle on your desk — visible water gets sipped.</li>

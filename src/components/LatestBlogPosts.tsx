@@ -33,7 +33,7 @@ export default function LatestBlogPosts() {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
           <div>
-            <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(22px,3vw,30px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 8px' }}>
+            <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(22px,3vw,30px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 8px' }}>
               Latest from the Blog
             </h2>
             <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>
@@ -57,7 +57,7 @@ export default function LatestBlogPosts() {
                   <span style={{ fontSize: '12px', color: '#94a3b8' }}>{post.readingTime}</span>
                 </div>
 
-                <h3 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '17px', fontWeight: 700, color: '#0F2A4A', margin: 0, lineHeight: 1.35 }}>
+                <h3 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '17px', fontWeight: 700, color: '#0F2A4A', margin: 0, lineHeight: 1.35 }}>
                   {post.title}
                 </h3>
 

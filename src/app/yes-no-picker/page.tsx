@@ -31,13 +31,13 @@ export default function YesNoPickerPage() {
   const confidence = total > 0 ? Math.round((Math.max(counts.YES, counts.NO) / total) * 100) : 0
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🪙</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Yes No Picker</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Yes No Picker</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Flip a coin and get an instant Yes or No answer</p>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default function YesNoPickerPage() {
             <circle cx="100" cy="100" r="90" fill={result === 'YES' ? '#16a34a' : result === 'NO' ? '#dc2626' : '#e2e8f0'} stroke={result === 'YES' ? '#15803d' : result === 'NO' ? '#b91c1c' : '#cbd5e1'} strokeWidth="4" />
             <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
             {!flipping && (
-              <text x="100" y="116" fontFamily="'Space Grotesk',Arial" fontSize="48" fontWeight="900" fill="white" textAnchor="middle">
+              <text x="100" y="116" style={{ fontFamily:"var(--font-grotesk),Arial" }} fontSize="48" fontWeight="900" fill="white" textAnchor="middle">
                 {result ?? '?'}
               </text>
             )}
@@ -85,7 +85,7 @@ export default function YesNoPickerPage() {
             { label: 'Confidence', val: `${confidence}%`, bg: '#fef3c7', color: '#d97706' },
           ].map(s => (
             <div key={s.label} style={{ background: s.bg, borderRadius: '12px', padding: '14px', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: s.color }}>{s.val}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: s.color }}>{s.val}</div>
               <div style={{ fontSize: '11px', color: '#64748b', marginTop: '3px' }}>{s.label}</div>
             </div>
           ))}

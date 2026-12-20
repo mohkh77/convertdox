@@ -19,11 +19,11 @@ const LINKS = [
 
 export default function LegalHub() {
   return (
-    <div style={{ minHeight:'100vh', background:'#f8fafc', fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'#f8fafc', fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding:'56px 24px 48px' }}>
         <div style={{ maxWidth:'900px', margin:'0 auto' }}>
-          <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'clamp(28px,4vw,44px)', fontWeight:800, color:'white', margin:'0 0 12px' }}>
+          <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(28px,4vw,44px)', fontWeight:800, color:'white', margin:'0 0 12px' }}>
             Legal &amp; Policies
           </h1>
           <p style={{ fontSize:'17px', color:'rgba(255,255,255,0.8)', lineHeight:1.6, margin:0, maxWidth:'640px' }}>

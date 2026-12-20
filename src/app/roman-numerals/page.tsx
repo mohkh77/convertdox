@@ -18,7 +18,7 @@ const NAV = () => (
     <div style={{ maxWidth:'1100px',margin:'0 auto',padding:'0 24px',height:'62px',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
       <Link href="/" style={{ textDecoration:'none',display:'flex',alignItems:'center',gap:'9px' }}>
         <Logo/>
-        <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'30px',fontWeight:800,color:'#0F2A4A' }}>Convert<span style={{ color:'#E85D04' }}>Dox</span></span>
+        <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'30px',fontWeight:800,color:'#0F2A4A' }}>Convert<span style={{ color:'#E85D04' }}>Dox</span></span>
       </Link>
       <Link href="/" style={{ fontSize:'13px',color:'#64748b',textDecoration:'none',fontWeight:500 }}>← All Tools</Link>
     </div>
@@ -28,7 +28,7 @@ const NAV = () => (
 const FOOTER = () => (
   <footer style={{ background:'#0F2A4A',marginTop:'60px',padding:'28px 24px' }}>
     <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:'12px' }}>
-      <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'16px',fontWeight:800,color:'white' }}>Convert<span style={{ color:'#F48C42' }}>Dox</span></span>
+      <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'16px',fontWeight:800,color:'white' }}>Convert<span style={{ color:'#F48C42' }}>Dox</span></span>
       <p style={{ color:'rgba(255,255,255,0.4)',fontSize:'13px',margin:0 }}>© 2025 ConvertDox — Every Online Tool You Need</p>
       <div style={{ display:'flex',gap:'16px' }}>{['Privacy','Terms','All Tools'].map(l=><a key={l} href={l==='Privacy'?'/privacy-policy':l==='Terms'?'/terms-of-service':'/'} style={{ color:'rgba(255,255,255,0.4)',fontSize:'13px',textDecoration:'none' }}>{l}</a>)}</div>
     </div>
@@ -106,7 +106,7 @@ export default function RomanNumeralsPage() {
   }
 
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NAV />
 
       {/* Hero */}
@@ -116,7 +116,7 @@ export default function RomanNumeralsPage() {
             🏛
           </div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Roman Numeral Converter</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Roman Numeral Converter</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Convert numbers to Roman numerals and back — instantly</p>
           </div>
         </div>
@@ -177,7 +177,7 @@ export default function RomanNumeralsPage() {
             <div style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'14px',padding:'20px',minHeight:'80px' }}>
               {resultText ? (
                 <>
-                  <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,4vw,48px)',fontWeight:800,color:'#0F2A4A',letterSpacing:'2px',marginBottom:'8px' }}>
+                  <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,4vw,48px)',fontWeight:800,color:'#0F2A4A',letterSpacing:'2px',marginBottom:'8px' }}>
                     {resultText}
                   </div>
                   {mode === 'toRoman' && romanResult?.breakdown && (

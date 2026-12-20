@@ -66,13 +66,13 @@ export default function PdfMergeSpecificPage() {
   const fmt = (b: number) => b < 1_048_576 ? `${(b / 1024).toFixed(1)} KB` : `${(b / 1_048_576).toFixed(1)} MB`
 
   return (
-    <div style={{ minHeight:'100vh', background:'#fff', fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'#fff', fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px', margin:'0 auto', display:'flex', alignItems:'center', gap:'16px' }}>
           <div style={{ width:'56px', height:'56px', background:'rgba(232,93,4,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>🔗</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Merge Specific PDF Pages</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Merge Specific PDF Pages</h1>
             <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Pick specific pages from multiple PDFs and merge them into one document</p>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function PdfMergeSpecificPage() {
             onDrop={e => { e.preventDefault(); (e.currentTarget as HTMLDivElement).style.borderColor='#cbd5e1'; (e.currentTarget as HTMLDivElement).style.background='#f8fafc'; handleFiles(e.dataTransfer.files) }}
             style={{ background:'#f8fafc', border:'2px dashed #cbd5e1', borderRadius:'16px', padding:'40px 24px', textAlign:'center' as const, cursor:'pointer', transition:'all 0.2s' }}>
             <div style={{ fontSize:'48px', marginBottom:'10px' }}>🔗</div>
-            <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'18px', fontWeight:700, color:'#0F2A4A', marginBottom:'6px' }}>Add PDF files</div>
+            <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'18px', fontWeight:700, color:'#0F2A4A', marginBottom:'6px' }}>Add PDF files</div>
             <div style={{ fontSize:'13px', color:'#64748b', marginBottom:'16px' }}>Up to {MAX_FILES} PDFs — specify pages for each</div>
             <button style={{ background:'#E85D04', color:'white', padding:'10px 28px', borderRadius:'10px', border:'none', fontSize:'14px', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>Add PDFs</button>
             <input ref={fileInputRef} type="file" accept="application/pdf" multiple style={{ display:'none' }} onChange={e => handleFiles(e.target.files)} />
@@ -132,7 +132,7 @@ export default function PdfMergeSpecificPage() {
 
       <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Merge Specific Pages</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Merge Specific Pages</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
             {['Add 2–5 PDF files.','For each PDF, enter which pages to include (leave blank to include all pages).','Click "Merge PDFs" — pages are combined in order.','Download your merged PDF.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
@@ -140,7 +140,7 @@ export default function PdfMergeSpecificPage() {
           </ol>
         </section>
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'What page format should I use?', a:'Use commas for individual pages (1,3,5) and hyphens for ranges (5-9). Combine both: 1,3,5-9. Leave blank to include all pages.' },
             { q:'What is the maximum number of PDFs?', a:'Up to 5 PDFs per merge. Run the tool again on the result to combine more.' },

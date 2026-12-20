@@ -1124,7 +1124,7 @@ export default function HomePage() {
   }
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif",maxWidth:'100%',overflowX:'hidden' }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif",maxWidth:'100%',overflowX:'hidden' }}>
 
       <Script id="json-ld-website" type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
@@ -1163,7 +1163,7 @@ export default function HomePage() {
             <span style={{ background:'#E85D04',borderRadius:'999px',padding:'1px 8px',fontWeight:700,color:'white',fontSize:'11px' }}>FREE</span>
             {TOOL_COUNT_LABEL} Tools Live
           </div>
-          <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(26px,4.5vw,44px)',fontWeight:800,color:'white',lineHeight:1.15,letterSpacing:'-0.5px',margin:'0 0 12px' }}>
+          <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(26px,4.5vw,44px)',fontWeight:800,color:'white',lineHeight:1.15,letterSpacing:'-0.5px',margin:'0 0 12px' }}>
             Every Online Tool<br/>You Need —{' '}
             <span style={{ color:'#F48C42' }}>In One Place</span>
           </h1>
@@ -1270,7 +1270,7 @@ export default function HomePage() {
         <div aria-live="polite">
           {shown.length > 0 ? (
             <div style={{ display:'flex',alignItems:'center',gap:'10px',flexWrap:'wrap',margin:'24px 0 16px' }}>
-              <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:0 }}>{heading}</h2>
+              <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:0 }}>{heading}</h2>
               {(query || activeCat !== 'all') && (
                 <span style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',background:'#FFF7ED',padding:'3px 10px',borderRadius:'999px' }}>
                   {shown.length} tool{shown.length !== 1 ? 's' : ''}
@@ -1317,7 +1317,7 @@ export default function HomePage() {
         <div style={{ maxWidth:'1200px',margin:'0 auto',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap' }}>
           {[{num:TOOL_COUNT_LABEL,label:'Tools Live'},{num:'100%',label:'Free to Use'},{num:'0',label:'Sign-up Needed'},{num:String(CATS.filter(cat => cat.id !== 'all').length),label:'Tool Categories'}].map(s => (
             <div key={s.label} style={{ textAlign:'center' }}>
-              <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#F48C42' }}>{s.num}</div>
+              <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#F48C42' }}>{s.num}</div>
               <div style={{ fontSize:'11.5px',color:'rgba(255,255,255,0.45)',marginTop:'2px',textTransform:'uppercase',letterSpacing:'0.5px' }}>{s.label}</div>
             </div>
           ))}
@@ -1329,7 +1329,7 @@ export default function HomePage() {
         <div style={{ maxWidth:'1200px',margin:'0 auto' }}>
           <div style={{ textAlign:'center',marginBottom:'48px' }}>
             <div style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',textTransform:'uppercase',letterSpacing:'1.5px',marginBottom:'10px' }}>Why ConvertDox</div>
-            <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(28px,4vw,42px)',fontWeight:800,color:'#0F2A4A',margin:'0 0 14px',letterSpacing:'-0.5px' }}>
+            <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(28px,4vw,42px)',fontWeight:800,color:'#0F2A4A',margin:'0 0 14px',letterSpacing:'-0.5px' }}>
               Built for everyone — fast, free, secure
             </h2>
             <p style={{ fontSize:'17px',color:'#64748b',maxWidth:'620px',margin:'0 auto',lineHeight:'1.7' }}>
@@ -1347,7 +1347,7 @@ export default function HomePage() {
                   <circle cx="24" cy="24" r="2" fill="#F48C42"/>
                 </svg>
               </div>
-              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>{TOOL_COUNT_LABEL} Tools Available</h3>
+              <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>{TOOL_COUNT_LABEL} Tools Available</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
                 From PDF conversion and image editing to calculators, text utilities,
                 and developer tools — we support more categories than any other free
@@ -1361,7 +1361,7 @@ export default function HomePage() {
                   <path d="M22 14l-6 12h6l-2 8 8-12h-6l2-8z" fill="#F48C42"/>
                 </svg>
               </div>
-              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Fast and Easy</h3>
+              <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Fast and Easy</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
                 Just open your tool, paste your text or drop your file, and get instant
                 results. Most tools work in real time — no loading screens, no waiting,
@@ -1376,7 +1376,7 @@ export default function HomePage() {
                   <path d="M24 18v4M22 20l2-2 2 2" stroke="#F48C42" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
-              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Nothing to Install</h3>
+              <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Nothing to Install</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
                 No software to download and no apps to install: open any tool and start
                 using it immediately. {SITE_FILE_HANDLING}
@@ -1391,7 +1391,7 @@ export default function HomePage() {
                   <circle cx="24" cy="24" r="2" fill="#F48C42"/>
                 </svg>
               </div>
-              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Custom Settings</h3>
+              <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Custom Settings</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
                 Most tools support advanced customisation options. Adjust QR code
                 colours, choose password complexity, customise conversions — fine-tune
@@ -1406,7 +1406,7 @@ export default function HomePage() {
                   <path d="M20 24l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
-              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Security Guaranteed</h3>
+              <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Security Guaranteed</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
                 {SITE_FILE_HANDLING} We never sell your files or what you type. <a href="/legal" style={{ color:'#E85D04',fontWeight:600,textDecoration:'none' }}>Read more about security</a>.
               </p>
@@ -1420,7 +1420,7 @@ export default function HomePage() {
                   <circle cx="36" cy="31" r="1" fill="#F48C42"/>
                 </svg>
               </div>
-              <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>All Devices Supported</h3>
+              <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>All Devices Supported</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
                 ConvertDox is fully browser-based and works seamlessly on every device
                 — desktop, laptop, tablet, and mobile. Access any tool from anywhere,
@@ -1438,7 +1438,7 @@ export default function HomePage() {
         <div style={{ background:'white',padding:'40px 0',borderTop:'1px solid #e2e8f0',borderBottom:'1px solid #e2e8f0',marginTop:'48px' }}>
           <div style={{ textAlign:'center' }}>
             <div style={{ fontSize:'12px',fontWeight:700,color:'#E85D04',textTransform:'uppercase',letterSpacing:'1px',marginBottom:'10px' }}>Trusted & Secure</div>
-            <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'24px',fontWeight:800,color:'#0F2A4A',marginBottom:'24px' }}>Your data stays private</h2>
+            <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'24px',fontWeight:800,color:'#0F2A4A',marginBottom:'24px' }}>Your data stays private</h2>
             {/* Centred, wrapping row of equal-width badges (.cdx-badges in the style block above) */}
             <div className="cdx-badges">
               {[
@@ -1466,7 +1466,7 @@ export default function HomePage() {
       {false && (
         <div style={{ background:'#f8fafc',padding:'48px 24px',borderTop:'1px solid #e2e8f0' }}>
           <div style={{ maxWidth:'1100px',margin:'0 auto' }}>
-            <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'24px',fontWeight:800,color:'#0F2A4A',marginBottom:'24px',textAlign:'center' }}>Browse Tools by Category</h2>
+            <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'24px',fontWeight:800,color:'#0F2A4A',marginBottom:'24px',textAlign:'center' }}>Browse Tools by Category</h2>
             <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))',gap:'14px' }}>
               {[
                 { icon:'📝', title:'Text Tools',       desc:'15 tools', href:'/tools/text' },

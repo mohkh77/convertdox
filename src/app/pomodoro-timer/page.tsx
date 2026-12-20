@@ -91,13 +91,13 @@ export default function PomodoroTimerPage() {
   const strokeDashoffset = circumference - (pct / 100) * circumference
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🍅</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Pomodoro Timer</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Pomodoro Timer</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Focus timer with work and break intervals to boost productivity</p>
           </div>
         </div>
@@ -124,7 +124,7 @@ export default function PomodoroTimerPage() {
               strokeLinecap="round" style={{ transition: 'stroke-dashoffset 0.5s ease' }} />
           </svg>
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', textAlign: 'center' }}>
-            <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: '56px', fontWeight: 800, color: '#0F2A4A', lineHeight: 1 }}>
+            <div style={{ fontFamily: "var(--font-grotesk),sans-serif", fontSize: '56px', fontWeight: 800, color: '#0F2A4A', lineHeight: 1 }}>
               {mins}:{secs}
             </div>
             <div style={{ fontSize: '13px', color: '#64748b', marginTop: '6px', fontWeight: 600 }}>{currentMode.label}</div>

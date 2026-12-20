@@ -3,11 +3,9 @@
   Put this in: src/app/globals.css  (REPLACE everything that's there)
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
-
 /* Heading font — used for all h1, h2 and logo */
 .font-heading {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
 }
 @tailwind base;
 @tailwind components;
@@ -30,7 +28,7 @@
 * { box-sizing: border-box; }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   color: var(--text);
   background: var(--bg);
 }
@@ -49,7 +47,7 @@ body {
   border: none;
   padding: 12px 28px;
   border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -63,7 +61,7 @@ body {
   border: none;
   padding: 10px 22px;
   border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -77,7 +75,7 @@ body {
   border: 1px solid #e2e8f0;
   padding: 10px 22px;
   border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -90,7 +88,7 @@ body {
   padding: 12px 16px;
   border: 1.5px solid #e2e8f0;
   border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-size: 15px;
   color: #0F2A4A;
   outline: none;
@@ -103,7 +101,7 @@ body {
   padding: 14px 16px;
   border: 1.5px solid #e2e8f0;
   border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-size: 15px;
   color: #0F2A4A;
   outline: none;
@@ -119,7 +117,7 @@ body {
   border: 1.5px solid #e2e8f0;
   border-radius: 10px;
   padding: 14px 16px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-size: 15px;
   color: #0F2A4A;
   word-break: break-all;
@@ -133,7 +131,7 @@ body {
   text-align: center;
 }
 .stat-badge .num {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
   font-size: 28px;
   font-weight: 800;
   color: #0F2A4A;
@@ -166,7 +164,7 @@ body {
 }
 
 .tool-title {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
   font-size: 32px;
   font-weight: 800;
   color: #0F2A4A;

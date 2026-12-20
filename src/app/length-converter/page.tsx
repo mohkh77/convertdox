@@ -49,13 +49,13 @@ export default function LengthConverterPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>📏</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Length Converter</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Length Converter</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Convert between all length units instantly</p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function LengthConverterPage() {
               <div key={u.key} style={{ background: isSelf ? '#0F2A4A' : 'white', border: `1.5px solid ${isSelf ? '#0F2A4A' : '#e2e8f0'}`, borderRadius: '12px', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '14px', fontWeight: 600, color: isSelf ? 'rgba(255,255,255,0.7)' : '#64748b' }}>{u.label}</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '18px', fontWeight: 800, color: isSelf ? '#F48C42' : '#0F2A4A' }}>{result}</span>
+                  <span style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '18px', fontWeight: 800, color: isSelf ? '#F48C42' : '#0F2A4A' }}>{result}</span>
                   <button onClick={() => copy(result, u.key)}
                     style={{ background: copiedKey === u.key ? '#dcfce7' : 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '6px', padding: '4px 10px', fontSize: '12px', fontWeight: 700, color: copiedKey === u.key ? '#16a34a' : isSelf ? 'white' : '#64748b', cursor: 'pointer' }}>
                     {copiedKey === u.key ? '✓' : 'Copy'}

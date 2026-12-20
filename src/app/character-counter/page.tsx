@@ -39,14 +39,14 @@ export default function CharacterCounterPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>📊</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Character Counter</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Character Counter</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Live character, word, sentence, and reading time stats</p>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function CharacterCounterPage() {
             { label: 'Lines', val: lines },
           ].map(s => (
             <div key={s.label} style={{ background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '16px', textAlign: 'center' as const }}>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '28px', fontWeight: 800, color: '#0F2A4A' }}>{s.val.toLocaleString()}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '28px', fontWeight: 800, color: '#0F2A4A' }}>{s.val.toLocaleString()}</div>
               <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>{s.label}</div>
             </div>
           ))}
@@ -76,14 +76,14 @@ export default function CharacterCounterPage() {
           <div style={{ background: '#0F2A4A', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontSize: '28px' }}>📖</span>
             <div>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: 'white' }}>{readTime}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: 'white' }}>{readTime}</div>
               <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.55)' }}>Reading time · 200 wpm</div>
             </div>
           </div>
           <div style={{ background: '#E85D04', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontSize: '28px' }}>🎙</span>
             <div>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: 'white' }}>{speakTime}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: 'white' }}>{speakTime}</div>
               <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)' }}>Speaking time · 130 wpm</div>
             </div>
           </div>

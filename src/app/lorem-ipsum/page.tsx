@@ -66,13 +66,13 @@ export default function LoremIpsumPage() {
   const maxAmount = type === 'paragraphs' ? 20 : type === 'sentences' ? 50 : 200
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>📄</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Lorem Ipsum Generator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Lorem Ipsum Generator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Generate placeholder text for your designs and mockups instantly.</p>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function LoremIpsumPage() {
           <div style={{ marginBottom:'20px' }}>
             <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'8px' }}>
               <label style={{ fontSize:'14px',fontWeight:700,color:'#0F2A4A' }}>Number of {type}</label>
-              <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#E85D04' }}>{amount}</span>
+              <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#E85D04' }}>{amount}</span>
             </div>
             <input type="range" min="1" max={maxAmount} value={amount} onChange={e=>setAmount(parseInt(e.target.value))}
               style={{ width:'100%',accentColor:'#E85D04',height:'6px',cursor:'pointer' }}/>
@@ -143,7 +143,7 @@ export default function LoremIpsumPage() {
 
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Lorem Ipsum Generator</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Lorem Ipsum Generator</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Generate placeholder text in any quantity you need — from a sentence to twenty paragraphs.</p>
           <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Choose how many paragraphs (or words / sentences) you want.</li>
@@ -154,7 +154,7 @@ export default function LoremIpsumPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px' }}>
             {[
               { icon:'🎨', title:'Web Design Mockups', desc:'Fill paragraphs in Figma, Sketch, or Photoshop.' },
@@ -172,7 +172,7 @@ export default function LoremIpsumPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'What does Lorem Ipsum mean?', a:'Nothing useful, deliberately. It\'s scrambled pseudo-Latin derived from a 1st-century BC Cicero treatise. The point is to look like real text without distracting readers with actual meaning.' },
             { q:'Where did Lorem Ipsum come from?', a:'A 16th-century printer scrambled a passage from Cicero\'s De finibus bonorum et malorum to demonstrate type specimens. It\'s been the placeholder text industry standard ever since.' },
@@ -188,7 +188,7 @@ export default function LoremIpsumPage() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Lorem Ipsum Generator?</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Lorem Ipsum Generator?</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Lorem Ipsum is the placeholder text every designer reaches for. The ConvertDox Lorem Ipsum Generator gives you flexible control over output — pick paragraphs, sentences, or words; adjust the count; copy with one click. It runs locally so the page loads instantly and works offline once cached, which matters when you&apos;re sketching at a cafe Wi-Fi or on a flight. The text is the standard scrambled-Cicero source that designers expect, so it slots into mockups without surprising clients used to seeing it. Why Lorem rather than &ldquo;the quick brown fox&rdquo;? Because the abstract Latin doesn&apos;t accidentally communicate ideas — a stakeholder reviewing a mockup with English placeholder text often fixates on the words rather than the layout. Lorem keeps attention on what you&apos;re actually showing. For more interesting placeholder copy — hipster, corporate buzzword, cyberpunk, or tech-themed variants — the <a href="/lorem-advanced" style={{ color:'#E85D04',fontWeight:600 }}>Lorem Advanced</a> tool has you covered. Designers, front-end developers, technical writers prepping a doc structure, and product managers fleshing out PRD wireframes will all find this useful. The output is plain text with normal paragraph breaks so it pastes cleanly into Figma, Notion, InDesign, Sketch, Webflow, Framer, Affinity Publisher, Microsoft Word, Google Docs, and every CMS we&apos;ve tested.</p>
         </section>
       </div>

@@ -49,13 +49,13 @@ export default function DateDifferencePage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>📅</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Date Difference Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Date Difference Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Find the exact number of days, weeks, months between two dates</p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function DateDifferencePage() {
           <div style={{ marginTop: '32px' }}>
             <div style={{ background: '#0F2A4A', borderRadius: '14px', padding: '24px', marginBottom: '20px', textAlign: 'center' }}>
               <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.6)', marginBottom: '8px' }}>Exact Breakdown</div>
-              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 'clamp(18px,3vw,28px)', fontWeight: 800, color: 'white' }}>
+              <div style={{ fontFamily: "var(--font-grotesk),sans-serif", fontSize: 'clamp(18px,3vw,28px)', fontWeight: 800, color: 'white' }}>
                 {result.years > 0 && <span>{result.years} year{result.years !== 1 ? 's' : ''}, </span>}
                 {result.months > 0 && <span>{result.months} month{result.months !== 1 ? 's' : ''}, </span>}
                 <span>{result.days} day{result.days !== 1 ? 's' : ''}</span>
@@ -99,7 +99,7 @@ export default function DateDifferencePage() {
               ].map(item => (
                 <div key={item.label} style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '16px', textAlign: 'center' }}>
                   <div style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '6px' }}>{item.label}</div>
-                  <div style={{ fontSize: '24px', fontWeight: 800, color: '#E85D04', fontFamily: "'Space Grotesk',sans-serif" }}>{item.val}</div>
+                  <div style={{ fontSize: '24px', fontWeight: 800, color: '#E85D04', fontFamily: "var(--font-grotesk),sans-serif" }}>{item.val}</div>
                 </div>
               ))}
             </div>

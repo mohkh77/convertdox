@@ -116,19 +116,19 @@ export default function StopwatchPage() {
   const numBtn = (val: number, set: (v:number)=>void, min: number, max: number) => (
     <div style={{ display:'flex',alignItems:'center',gap:'8px' }}>
       <button onClick={() => set(Math.max(min, val-1))} style={{ width:'32px',height:'32px',borderRadius:'50%',border:'1.5px solid #e2e8f0',background:'white',fontSize:'16px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center' }}>−</button>
-      <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'28px',fontWeight:800,color:'#0F2A4A',minWidth:'44px',textAlign:'center' }}>{String(val).padStart(2,'0')}</span>
+      <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'28px',fontWeight:800,color:'#0F2A4A',minWidth:'44px',textAlign:'center' }}>{String(val).padStart(2,'0')}</span>
       <button onClick={() => set(Math.min(max, val+1))} style={{ width:'32px',height:'32px',borderRadius:'50%',border:'1.5px solid #e2e8f0',background:'white',fontSize:'16px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center' }}>+</button>
     </div>
   )
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>⏱</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Stopwatch & Timer</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Stopwatch & Timer</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Online stopwatch with laps and countdown timer. Free, accurate, no install needed.</p>
           </div>
         </div>
@@ -152,7 +152,7 @@ export default function StopwatchPage() {
         {activeTab === 'stopwatch' && (
           <div>
             <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',borderRadius:'24px',padding:'48px 24px',textAlign:'center',marginBottom:'20px',boxShadow:'0 12px 40px rgba(15,42,74,0.2)' }}>
-              <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(42px,8vw,64px)',fontWeight:800,color:'white',letterSpacing:'2px',lineHeight:1 }}>
+              <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(42px,8vw,64px)',fontWeight:800,color:'white',letterSpacing:'2px',lineHeight:1 }}>
                 {fmt(swTime)}
               </div>
               {laps.length > 0 && (
@@ -179,7 +179,7 @@ export default function StopwatchPage() {
                 {laps.map((lap,i) => (
                   <div key={i} style={{ display:'flex',justifyContent:'space-between',padding:'8px 0',borderBottom:i<laps.length-1?'1px solid #f1f5f9':'none' }}>
                     <span style={{ fontSize:'13px',color:'#64748b' }}>Lap {laps.length - i}</span>
-                    <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'14px',fontWeight:700,color:'#0F2A4A' }}>{fmt(lap)}</span>
+                    <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'14px',fontWeight:700,color:'#0F2A4A' }}>{fmt(lap)}</span>
                   </div>
                 ))}
               </div>
@@ -199,12 +199,12 @@ export default function StopwatchPage() {
                     {numBtn(timerHours, setTimerHours, 0, 23)}
                     <div style={{ fontSize:'12px',color:'#94a3b8',marginTop:'4px' }}>Hours</div>
                   </div>
-                  <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'32px',fontWeight:800,color:'#94a3b8',marginBottom:'16px' }}>:</span>
+                  <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'32px',fontWeight:800,color:'#94a3b8',marginBottom:'16px' }}>:</span>
                   <div style={{ textAlign:'center' }}>
                     {numBtn(timerMins, setTimerMins, 0, 59)}
                     <div style={{ fontSize:'12px',color:'#94a3b8',marginTop:'4px' }}>Minutes</div>
                   </div>
-                  <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'32px',fontWeight:800,color:'#94a3b8',marginBottom:'16px' }}>:</span>
+                  <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'32px',fontWeight:800,color:'#94a3b8',marginBottom:'16px' }}>:</span>
                   <div style={{ textAlign:'center' }}>
                     {numBtn(timerSecs, setTimerSecs, 0, 59)}
                     <div style={{ fontSize:'12px',color:'#94a3b8',marginTop:'4px' }}>Seconds</div>
@@ -233,7 +233,7 @@ export default function StopwatchPage() {
                   </svg>
                 </div>
               )}
-              <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(42px,8vw,64px)',fontWeight:800,color:'white',letterSpacing:'2px',lineHeight:1,position:'relative' }}>
+              <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(42px,8vw,64px)',fontWeight:800,color:'white',letterSpacing:'2px',lineHeight:1,position:'relative' }}>
                 {timerFinished ? '🎉 Done!' : fmtTimer(timerDisplay)}
               </div>
             </div>

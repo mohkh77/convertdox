@@ -37,13 +37,13 @@ export default function TeamPickerPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>👥</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Team Picker</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Team Picker</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Shuffle names into random balanced teams instantly</p>
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function TeamPickerPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: '16px' }}>
             {teams.map((team, i) => (
               <div key={i} style={{ background: TEAM_COLORS[i % TEAM_COLORS.length], border: `2px solid ${TEAM_BORDER_COLORS[i % TEAM_BORDER_COLORS.length]}`, borderRadius: '16px', padding: '20px' }}>
-                <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '16px', fontWeight: 800, color: TEAM_BORDER_COLORS[i % TEAM_BORDER_COLORS.length], marginBottom: '12px' }}>
+                <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '16px', fontWeight: 800, color: TEAM_BORDER_COLORS[i % TEAM_BORDER_COLORS.length], marginBottom: '12px' }}>
                   Team {i + 1} <span style={{ fontSize: '12px', fontWeight: 600, opacity: 0.7 }}>({team.length} members)</span>
                 </div>
                 {team.map((name, j) => (

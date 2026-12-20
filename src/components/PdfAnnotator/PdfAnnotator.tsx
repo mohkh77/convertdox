@@ -485,7 +485,7 @@ export default function PdfAnnotator() {
         <div onClick={() => fileInputRef.current?.click()}
           style={{ background: '#f8fafc', border: '2px dashed #cbd5e1', borderRadius: '16px', padding: '48px 24px', textAlign: 'center' as const, cursor: 'pointer' }}>
           <div style={{ fontSize: '56px', marginBottom: '12px' }}>✏️</div>
-          <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '20px', fontWeight: 700, color: '#0F2A4A', marginBottom: '6px' }}>Drop a PDF to annotate</div>
+          <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '20px', fontWeight: 700, color: '#0F2A4A', marginBottom: '6px' }}>Drop a PDF to annotate</div>
           <div style={{ fontSize: '14px', color: '#64748b', marginBottom: '18px' }}>Your file stays in your browser — never uploaded</div>
           <button style={{ background: '#E85D04', color: 'white', padding: '12px 32px', borderRadius: '10px', border: 'none', fontSize: '14px', fontWeight: 700, cursor: 'pointer' }}>Select PDF</button>
           <input ref={fileInputRef} type="file" accept="application/pdf" style={{ display: 'none' }} onChange={e => { const f = e.target.files?.[0]; if (f) loadFile(f) }} />

@@ -1,7 +1,7 @@
 import NavBar from '@/components/NavBar'
 
-const H2: React.CSSProperties = { fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginTop:'40px',marginBottom:'14px',letterSpacing:'-0.3px' }
-const H3: React.CSSProperties = { fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'19px',fontWeight:700,color:'#0F2A4A',marginTop:'24px',marginBottom:'10px' }
+const H2: React.CSSProperties = { fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginTop:'40px',marginBottom:'14px',letterSpacing:'-0.3px' }
+const H3: React.CSSProperties = { fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'19px',fontWeight:700,color:'#0F2A4A',marginTop:'24px',marginBottom:'10px' }
 const P: React.CSSProperties = { fontSize:'16px',color:'#334155',lineHeight:'1.75',marginBottom:'14px' }
 const STRONG: React.CSSProperties = { color:'#0F2A4A',fontWeight:700 }
 const A: React.CSSProperties = { color:'#E85D04',fontWeight:600,textDecoration:'underline' }
@@ -40,7 +40,7 @@ const FAQ: { q: string; a: string }[] = [
 
 export default function Page() {
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       {/* Hero */}
@@ -50,7 +50,7 @@ export default function Page() {
             <span style={{ background:'#E85D04',borderRadius:'999px',padding:'1px 8px',fontWeight:700,color:'white',fontSize:'11px' }}>COMPARE</span>
             Format showdown
           </div>
-          <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(28px,4vw,42px)',fontWeight:800,color:'white',lineHeight:1.2,letterSpacing:'-0.5px',margin:'0 0 12px' }}>
+          <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(28px,4vw,42px)',fontWeight:800,color:'white',lineHeight:1.2,letterSpacing:'-0.5px',margin:'0 0 12px' }}>
             JSON vs YAML: Key Differences Explained
           </h1>
           <p style={{ fontSize:'16px',color:'rgba(255,255,255,0.7)',maxWidth:'620px',margin:'0 auto',lineHeight:1.6 }}>

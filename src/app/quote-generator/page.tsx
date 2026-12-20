@@ -101,14 +101,14 @@ export default function QuoteGeneratorPage() {
   const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`"${current.quote}" — ${current.author}`)}`
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>💬</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Quote Generator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Quote Generator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>60+ famous quotes filtered by category</p>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function QuoteGeneratorPage() {
         {/* Quote card */}
         <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', borderRadius: '20px', padding: '48px 40px', marginBottom: '24px', position: 'relative' as const }}>
           <div style={{ fontSize: '80px', color: 'rgba(255,255,255,0.1)', fontFamily: 'serif', lineHeight: 1, marginBottom: '16px' }}>&ldquo;</div>
-          <p style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(18px,2.5vw,24px)', fontWeight: 600, color: 'white', lineHeight: 1.6, margin: '0 0 24px' }}>
+          <p style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(18px,2.5vw,24px)', fontWeight: 600, color: 'white', lineHeight: 1.6, margin: '0 0 24px' }}>
             {current.quote}
           </p>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' as const, gap: '12px' }}>

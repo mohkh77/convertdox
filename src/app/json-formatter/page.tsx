@@ -59,13 +59,13 @@ export default function JSONFormatterPage() {
   const clear = () => { setInput(''); setOutput(''); setError('') }
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>{'{ }'}</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>JSON Formatter</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>JSON Formatter</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Format, validate and minify JSON instantly. Paste messy JSON and get it clean.</p>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function JSONFormatterPage() {
               { label:'Objects', val:stats.objects, color:'#0F2A4A', bg:'#f8fafc' },
             ].map(s => (
               <div key={s.label} style={{ background:s.bg,borderRadius:'8px',padding:'6px 14px',textAlign:'center' }}>
-                <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'16px',fontWeight:800,color:s.color,marginRight:'6px' }}>{s.val}</span>
+                <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'16px',fontWeight:800,color:s.color,marginRight:'6px' }}>{s.val}</span>
                 <span style={{ fontSize:'12px',color:'#64748b' }}>{s.label}</span>
               </div>
             ))}
@@ -150,7 +150,7 @@ export default function JSONFormatterPage() {
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px' }}>
             {[
               { icon:'🔧', title:'API Debugging', desc:'Paste a network-tab response and find the misbehaving field.' },
@@ -168,7 +168,7 @@ export default function JSONFormatterPage() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox JSON Formatter?</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox JSON Formatter?</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>JSON is the lingua franca of modern APIs, but minified or deeply nested JSON is effectively unreadable. The ConvertDox JSON Formatter solves three problems at once: it indents the structure so you can see what nests inside what, it validates the input and points at the exact line where syntax breaks, and it lets you minify cleanly when you need a one-line version for a database column or environment variable. Crucially, the whole operation happens in your browser. That matters because real-world JSON often contains auth tokens, API keys, personally identifiable information, or trade secrets — exactly the kind of data you should never paste into an online tool that calls a server. ConvertDox doesn&apos;t make a network request when you click Format; the parser is the browser&apos;s own JavaScript engine. You can verify this yourself by opening DevTools, switching to the Network tab, and clicking Format — nothing fires. Beyond formatting, the tool surfaces useful structural stats — counts of keys, strings, numbers, arrays, and objects — which is the fastest way to spot whether an API response matches your expectations. It also handles edge cases that trip lesser tools: deeply nested structures, very large numbers, escaped characters, and Unicode strings. If you regularly look at API responses, save this page as a tab — formatting becomes a one-click reflex.</p>
         </section>
       </div>

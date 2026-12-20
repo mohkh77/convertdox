@@ -69,7 +69,7 @@ export default function YouTubeThumbnailPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       {/* Hero */}
@@ -77,7 +77,7 @@ export default function YouTubeThumbnailPage() {
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>📥</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>YouTube Thumbnail Downloader</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>YouTube Thumbnail Downloader</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Download YouTube video thumbnails in all available resolutions — free</p>
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function YouTubeThumbnailPage() {
       {/* Thumbnail results */}
       {thumbnails.length > 0 && (
         <div style={{ maxWidth: '860px', margin: '32px auto 0', padding: '0 24px' }}>
-          <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '20px', fontWeight: 800, color: '#0F2A4A', marginBottom: '20px' }}>Available Thumbnails</h2>
+          <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '20px', fontWeight: 800, color: '#0F2A4A', marginBottom: '20px' }}>Available Thumbnails</h2>
           <div style={{ display: 'flex', flexDirection: 'column' as const, gap: '20px' }}>
             {thumbnails.map(thumb => (
               <div key={thumb.label} style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '20px', display: 'flex', flexWrap: 'wrap' as const, gap: '20px', alignItems: 'center' }}>
@@ -168,7 +168,7 @@ export default function YouTubeThumbnailPage() {
       {/* How-to + FAQ */}
       <div style={{ maxWidth: '860px', margin: '48px auto 0', padding: '0 24px' }}>
         <section style={{ marginBottom: '40px' }}>
-          <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '26px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>How to Download YouTube Thumbnails</h2>
+          <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '26px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>How to Download YouTube Thumbnails</h2>
           <ol style={{ paddingLeft: '24px', fontSize: '15px', color: '#64748b', lineHeight: '1.8' }}>
             {[
               'Copy the YouTube video URL from your browser or the YouTube app.',
@@ -182,7 +182,7 @@ export default function YouTubeThumbnailPage() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '26px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '26px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>Frequently Asked Questions</h2>
           {[
             { q: 'Is it legal to download YouTube thumbnails?', a: "YouTube thumbnails are public images that YouTube makes accessible to anyone. You can download them for personal use, fair use (commentary, criticism, education, research), or with the creator's permission. However, you cannot republish them as your own content or use them commercially without authorization from the copyright holder." },
             { q: 'Are these thumbnails royalty-free?', a: 'No. All thumbnails belong to their original creators and are protected by copyright. This tool simply provides access to publicly available image URLs. Always respect creators\' intellectual property rights.' },

@@ -111,16 +111,16 @@ export default function AboutPage() {
           </p>
         </div>
 
-        {/* How We're Funded */}
+        {/* No ads, no tracking */}
         <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', marginBottom: '32px' }}>
           <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '16px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>
-            How We Stay Free
+            No Ads, No Tracking
           </h2>
           <p style={{ fontSize: '16px', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
-            ConvertDox is supported by <strong>non-intrusive advertising</strong>. We display a small number of relevant ads (powered by Google AdSense) on our pages, which helps us cover infrastructure costs and keep all tools free for users.
+            ConvertDox shows <strong>no ads</strong> and sets no advertising or tracking cookies. To see which tools people use, we count page views with Vercel Web Analytics, which is cookieless and doesn&apos;t build a profile of you or follow you to other sites.
           </p>
           <p style={{ fontSize: '16px', color: '#334155', lineHeight: 1.7, margin: 0 }}>
-            We&apos;re committed to keeping ads minimal and non-disruptive. You&apos;ll never see popup ads, autoplay videos, or anything that interrupts your work.
+            Every tool is free to use, with no account and nothing to install, and nothing on the page interrupts your work.
           </p>
         </div>
 

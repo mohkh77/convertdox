@@ -17,7 +17,7 @@ export default function LegalFooter({ thirdParty }: LegalFooterProps) {
       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '14px 18px', fontSize: '12px', color: '#64748b', lineHeight: '1.6' }}>
         <p style={{ margin: '0 0 6px' }}>
           <strong style={{ color: '#0F2A4A' }}>DMCA Notice:</strong> If you are a copyright owner and believe content is being misused via this tool, please{' '}
-          <a href="/legal#dmca" style={{ color: '#E85D04', fontWeight: 600 }}>review our DMCA policy</a> or{' '}
+          <a href="/dmca" style={{ color: '#E85D04', fontWeight: 600 }}>review our DMCA policy</a> or{' '}
           <a href="/contact" style={{ color: '#E85D04', fontWeight: 600 }}>contact us</a>. We respond to legitimate takedown requests within 48 hours.
         </p>
         {thirdParty && (
@@ -32,7 +32,7 @@ export default function LegalFooter({ thirdParty }: LegalFooterProps) {
         )}
         <p style={{ margin: '0' }}>
           <strong style={{ color: '#0F2A4A' }}>Liability:</strong> ConvertDox provides this tool &ldquo;as is&rdquo; without warranty. Users are responsible for ensuring their use complies with applicable laws, copyright, and platform terms of service. See{' '}
-          <a href="/legal#terms" style={{ color: '#E85D04', fontWeight: 600 }}>full terms</a>.
+          <a href="/terms-of-service" style={{ color: '#E85D04', fontWeight: 600 }}>full terms</a>.
         </p>
       </div>
     </div>

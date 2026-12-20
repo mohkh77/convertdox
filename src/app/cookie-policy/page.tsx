@@ -2,7 +2,7 @@ import LegalPage from '@/components/LegalPage'
 
 export const metadata = {
   title: 'Cookie Policy',
-  description: 'How ConvertDox uses cookies. Manage your cookie preferences.',
+  description: 'ConvertDox uses no advertising or tracking cookies. How our cookieless analytics and browser storage work.',
 }
 
 export default function Page() {
@@ -10,7 +10,7 @@ export default function Page() {
     <LegalPage
       title="Cookie Policy"
       fileName="cookie-policy"
-      description="How we use cookies"
+      description="No ads, no tracking cookies"
     />
   )
 }

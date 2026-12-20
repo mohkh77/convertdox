@@ -2,7 +2,7 @@ import LegalPage from '@/components/LegalPage'
 
 export const metadata = {
   title: 'Privacy Policy',
-  description: 'Learn how ConvertDox collects, uses, and protects your data: uploaded files, analytics and advertising cookies, and your privacy rights.',
+  description: 'Learn how ConvertDox collects, uses, and protects your data: uploaded files, cookieless analytics, no ads, and your privacy rights.',
 }
 
 export default function Page() {

@@ -11,7 +11,7 @@ const LINKS = [
   { href: '/privacy-policy',    icon: '🔒', title: 'Privacy Policy',              desc: 'How we collect, use, and protect your information.' },
   { href: '/terms-of-service',  icon: '📋', title: 'Terms of Service',            desc: 'The terms governing your use of ConvertDox.' },
   { href: '/security',          icon: '🛡️', title: 'File Security & Auto-Delete', desc: 'How your files are secured and automatically deleted.' },
-  { href: '/cookie-policy',     icon: '🍪', title: 'Cookie Policy',               desc: 'How we use cookies and how to manage them.' },
+  { href: '/cookie-policy',     icon: '🍪', title: 'Cookie Policy',               desc: 'Why we don\'t use tracking cookies, and what we store in your browser.' },
   { href: '/dmca',              icon: '©',  title: 'Copyright & DMCA',            desc: 'Copyright policy and how to submit takedown notices.' },
   { href: '/acceptable-use',    icon: '⚖️', title: 'Acceptable Use Policy',       desc: 'Permitted and prohibited uses of our tools.' },
   { href: '/disclaimer',        icon: '⚠️', title: 'Disclaimer',                  desc: 'Important disclaimers, including AI-generated content.' },

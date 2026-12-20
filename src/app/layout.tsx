@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
-import CookieBanner from '@/components/CookieBanner'
 import SiteFooter from '@/components/SiteFooter'
 import { TOOL_COUNT_LABEL } from '@/lib/tools'
 import { SITE_FILE_HANDLING, SITE_FILE_HANDLING_SHORT } from '@/lib/file-handling'
@@ -71,13 +71,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
-        <meta name="google-adsense-account" content="ca-pub-8558443515165092" />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8558443515165092" crossOrigin="anonymous"></script>
       </head>
       <body style={{ margin: 0, padding: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
         {children}
         <SiteFooter />
-        <CookieBanner />
 
         {/* Organization schema — helps Google display site name + logo in search */}
         <Script
@@ -130,16 +127,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
 
-        {/* Google Analytics */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-93F3LQWNSN" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-93F3LQWNSN');
-          `}
-        </Script>
+        {/* Vercel Web Analytics: cookieless page-view counts, no personal profile. Needs Web Analytics
+            enabled for the project in the Vercel dashboard. */}
+        <Analytics />
       </body>
     </html>
   )

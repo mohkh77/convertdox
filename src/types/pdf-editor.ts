@@ -13,8 +13,8 @@ export interface PageState {
 
 export interface SplitRange {
   id: string
-  startPage: number
-  endPage: number
+  startPage: string
+  endPage: string
   name?: string
 }
 

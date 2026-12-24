@@ -1,8 +1,9 @@
 'use client'
-import { useState, useRef, useCallback } from 'react'
+import { useMemo, useState, useRef, useCallback } from 'react'
 import { getPdfJs } from '@/lib/pdf-config'
 import type { PDFDocumentProxy } from '@/lib/pdf-config'
 import type { PageState, SplitRange, PDFEditorProps, UploadSessionResponse } from '@/types/pdf-editor'
+import { downloadSplit, planSplit, type SplitMode } from './split'
 import PDFThumbnail from './PDFThumbnail'
 import ZoomPanel from './ZoomPanel'
 import SplitRangesPanel from './SplitRangesPanel'
@@ -20,15 +21,23 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
   const [processing, setProcessing] = useState(false)
   const [zoomedPage, setZoomedPage] = useState<number | null>(null)
   const [splitRanges, setSplitRanges] = useState<SplitRange[]>([])
+  const [splitMode, setSplitMode] = useState<SplitMode>('single')
+  const [groupSize, setGroupSize] = useState('2')
+  const splitPlan = useMemo(() => mode === 'split'
+    ? planSplit(pageStates, splitMode, groupSize, splitRanges)
+    : undefined, [mode, pageStates, splitMode, groupSize, splitRanges])
+
   const [isDragSelecting, setIsDragSelecting] = useState(false)
   const [dragStartIdx, setDragStartIdx] = useState<number | null>(null)
 
+  const uploadRef = useRef(0)
   const pdfRef = useRef<PDFDocumentProxy | null>(null)
 
   async function handleFileUpload(uploadedFile: File) {
     if (!uploadedFile.type.includes('pdf')) { setError('Please upload a PDF file'); return }
     if (uploadedFile.size > 100 * 1024 * 1024) { setError('File too large. Maximum 100 MB.'); return }
 
+    const uploadId = ++uploadRef.current
     setError(''); setUploading(true); setFile(uploadedFile)
 
     try {
@@ -42,6 +51,7 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
       }
 
       const data = await res.json() as UploadSessionResponse
+      if (mode === 'split' && uploadId !== uploadRef.current) return
       setSessionId(data.sessionId)
 
       const states: PageState[] = Array.from({ length: data.pageCount }, (_, i) => ({
@@ -52,6 +62,11 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
         selected: false,
       }))
       setPageStates(states)
+      if (mode === 'split') {
+        setSplitMode('single')
+        setGroupSize(String(Math.min(2, data.pageCount)))
+        setSplitRanges([{ id: 'initial', startPage: '1', endPage: String(data.pageCount) }])
+      }
 
       // Load PDF for thumbnail rendering
       setLoadingThumbnails(true)
@@ -59,15 +74,19 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
       const arrayBuffer = await uploadedFile.arrayBuffer()
       // isEvalSupported: false — mitigates CVE-2024-4367 (crafted PDF fonts running JS) on pdfjs-dist 3.x
       const pdf = await pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise
+      if (mode === 'split' && uploadId !== uploadRef.current) return
       pdfRef.current = pdf
 
       await renderThumbnails(pdf, data.pageCount)
     } catch (err: unknown) {
+      if (mode === 'split' && uploadId !== uploadRef.current) return
       setError(err instanceof Error ? err.message : 'Upload failed')
       resetState()
     } finally {
-      setUploading(false)
-      setLoadingThumbnails(false)
+      if (mode !== 'split' || uploadId === uploadRef.current) {
+        setUploading(false)
+        setLoadingThumbnails(false)
+      }
     }
   }
 
@@ -82,12 +101,15 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
         canvas.width = viewport.width
         canvas.height = viewport.height
         await page.render({ canvasContext: context, viewport }).promise
+        if (mode === 'split' && pdf !== pdfRef.current) return
         cache.set(pageNum, canvas.toDataURL('image/jpeg', 0.75))
-        setThumbnailCache(new Map(cache))
+        // Avoid rebuilding a large split grid for every individual preview.
+        if (mode !== 'split' || pageNum <= 12 || pageNum % 20 === 0) setThumbnailCache(new Map(cache))
       } catch {
         // skip failed page
       }
     }
+    if (mode === 'split' && pdf === pdfRef.current) setThumbnailCache(cache)
   }
 
   const togglePageSelection = useCallback((pageNum: number) => {
@@ -133,8 +155,9 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
     if (!sessionId) return
     setProcessing(true); setError('')
     try {
-      if (mode === 'split') { await handleSplit() }
-      else if (mode === 'extract') { await handleExtract() }
+      if (splitPlan) {
+        onComplete(await downloadSplit(backendUrl, sessionId, pageStates, splitPlan), 'split_pdfs.zip')
+      } else if (mode === 'extract') { await handleExtract() }
       else { await handleEdit() }
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Processing failed')
@@ -155,17 +178,6 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
     onComplete(await res.blob(), 'modified.pdf')
   }
 
-  async function handleSplit() {
-    if (splitRanges.length === 0) throw new Error('Add at least one split range')
-    const operations = pageStates.map(p => ({ originalPage: p.pageNumber, rotation: p.rotation }))
-    const res = await fetch(`${backendUrl}/api/pdf/editor/split-ranges/${sessionId}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ranges: splitRanges.map(r => ({ start: r.startPage, end: r.endPage, name: r.name })), operations }),
-    })
-    if (!res.ok) { const d = await res.json().catch(() => ({ error: 'Failed' })) as { error?: string }; throw new Error(d.error || 'Split failed') }
-    onComplete(await res.blob(), 'split_pdfs.zip')
-  }
-
   async function handleExtract() {
     const selected = pageStates.filter(p => p.selected)
     if (selected.length === 0) throw new Error('Select at least one page to extract')
@@ -179,6 +191,13 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
   }
 
   function resetState() {
+    if (mode === 'split') {
+      uploadRef.current++
+      setZoomedPage(null)
+      setUploading(false)
+      setLoadingThumbnails(false)
+      handleDragEnd()
+    }
     setFile(null); setSessionId(null); setPageStates([]); setThumbnailCache(new Map())
     setSplitRanges([]); setError(''); pdfRef.current = null
   }
@@ -239,12 +258,12 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
         <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F2A4A' }}>{toolTitle}</div>
-            <div style={{ fontSize: '13px', color: '#64748b', marginTop: '3px' }}>
+            <div style={{ fontSize: '13px', color: '#64748b', marginTop: '3px', overflowWrap: mode === 'split' ? 'anywhere' : undefined }}>
               📄 {file?.name} · {pageStates.length} pages
               {loadingThumbnails && thumbnailCache.size < pageStates.length && ` · Loading previews ${thumbnailCache.size}/${pageStates.length}`}
             </div>
           </div>
-          <button onClick={resetState}
+          <button disabled={mode === 'split' && processing} onClick={resetState}
             style={{ background: 'white', border: '1.5px solid #e2e8f0', padding: '8px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, color: '#0F2A4A', cursor: 'pointer', fontFamily: 'inherit' }}>
             ← Upload Different File
           </button>
@@ -254,10 +273,11 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
       {/* Content + Zoom panel */}
       <div style={{ display: 'flex', maxWidth: '1400px', margin: '0 auto' }}>
         {/* Thumbnail grid */}
-        <div style={{ flex: 1, padding: '24px', paddingBottom: '100px' }}
+        <div style={{ flex: 1, padding: '24px', paddingBottom: mode === 'split' ? '180px' : '100px' }}
           onMouseUp={handleDragEnd} onMouseLeave={handleDragEnd}>
           {mode === 'split' && (
-            <SplitRangesPanel ranges={splitRanges} setRanges={setSplitRanges} totalPages={pageStates.length} />
+            <SplitRangesPanel mode={splitMode} setMode={setSplitMode} size={groupSize} setSize={setGroupSize}
+              ranges={splitRanges} setRanges={setSplitRanges} totalPages={pageStates.length} />
           )}
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '20px' }}>
@@ -294,7 +314,7 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
       <EditorToolbar
         mode={mode}
         pageStates={pageStates}
-        splitRanges={splitRanges}
+        splitPlan={splitPlan}
         processing={processing}
         onProcess={handleProcess}
         onReset={() => setPageStates(prev => prev.map(p => ({ ...p, toDelete: false, rotation: 0, selected: false })))}

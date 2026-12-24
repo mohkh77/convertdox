@@ -174,7 +174,7 @@ export const TOOLS: Tool[] = [
   { iconType:'pdf-annotate', title:'Annotate PDF',         desc:'Add notes and highlights to PDF',         href:'/pdf-annotate',                cat:'pdf', processing:'server' },
   { iconType:'pdf-archive',  title:'Compress PDF',         desc:'Reduce PDF file size online',             href:'/compress-pdf',                cat:'pdf', processing:'server' },
   { iconType:'pdf-merge-sp', title:'Merge PDF',            desc:'Combine multiple PDFs into one',          href:'/merge-pdf',                   cat:'pdf', processing:'server' },
-  { iconType:'pdf-extract',  title:'Split PDF',            desc:'Split PDF into pages or ranges',          href:'/split-pdf',                   cat:'pdf', processing:'server' },
+  { iconType:'pdf-extract',  title:'Split PDF',            desc:'Split into single pages, groups of N pages, or custom ranges',          href:'/split-pdf',                   cat:'pdf', processing:'server' },
   { iconType:'pdf-reorder',  title:'Rotate PDF',           desc:'Rotate PDF pages permanently',            href:'/rotate-pdf',                  cat:'pdf', processing:'server' },
   { iconType:'pdf-annotate', title:'PDF Editor',           desc:'Reorder, rotate & delete PDF pages',      href:'/pdf-editor',                  cat:'pdf', processing:'server' },
   { iconType:'pdf-text',     title:'PDF to JPG',           desc:'Convert PDF pages to JPG images',         href:'/pdf-to-jpg',                  cat:'pdf', processing:'server' },

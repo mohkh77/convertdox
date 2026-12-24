@@ -28,7 +28,7 @@ export default function SplitPDFPage() {
       mode="split"
       features={['delete', 'rotate', 'zoom']}
       toolTitle="Split PDF"
-      toolDescription="Upload your PDF, define page ranges, and download the split files as a ZIP."
+      toolDescription="Split your PDF into individual pages, groups of N pages, or custom ranges. Download the files as a ZIP."
       onComplete={handleComplete}
       backendUrl={BACKEND_URL}
     />

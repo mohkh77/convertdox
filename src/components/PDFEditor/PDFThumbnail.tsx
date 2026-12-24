@@ -120,7 +120,7 @@ export default function PDFThumbnail({ pageState, thumbnail, mode, features, onS
           {pageState.isDuplicate && <span style={{ marginLeft: '6px', fontSize: '11px', color: '#E85D04' }}>(copy)</span>}
         </div>
 
-        {hovered && !pageState.toDelete && (
+        {(hovered || mode === 'split') && !pageState.toDelete && (
           <div style={{ display: 'flex', gap: '2px' }}>
             {canRotate && (
               <ActionButton onClick={onRotate} title="Rotate 90°">

@@ -111,7 +111,8 @@ export default function PdfAnnotator() {
     try {
       const pdfjs = await getPdfJs()
       const buf = await f.arrayBuffer()
-      const doc = await pdfjs.getDocument({ data: buf }).promise
+      // isEvalSupported: false — mitigates CVE-2024-4367 (crafted PDF fonts running JS) on pdfjs-dist 3.x
+      const doc = await pdfjs.getDocument({ data: buf, isEvalSupported: false }).promise
       setFile(f)
       setPdf(doc)
       setPageCount(doc.numPages)

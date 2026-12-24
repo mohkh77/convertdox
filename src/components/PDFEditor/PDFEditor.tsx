@@ -57,7 +57,8 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
       setLoadingThumbnails(true)
       const pdfjs = await getPdfJs()
       const arrayBuffer = await uploadedFile.arrayBuffer()
-      const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise
+      // isEvalSupported: false — mitigates CVE-2024-4367 (crafted PDF fonts running JS) on pdfjs-dist 3.x
+      const pdf = await pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise
       pdfRef.current = pdf
 
       await renderThumbnails(pdf, data.pageCount)

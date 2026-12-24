@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # 0 = no routine version-update PRs; Dependabot security-update PRs still open
+    open-pull-requests-limit: 0
+    ignore:
+      # pdfjs-dist 4+ needs code changes (page.render canvas param, worker setup).
+      # Stay on 3.x (CVE-2024-4367 mitigated with isEvalSupported: false) until the
+      # planned pdfjs upgrade. 3.x patch and minor updates are still allowed.
+      # versions (not update-types) so this also applies to security updates.
+      - dependency-name: "pdfjs-dist"
+        versions: [">=4"]

@@ -49,13 +49,13 @@ export default function PercentageCalculatorPage() {
   )
 
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>%</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Percentage Calculator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Percentage Calculator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Five different percentage calculations in one tool.</p>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function PercentageCalculatorPage() {
         {result ? (
           <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',borderRadius:'16px',padding:'28px',textAlign:'center',boxShadow:'0 8px 32px rgba(15,42,74,0.2)' }}>
             <div style={{ fontSize:'13px',color:'rgba(255,255,255,0.6)',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'8px' }}>{result.label}</div>
-            <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'52px',fontWeight:800,color: (result as { positive?: boolean }).positive===false?'#FCA5A5':(result as { positive?: boolean }).positive===true?'#86EFAC':'#F48C42',lineHeight:1 }}>
+            <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'52px',fontWeight:800,color: (result as { positive?: boolean }).positive===false?'#FCA5A5':(result as { positive?: boolean }).positive===true?'#86EFAC':'#F48C42',lineHeight:1 }}>
               {result.display}
             </div>
           </div>

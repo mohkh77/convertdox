@@ -56,13 +56,13 @@ export default function RandomNumberPage() {
   ]
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🎲</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Random Number Generator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Random Number Generator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Generate truly random numbers in any range. Single or multiple, no duplicates option.</p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function RandomNumberPage() {
           <div style={{ marginBottom:'20px' }}>
             <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'8px' }}>
               <label style={{ fontSize:'14px',fontWeight:700,color:'#0F2A4A' }}>How many numbers?</label>
-              <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:800,color:'#E85D04' }}>{count}</span>
+              <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:800,color:'#E85D04' }}>{count}</span>
             </div>
             <input type="range" min="1" max="20" value={count} onChange={e=>setCount(parseInt(e.target.value))}
               style={{ width:'100%',accentColor:'#E85D04',height:'6px',cursor:'pointer' }}/>
@@ -123,13 +123,13 @@ export default function RandomNumberPage() {
               {results.length === 1 ? 'Your Random Number' : `Your ${results.length} Random Numbers`}
             </div>
             {results.length === 1 ? (
-              <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(48px,8vw,80px)',fontWeight:800,color:'#F48C42',lineHeight:1 }}>
+              <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(48px,8vw,80px)',fontWeight:800,color:'#F48C42',lineHeight:1 }}>
                 {results[0]}
               </div>
             ) : (
               <div style={{ display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'10px',marginBottom:'10px' }}>
                 {results.map((n,i) => (
-                  <div key={i} style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'28px',fontWeight:800,color:'#F48C42',background:'rgba(255,255,255,0.1)',borderRadius:'10px',padding:'8px 16px' }}>{n}</div>
+                  <div key={i} style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'28px',fontWeight:800,color:'#F48C42',background:'rgba(255,255,255,0.1)',borderRadius:'10px',padding:'8px 16px' }}>{n}</div>
                 ))}
               </div>
             )}

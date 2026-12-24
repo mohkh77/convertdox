@@ -53,13 +53,13 @@ export default function ConvertImagesBatchPage() {
   ]
 
   return (
-    <div style={{ minHeight:'100vh', background:'#fff', fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'#fff', fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px', margin:'0 auto', display:'flex', alignItems:'center', gap:'16px' }}>
           <div style={{ width:'56px', height:'56px', background:'rgba(245,158,11,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>🔄</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Batch Convert Images</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Batch Convert Images</h1>
             <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Convert multiple images to JPG, PNG, or WebP — download as a ZIP</p>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default function ConvertImagesBatchPage() {
           onDrop={e => { e.preventDefault(); (e.currentTarget as HTMLDivElement).style.borderColor='#cbd5e1'; (e.currentTarget as HTMLDivElement).style.background='#f8fafc'; handleFiles(e.dataTransfer.files) }}
           style={{ background:'#f8fafc', border:'2px dashed #cbd5e1', borderRadius:'16px', padding:'48px 24px', textAlign:'center' as const, cursor:'pointer', transition:'all 0.2s' }}>
           <div style={{ fontSize:'56px', marginBottom:'12px' }}>🔄</div>
-          <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'20px', fontWeight:700, color:'#0F2A4A', marginBottom:'6px' }}>Drop images here</div>
+          <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'20px', fontWeight:700, color:'#0F2A4A', marginBottom:'6px' }}>Drop images here</div>
           <div style={{ fontSize:'14px', color:'#64748b', marginBottom:'18px' }}>or click to browse from your computer</div>
           <button style={{ background:'#E85D04', color:'white', padding:'12px 32px', borderRadius:'10px', border:'none', fontSize:'14px', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>Select Images</button>
           <div style={{ fontSize:'12px', color:'#94a3b8', marginTop:'12px' }}>Any image format · Max 20 MB each</div>
@@ -114,7 +114,7 @@ export default function ConvertImagesBatchPage() {
 
       <div style={{ maxWidth:'860px', margin:'48px auto 0', padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Batch Convert Images</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Batch Convert Images</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
             {['Select multiple images (any format).','Choose your target format: JPG, PNG, or WebP.','Click "Convert" — all images are converted server-side.','Download the ZIP file with all converted images.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
@@ -122,7 +122,7 @@ export default function ConvertImagesBatchPage() {
           </ol>
         </section>
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'Which format should I choose?', a:'JPG for photos with small file sizes. PNG for graphics, screenshots, or images with transparency. WebP for modern web use — typically 30% smaller than JPG.' },
             { q:'Is quality preserved during conversion?', a:'Yes — by default conversions use high quality settings. Some formats like JPG are inherently lossy, but the quality is maximized.' },

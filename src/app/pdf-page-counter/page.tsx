@@ -59,7 +59,7 @@ export default function PDFPageCounterPage() {
         <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>📄</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>PDF Page Counter</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>PDF Page Counter</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Count the exact number of pages in any PDF file instantly</p>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function PDFPageCounterPage() {
         {result && (
           <div style={{ background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '20px', padding: '32px', textAlign: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', marginBottom: '20px' }}>
             <div style={{ fontSize: '13px', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '12px' }}>Page Count</div>
-            <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(56px,10vw,96px)', fontWeight: 900, color: '#0F2A4A', lineHeight: 1, marginBottom: '16px' }}>
+            <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(56px,10vw,96px)', fontWeight: 900, color: '#0F2A4A', lineHeight: 1, marginBottom: '16px' }}>
               {result.pageCount}
             </div>
             <div style={{ fontSize: '16px', fontWeight: 600, color: '#E85D04', marginBottom: '8px' }}>

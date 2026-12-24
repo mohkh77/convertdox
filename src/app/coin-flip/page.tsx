@@ -52,13 +52,13 @@ export default function CoinFlipPage() {
   const diceTotal = diceResults.reduce((a,b)=>a+b, 0)
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🪙</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Coin Flip & Dice Roller</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Coin Flip & Dice Roller</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Flip a coin or roll any dice instantly. Perfect for games, decisions, and fun.</p>
           </div>
         </div>
@@ -88,12 +88,12 @@ export default function CoinFlipPage() {
                   {coinFlipping ? '🪙' : coinResult === 'heads' ? '🟡' : coinResult === 'tails' ? '⚪' : '🪙'}
                 </div>
                 {!coinFlipping && coinResult && (
-                  <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'42px',fontWeight:800,color:'white',textTransform:'uppercase',letterSpacing:'2px' }}>
+                  <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'42px',fontWeight:800,color:'white',textTransform:'uppercase',letterSpacing:'2px' }}>
                     {coinResult}
                   </div>
                 )}
                 {coinFlipping && (
-                  <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'28px',fontWeight:800,color:'rgba(255,255,255,0.5)' }}>
+                  <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'28px',fontWeight:800,color:'rgba(255,255,255,0.5)' }}>
                     Flipping...
                   </div>
                 )}
@@ -117,7 +117,7 @@ export default function CoinFlipPage() {
                   { label:'Total Flips', val:totalFlips, color:'#0F2A4A', bg:'#f8fafc' },
                 ].map(s => (
                   <div key={s.label} style={{ background:s.bg,borderRadius:'12px',padding:'14px',textAlign:'center' }}>
-                    <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'28px',fontWeight:800,color:s.color }}>{s.val}</div>
+                    <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'28px',fontWeight:800,color:s.color }}>{s.val}</div>
                     <div style={{ fontSize:'12px',color:'#64748b',marginTop:'3px' }}>{s.label}</div>
                   </div>
                 ))}
@@ -160,7 +160,7 @@ export default function CoinFlipPage() {
               <div style={{ marginBottom:'24px' }}>
                 <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'8px' }}>
                   <label style={{ fontSize:'14px',fontWeight:700,color:'#0F2A4A' }}>Number of dice</label>
-                  <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'20px',fontWeight:800,color:'#E85D04' }}>{diceCount}</span>
+                  <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:800,color:'#E85D04' }}>{diceCount}</span>
                 </div>
                 <input type="range" min="1" max="10" value={diceCount} onChange={e=>setDiceCount(parseInt(e.target.value))}
                   style={{ width:'100%',accentColor:'#E85D04',height:'6px',cursor:'pointer' }}/>
@@ -180,7 +180,7 @@ export default function CoinFlipPage() {
                     <div key={i} style={{ width:'60px',height:'60px',background:'white',borderRadius:'12px',display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column' }}>
                       {diceSides === 6
                         ? <span style={{ fontSize:'32px' }}>{DICE_FACES[n]}</span>
-                        : <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A' }}>{n}</span>
+                        : <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A' }}>{n}</span>
                       }
                     </div>
                   ))}
@@ -188,7 +188,7 @@ export default function CoinFlipPage() {
                 {diceCount > 1 && (
                   <div>
                     <div style={{ fontSize:'13px',color:'rgba(255,255,255,0.5)',marginBottom:'4px' }}>Total</div>
-                    <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'42px',fontWeight:800,color:'#F48C42' }}>{diceTotal}</div>
+                    <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'42px',fontWeight:800,color:'#F48C42' }}>{diceTotal}</div>
                   </div>
                 )}
               </div>

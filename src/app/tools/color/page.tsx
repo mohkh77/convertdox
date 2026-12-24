@@ -52,7 +52,7 @@ const COLOR_TOOLS = [
 
 export default function ColorToolsPage() {
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       {/* Hero */}
@@ -62,7 +62,7 @@ export default function ColorToolsPage() {
             <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>8 TOOLS</span>
             Color Tools
           </div>
-          <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,5vw,52px)', fontWeight: 800, color: 'white', lineHeight: 1.15, letterSpacing: '-0.5px', margin: '0 0 18px' }}>
+          <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,5vw,52px)', fontWeight: 800, color: 'white', lineHeight: 1.15, letterSpacing: '-0.5px', margin: '0 0 18px' }}>
             Free Online <span style={{ color: '#F48C42' }}>Color Tools</span>
           </h1>
           <p style={{ fontSize: 'clamp(15px,2vw,18px)', color: 'rgba(255,255,255,0.65)', maxWidth: '540px', margin: '0 auto', lineHeight: 1.7 }}>
@@ -77,7 +77,7 @@ export default function ColorToolsPage() {
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '56px 24px' }}>
         <div style={{ marginBottom: '40px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#E85D04', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '10px' }}>Color Tools</div>
-          <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 12px' }}>All Color Tools</h2>
+          <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 12px' }}>All Color Tools</h2>
           <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>8 free colour tools for designers, developers, and creative professionals.</p>
         </div>
 
@@ -105,7 +105,7 @@ export default function ColorToolsPage() {
       {/* Other Categories */}
       <div style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0', padding: '48px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '20px', textAlign: 'center' }}>Other Categories</h2>
+          <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '20px', textAlign: 'center' }}>Other Categories</h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'center' }}>
             {OTHER_CATS.map(cat => (
               <a key={cat.href} href={cat.href}

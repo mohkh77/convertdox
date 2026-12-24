@@ -65,14 +65,14 @@ export default function QRGeneratorPage() {
   )
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>📱</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>QR Code Generator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>QR Code Generator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Create free QR codes for URL, text, WiFi, and email. Download as PNG instantly.</p>
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function QRGeneratorPage() {
 
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the QR Code Generator</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the QR Code Generator</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Turn any URL, text, WiFi credential, or contact card into a scannable QR code you can download and print.</p>
           <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Type or paste your URL or text into the input field.</li>
@@ -183,7 +183,7 @@ export default function QRGeneratorPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px' }}>
             {[
               { icon:'💼', title:'Business Cards', desc:'Link directly to LinkedIn, portfolio, or a vCard download.' },
@@ -201,7 +201,7 @@ export default function QRGeneratorPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'What content types can QR codes hold?', a:'URLs, plain text, WiFi network credentials, contact cards (vCard), SMS templates, email templates, geo-coordinates, and calendar events. The most common is a URL.' },
             { q:'How long do QR codes last?', a:'Static QR codes (the kind this tool makes) last forever — they encode the data directly, so as long as the target URL stays live, the code works. Dynamic QR codes from paid services can break if the service shuts down.' },
@@ -219,7 +219,7 @@ export default function QRGeneratorPage() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox QR Code Generator?</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox QR Code Generator?</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Most online QR generators try to upsell you on dynamic codes, tracking, or branded designs that require a monthly subscription. The ConvertDox QR Code Generator does none of that. It produces high-resolution, scannable static QR codes for free, with no watermark, no account, and no expiry. Static QR codes encode the destination directly in the image — they work forever as long as the underlying URL or content stays live. That means you can print them on packaging, posters, menus, and business cards without worrying about a service shutting down and turning your printed code into a 404. The tool runs entirely in your browser using a well-tested QR encoding library, so your URLs and text never leave your device. You can customize the colours, choose your preferred size, and download the result as a PNG suitable for both web and print. For best results, test the generated code with two or three different phones before committing to a print run — scanning behaviour varies slightly between iOS Camera, Android default cameras, and third-party scanner apps, and you want to confirm reliable detection across all of them. Aim for at least 2 cm × 2 cm physical size on print materials, and leave a quiet zone (whitespace) around the code equal to roughly four module widths.</p>
         </section>
       </div>

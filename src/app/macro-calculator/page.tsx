@@ -52,13 +52,13 @@ export default function MacroCalculatorPage() {
   }, [unit, gender, age, weight, heightCm, heightFt, heightIn, activity, goal, split])
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🥗</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Macro Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Macro Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Daily protein, carb, and fat targets by goal.</p>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function MacroCalculatorPage() {
             { label: 'Target calories', val: `${result.target} cal`, color: '#E85D04' },
           ].map(s => (
             <div key={s.label} style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '14px', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: s.color || '#0F2A4A' }}>{s.val}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: s.color || '#0F2A4A' }}>{s.val}</div>
               <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{s.label}</div>
             </div>
           ))}
@@ -148,7 +148,7 @@ export default function MacroCalculatorPage() {
             { label: 'Fat', val: result.fat, color: '#E85D04', bg: '#FFF7ED' },
           ].map(s => (
             <div key={s.label} style={{ background: s.bg, border: `1.5px solid ${s.color}`, borderRadius: '12px', padding: '16px', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '32px', fontWeight: 800, color: s.color }}>{s.val}g</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '32px', fontWeight: 800, color: s.color }}>{s.val}g</div>
               <div style={{ fontSize: '13px', color: s.color, marginTop: '4px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{s.label}</div>
               <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>Per meal (4): {Math.round(s.val / 4)}g</div>
             </div>

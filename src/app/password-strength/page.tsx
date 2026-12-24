@@ -69,14 +69,14 @@ export default function PasswordStrengthPage() {
   const a = analyzePassword(password)
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🛡️</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Password Strength Checker</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Password Strength Checker</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Test your password security — 100% private, never sent anywhere</p>
           </div>
         </div>
@@ -104,7 +104,7 @@ export default function PasswordStrengthPage() {
             {/* Score bar */}
             <div style={{ marginBottom: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '20px', fontWeight: 800, color: a.color, fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>{a.label}</span>
+                <span style={{ fontSize: '20px', fontWeight: 800, color: a.color, fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>{a.label}</span>
                 <span style={{ fontSize: '16px', fontWeight: 700, color: '#0F2A4A' }}>{a.score}/100</span>
               </div>
               <div style={{ height: '10px', background: '#e2e8f0', borderRadius: '999px', overflow: 'hidden' }}>
@@ -115,7 +115,7 @@ export default function PasswordStrengthPage() {
             {/* Crack time */}
             <div style={{ background: '#0F2A4A', borderRadius: '12px', padding: '20px', marginBottom: '24px', textAlign: 'center' as const }}>
               <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.6)', marginBottom: '6px' }}>Estimated crack time at 10 billion attempts/sec</div>
-              <div style={{ fontSize: '24px', fontWeight: 800, color: '#F48C42', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>{a.crackTime}</div>
+              <div style={{ fontSize: '24px', fontWeight: 800, color: '#F48C42', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>{a.crackTime}</div>
             </div>
 
             {/* Checklist */}

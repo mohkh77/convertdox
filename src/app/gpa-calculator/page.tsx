@@ -41,13 +41,13 @@ export default function GPACalculatorPage() {
   const gpaColor = gpa >= 3.7 ? '#16A34A' : gpa >= 3.0 ? '#0284C7' : gpa >= 2.0 ? '#D97706' : '#DC2626'
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🎓</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>GPA Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>GPA Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Calculate your GPA from course grades and credit hours</p>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function GPACalculatorPage() {
           <div style={{ background: '#0F2A4A', borderRadius: '14px', padding: '24px', marginBottom: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
             <div>
               <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.6)' }}>Current GPA</div>
-              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: '48px', fontWeight: 800, color: gpaColor }}>{gpa.toFixed(2)}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),sans-serif", fontSize: '48px', fontWeight: 800, color: gpaColor }}>{gpa.toFixed(2)}</div>
             </div>
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.6)', marginBottom: '4px' }}>Total Credits</div>

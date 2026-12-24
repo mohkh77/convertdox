@@ -71,13 +71,13 @@ export default function MorseCodePage() {
   const CHART = Object.entries(MORSE).filter(([k]) => k !== ' ')
 
   return (
-    <div style={{ minHeight:'100vh', background:'#fff', fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'#fff', fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px', margin:'0 auto', display:'flex', alignItems:'center', gap:'16px' }}>
           <div style={{ width:'56px', height:'56px', background:'rgba(232,93,4,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>📡</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Morse Code Translator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Morse Code Translator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Translate text ↔ Morse code with audio playback</p>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function MorseCodePage() {
           }
         </div>
 
-        <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'20px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Morse Code Reference</h2>
+        <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'20px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Morse Code Reference</h2>
         <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(80px,1fr))', gap:'8px' }}>
           {CHART.map(([char, code]) => (
             <div key={char} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'8px', padding:'8px', textAlign:'center' as const }}>

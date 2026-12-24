@@ -1,6 +1,6 @@
 import NavBar from '@/components/NavBar'
 
-const H2: React.CSSProperties = { fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginTop:'40px',marginBottom:'14px',letterSpacing:'-0.3px' }
+const H2: React.CSSProperties = { fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginTop:'40px',marginBottom:'14px',letterSpacing:'-0.3px' }
 const P: React.CSSProperties = { fontSize:'16px',color:'#334155',lineHeight:'1.75',marginBottom:'14px' }
 const STRONG: React.CSSProperties = { color:'#0F2A4A',fontWeight:700 }
 const UL: React.CSSProperties = { paddingLeft:'24px',marginBottom:'16px',color:'#334155',fontSize:'16px',lineHeight:'1.8' }
@@ -24,7 +24,7 @@ const FAQ: { q: string; a: string }[] = [
 
 export default function Page() {
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <div style={{ background:'linear-gradient(135deg,#0F2A4A 0%,#1a3a5c 100%)',padding:'56px 24px 48px',textAlign:'center' }}>
@@ -33,7 +33,7 @@ export default function Page() {
             <span style={{ background:'#E85D04',borderRadius:'999px',padding:'1px 8px',fontWeight:700,color:'white',fontSize:'11px' }}>COMPARE</span>
             Colour format showdown
           </div>
-          <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(28px,4vw,42px)',fontWeight:800,color:'white',lineHeight:1.2,letterSpacing:'-0.5px',margin:'0 0 12px' }}>
+          <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(28px,4vw,42px)',fontWeight:800,color:'white',lineHeight:1.2,letterSpacing:'-0.5px',margin:'0 0 12px' }}>
             HEX vs RGB Colors: When to Use Each
           </h1>
           <p style={{ fontSize:'16px',color:'rgba(255,255,255,0.7)',maxWidth:'620px',margin:'0 auto',lineHeight:1.6 }}>
@@ -136,7 +136,7 @@ rgba(232, 93, 4, 0.5)
         {/* CTA */}
         <div style={{ background:'linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 100%)',border:'1.5px solid #FED7AA',borderRadius:'16px',padding:'28px',marginTop:'40px',textAlign:'center' }}>
           <div style={{ fontSize:'32px',marginBottom:'8px' }}>🎨</div>
-          <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:'0 0 8px' }}>Convert Between HEX and RGB</h3>
+          <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:'0 0 8px' }}>Convert Between HEX and RGB</h3>
           <p style={{ fontSize:'15px',color:'#64748b',margin:'0 0 18px' }}>Live two-way conversion with colour preview.</p>
           <a href="/hex-rgb-converter" style={{ display:'inline-block',background:'#E85D04',color:'white',padding:'12px 26px',borderRadius:'10px',fontSize:'15px',fontWeight:700,textDecoration:'none' }}>Open HEX ↔ RGB Converter →</a>
         </div>

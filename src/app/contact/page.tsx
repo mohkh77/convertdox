@@ -28,11 +28,11 @@ export default function ContactPage() {
   const disabled = !form.name || !form.email || !form.subject || !form.message
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px', textAlign: 'center' }}>
-        <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(28px,4vw,44px)', fontWeight: 800, color: 'white', margin: '0 0 12px' }}>Contact Us</h1>
+        <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(28px,4vw,44px)', fontWeight: 800, color: 'white', margin: '0 0 12px' }}>Contact Us</h1>
         <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.65)', maxWidth: '480px', margin: '0 auto' }}>
           We typically respond within 24–48 hours.
         </p>
@@ -43,7 +43,7 @@ export default function ContactPage() {
 
           {/* Left: contact info */}
           <div>
-            <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '20px' }}>Get in Touch</h2>
+            <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '20px' }}>Get in Touch</h2>
 
             {[
               { icon: '📧', title: 'General Inquiries', desc: 'Questions about tools, features, or partnerships' },
@@ -82,7 +82,7 @@ export default function ContactPage() {
             {sent ? (
               <div style={{ textAlign: 'center', padding: '40px 20px' }}>
                 <div style={{ fontSize: '56px', marginBottom: '16px' }}>✅</div>
-                <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '24px', fontWeight: 800, color: '#0F2A4A', marginBottom: '10px' }}>Email Ready to Send</h2>
+                <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '24px', fontWeight: 800, color: '#0F2A4A', marginBottom: '10px' }}>Email Ready to Send</h2>
                 <p style={{ fontSize: '15px', color: '#64748b', lineHeight: '1.7', marginBottom: '20px' }}>
                   Your email client should have opened with your message. If not, email us directly:
                 </p>
@@ -99,7 +99,7 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
-                <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A', margin: '0 0 20px' }}>Send a Message</h2>
+                <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 800, color: '#0F2A4A', margin: '0 0 20px' }}>Send a Message</h2>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '14px' }}>
                   <div>

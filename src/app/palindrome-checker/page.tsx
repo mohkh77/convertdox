@@ -27,13 +27,13 @@ export default function PalindromeCheckerPage() {
   const examples = ['racecar', 'A man a plan a canal Panama', 'Was it a car or a cat I saw', 'never odd or even', 'hello world']
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🔄</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Palindrome Checker</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Palindrome Checker</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Check if text reads the same forwards and backwards.</p>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function PalindromeCheckerPage() {
 
         <div style={{ marginTop: '24px', display: 'grid', gridTemplateColumns: '1fr', gap: '20px' }}>
           <div style={{ background: isPal ? '#F0FDF4' : '#FEF2F2', border: '2px solid', borderColor: isPal ? '#16A34A' : '#DC2626', borderRadius: '16px', padding: '32px', textAlign: 'center' }}>
-            <div style={{ fontSize: '64px', fontWeight: 800, color: isPal ? '#16A34A' : '#DC2626', fontFamily: "'Space Grotesk',system-ui,sans-serif", lineHeight: 1 }}>{isPal ? 'YES' : 'NO'}</div>
+            <div style={{ fontSize: '64px', fontWeight: 800, color: isPal ? '#16A34A' : '#DC2626', fontFamily: "var(--font-grotesk),system-ui,sans-serif", lineHeight: 1 }}>{isPal ? 'YES' : 'NO'}</div>
             <div style={{ fontSize: '15px', color: isPal ? '#166534' : '#991B1B', marginTop: '8px', fontWeight: 600 }}>{isPal ? 'This is a palindrome!' : 'Not a palindrome'}</div>
           </div>
 
@@ -71,7 +71,7 @@ export default function PalindromeCheckerPage() {
               { label: 'Match %', val: `${matchPct}%` },
             ].map(s => (
               <div key={s.label} style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '14px', textAlign: 'center' }}>
-                <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '24px', fontWeight: 800, color: '#0F2A4A' }}>{s.val}</div>
+                <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '24px', fontWeight: 800, color: '#0F2A4A' }}>{s.val}</div>
                 <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{s.label}</div>
               </div>
             ))}

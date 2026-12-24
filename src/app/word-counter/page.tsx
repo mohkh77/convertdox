@@ -74,7 +74,7 @@ export default function WordCounterPage() {
   const page: React.CSSProperties = {
     minHeight: '100vh',
     background: '#ffffff',
-    fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+    fontFamily: "var(--font-jakarta), system-ui, sans-serif",
   }
 
   const statCard = (big?: boolean): React.CSSProperties => ({
@@ -97,7 +97,7 @@ export default function WordCounterPage() {
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', flexShrink: 0 }}>📝</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0, letterSpacing: '-0.5px' }}>
+            <h1 style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0, letterSpacing: '-0.5px' }}>
               Word & Character Counter
             </h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0', lineHeight: 1.5 }}>
@@ -123,7 +123,7 @@ export default function WordCounterPage() {
             { num: s.lines.toLocaleString(),         label: 'Lines',       color: '#0F2A4A', accent: '#FDF4FF' },
           ].map(item => (
             <div key={item.label} style={{ ...statCard(), background: item.accent }}>
-              <div style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: 'clamp(22px,2.5vw,30px)', fontWeight: 800, color: item.color, lineHeight: 1 }}>
+              <div style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: 'clamp(22px,2.5vw,30px)', fontWeight: 800, color: item.color, lineHeight: 1 }}>
                 {item.num}
               </div>
               <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '5px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>
@@ -138,14 +138,14 @@ export default function WordCounterPage() {
           <div style={{ background: '#0F2A4A', borderRadius: '14px', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '14px' }}>
             <div style={{ width: '44px', height: '44px', background: 'rgba(255,255,255,0.1)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>📖</div>
             <div>
-              <div style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: '22px', fontWeight: 800, color: 'white' }}>{s.readTime}</div>
+              <div style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: '22px', fontWeight: 800, color: 'white' }}>{s.readTime}</div>
               <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.55)', marginTop: '2px' }}>Reading time · 200 words/min</div>
             </div>
           </div>
           <div style={{ background: '#E85D04', borderRadius: '14px', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '14px' }}>
             <div style={{ width: '44px', height: '44px', background: 'rgba(255,255,255,0.2)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>🎙</div>
             <div>
-              <div style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: '22px', fontWeight: 800, color: 'white' }}>{s.speakTime}</div>
+              <div style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: '22px', fontWeight: 800, color: 'white' }}>{s.speakTime}</div>
               <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.7)', marginTop: '2px' }}>Speaking time · 130 words/min</div>
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function WordCounterPage() {
                         <span style={{ fontSize: '16px' }}>{item.icon}</span>
                         <span style={{ fontSize: '13px', fontWeight: 600, color: '#0F2A4A' }}>{item.label}</span>
                       </div>
-                      <span style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: '18px', fontWeight: 800, color: item.color }}>{item.val}</span>
+                      <span style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: '18px', fontWeight: 800, color: item.color }}>{item.val}</span>
                     </div>
                   ))}
                 </div>
@@ -287,7 +287,7 @@ export default function WordCounterPage() {
 
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Word Counter</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Word Counter</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>The ConvertDox Word Counter gives you a live word, character, sentence, and reading-time read-out as you type. Everything runs locally in your browser — no upload, no sign-up.</p>
           <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Paste or type your text into the editor.</li>
@@ -298,7 +298,7 @@ export default function WordCounterPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px' }}>
             {[
               { icon:'✍️', title:'Writers & Authors', desc:'Hit essay, article, or chapter word targets without surprises.' },
@@ -316,7 +316,7 @@ export default function WordCounterPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'Does it count spaces?', a:'The character counter shows both totals — with and without spaces — at the top of the stats grid. The word counter ignores spaces and counts anything separated by whitespace as a word.' },
             { q:'What is the maximum text length?', a:'There is no hard limit. The tool comfortably handles novel-length documents (100,000+ words) on modern devices because everything happens in your browser memory.' },
@@ -333,7 +333,7 @@ export default function WordCounterPage() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Word Counter?</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Word Counter?</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Most word-counting tools online are either buried under ads or send your text to a server for &ldquo;processing.&rdquo; The ConvertDox Word Counter does neither. Every keystroke is measured locally in your browser — your draft never leaves your machine, which matters when you&apos;re working on something confidential like a legal brief, a job application, or unreleased copy. The tool shows the numbers you actually need on a single screen: total words, characters with and without spaces, sentences, paragraphs, lines, reading time, speaking time, unique words, longest word, and average word length. A second tab surfaces word density — the top eight terms in your text and how often each appears, which is the fastest way to catch repetition before an editor does. The third tab consolidates the readability details for a quick before-and-after when you&apos;re tightening prose. Because it&apos;s a static page, it loads instantly and works on every device — phone, tablet, laptop, Chromebook. There&apos;s no account to make, no premium tier to hit, no usage cap. Bookmark it once and the live counter is one click away whenever you need to know if your essay is going to fit, your blog post is the right length, or your tweet is under 280 characters.</p>
         </section>
       </div>

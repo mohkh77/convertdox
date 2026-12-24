@@ -88,13 +88,13 @@ export default function UnitConverterPage() {
   const selStyle = { width:'100%',padding:'12px 14px',border:'1.5px solid #e2e8f0',borderRadius:'11px',fontFamily:'inherit',fontSize:'14px',fontWeight:600,color:'#0F2A4A',outline:'none',background:'white',cursor:'pointer' }
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>📐</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Unit Converter</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Unit Converter</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Convert length, weight, temperature, area, speed and volume instantly.</p>
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function UnitConverterPage() {
             <div style={{ fontSize:'13px',color:'rgba(255,255,255,0.5)',marginBottom:'8px' }}>
               {inputVal || '0'} {fromUnit} =
             </div>
-            <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(28px,5vw,42px)',fontWeight:800,color:'#F48C42',lineHeight:1 }}>
+            <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(28px,5vw,42px)',fontWeight:800,color:'#F48C42',lineHeight:1 }}>
               {result || '0'}
             </div>
             <div style={{ fontSize:'16px',color:'rgba(255,255,255,0.7)',marginTop:'8px',fontWeight:600 }}>{toUnit}</div>
@@ -165,7 +165,7 @@ export default function UnitConverterPage() {
             {currentCat.units.filter(u => u !== fromUnit).map(u => (
               <div key={u} style={{ display:'flex',justifyContent:'space-between',padding:'8px 0',borderBottom:'1px solid #f1f5f9',alignItems:'center' }}>
                 <span style={{ fontSize:'14px',color:'#64748b' }}>{u}</span>
-                <span style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'15px',fontWeight:700,color:'#0F2A4A' }}>
+                <span style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'15px',fontWeight:700,color:'#0F2A4A' }}>
                   {convert(inputVal, fromUnit, u)}
                 </span>
               </div>

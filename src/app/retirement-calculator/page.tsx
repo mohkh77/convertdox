@@ -40,13 +40,13 @@ export default function RetirementCalculatorPage() {
   }, [currentAge, retireAge, savings, contrib, salary, matchPct, matchUpTo, retRate, annualExp, ssMonthly])
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#fff', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🏦</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Retirement Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Retirement Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Project your nest egg and monthly retirement income.</p>
           </div>
         </div>
@@ -81,12 +81,12 @@ export default function RetirementCalculatorPage() {
         <div style={{ marginTop: '20px', display: 'grid', gridTemplateColumns: '1fr 200px', gap: '14px' }}>
           <div style={{ background: '#fff', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '20px' }}>
             <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Nest egg at retirement</div>
-            <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '42px', fontWeight: 800, color: '#0F2A4A', marginTop: '4px' }}>${calc.nestEgg.toLocaleString()}</div>
+            <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '42px', fontWeight: 800, color: '#0F2A4A', marginTop: '4px' }}>${calc.nestEgg.toLocaleString()}</div>
             <div style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>After {calc.years} years of saving</div>
           </div>
           <div style={{ background: calc.status.color, color: 'white', borderRadius: '14px', padding: '20px', textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', opacity: 0.85 }}>Status</div>
-            <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '26px', fontWeight: 800, marginTop: '4px' }}>{calc.status.label}</div>
+            <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '26px', fontWeight: 800, marginTop: '4px' }}>{calc.status.label}</div>
           </div>
         </div>
 
@@ -98,7 +98,7 @@ export default function RetirementCalculatorPage() {
             { label: 'Monthly surplus', val: `$${Math.round(calc.surplus).toLocaleString()}`, color: calc.surplus >= 0 ? '#16A34A' : '#DC2626' },
           ].map(s => (
             <div key={s.label} style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '14px', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '20px', fontWeight: 800, color: s.color || '#0F2A4A' }}>{s.val}</div>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '20px', fontWeight: 800, color: s.color || '#0F2A4A' }}>{s.val}</div>
               <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{s.label}</div>
             </div>
           ))}

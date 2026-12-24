@@ -123,7 +123,7 @@ export default function RelatedTools({ currentPath }: RelatedToolsProps) {
 
   return (
     <div style={{ maxWidth: '720px', margin: '0 auto', padding: '0 20px 40px' }}>
-      <h2 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: '20px', fontWeight: 700, color: '#0F2A4A', marginBottom: '14px' }}>
+      <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '20px', fontWeight: 700, color: '#0F2A4A', marginBottom: '14px' }}>
         Related Tools
       </h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: '12px' }}>

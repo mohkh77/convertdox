@@ -67,7 +67,7 @@ export default function PregnancyDueDatePage() {
         <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🤰</div>
           <div>
-            <h1 style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Pregnancy Due Date Calculator</h1>
+            <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Pregnancy Due Date Calculator</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Calculate your EDD, current week, trimester, and key milestones</p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function PregnancyDueDatePage() {
             {/* Due date hero */}
             <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', borderRadius: '20px', padding: '32px', textAlign: 'center', marginBottom: '20px' }}>
               <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>Estimated Due Date</div>
-              <div style={{ fontFamily: "'Space Grotesk',system-ui,sans-serif", fontSize: 'clamp(20px,3vw,28px)', fontWeight: 800, color: '#F48C42', marginBottom: '12px' }}>
+              <div style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(20px,3vw,28px)', fontWeight: 800, color: '#F48C42', marginBottom: '12px' }}>
                 {fmtDate(result.edd)}
               </div>
               {result.daysPregnant >= 0 && result.weekPregnant <= 42 ? (

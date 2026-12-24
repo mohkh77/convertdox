@@ -12,14 +12,14 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 20px 80px' }}>
 
         {/* Hero */}
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <h1 style={{ fontSize: 'clamp(36px,5vw,52px)', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px', lineHeight: 1.2, fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>
+          <h1 style={{ fontSize: 'clamp(36px,5vw,52px)', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px', lineHeight: 1.2, fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>
             About <span style={{ color: '#E85D04' }}>ConvertDox</span>
           </h1>
           <p style={{ fontSize: '20px', color: '#64748b', lineHeight: 1.6, maxWidth: '700px', margin: '0 auto' }}>
@@ -29,7 +29,7 @@ export default function AboutPage() {
 
         {/* Mission */}
         <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '16px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '16px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>
             Our Mission
           </h2>
           <p style={{ fontSize: '16px', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
         {/* What We Offer */}
         <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '24px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '24px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>
             What ConvertDox Offers
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '20px' }}>
@@ -75,7 +75,7 @@ export default function AboutPage() {
 
         {/* Why Choose Us */}
         <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '24px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '24px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>
             Why People Choose ConvertDox
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))', gap: '24px' }}>
@@ -96,7 +96,7 @@ export default function AboutPage() {
 
         {/* Story */}
         <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '16px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '16px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>
             Our Story
           </h2>
           <p style={{ fontSize: '16px', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
@@ -113,7 +113,7 @@ export default function AboutPage() {
 
         {/* No ads, no tracking */}
         <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '16px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '16px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>
             No Ads, No Tracking
           </h2>
           <p style={{ fontSize: '16px', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
@@ -126,7 +126,7 @@ export default function AboutPage() {
 
         {/* CTA */}
         <div style={{ background: '#0F2A4A', padding: '40px', borderRadius: '16px', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: 'white', marginBottom: '16px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 700, color: 'white', marginBottom: '16px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>
             Ready to Get Started?
           </h2>
           <p style={{ fontSize: '17px', color: 'rgba(255,255,255,0.8)', marginBottom: '24px', lineHeight: 1.6 }}>
@@ -150,7 +150,7 @@ export default function AboutPage() {
 function StatCard({ number, label }: { number: string; label: string }) {
   return (
     <div style={{ background: 'white', padding: '24px', borderRadius: '14px', textAlign: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
-      <div style={{ fontSize: '36px', fontWeight: 800, color: '#E85D04', marginBottom: '4px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>{number}</div>
+      <div style={{ fontSize: '36px', fontWeight: 800, color: '#E85D04', marginBottom: '4px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>{number}</div>
       <div style={{ fontSize: '14px', color: '#64748b', fontWeight: 600 }}>{label}</div>
     </div>
   )
@@ -160,7 +160,7 @@ function Category({ icon, title, count, items }: { icon: string; title: string; 
   return (
     <div style={{ padding: '20px', background: '#f8fafc', borderRadius: '12px', border: '1.5px solid #e2e8f0' }}>
       <div style={{ fontSize: '32px', marginBottom: '8px' }}>{icon}</div>
-      <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#0F2A4A', marginBottom: '4px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>{title}</h3>
+      <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#0F2A4A', marginBottom: '4px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>{title}</h3>
       <div style={{ fontSize: '13px', color: '#E85D04', fontWeight: 700, marginBottom: '8px' }}>{count}</div>
       <p style={{ fontSize: '13px', color: '#64748b', lineHeight: 1.5, margin: 0 }}>{items}</p>
     </div>
@@ -171,7 +171,7 @@ function Feature({ icon, title, text }: { icon: string; title: string; text: str
   return (
     <div>
       <div style={{ fontSize: '32px', marginBottom: '12px' }}>{icon}</div>
-      <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#0F2A4A', marginBottom: '8px', fontFamily: "'Space Grotesk',system-ui,sans-serif" }}>{title}</h3>
+      <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#0F2A4A', marginBottom: '8px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>{title}</h3>
       <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>{text}</p>
     </div>
   )

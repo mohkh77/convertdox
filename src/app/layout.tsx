@@ -1,10 +1,17 @@
 import type { Metadata } from 'next'
+import { Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import SiteFooter from '@/components/SiteFooter'
 import { TOOL_COUNT_LABEL } from '@/lib/tools'
 import { SITE_FILE_HANDLING, SITE_FILE_HANDLING_SHORT } from '@/lib/file-handling'
+
+// Self-hosted by next/font: the files are downloaded at build time and served from our own domain,
+// so visitors' browsers never contact Google. Use them through the CSS variables, e.g.
+// fontFamily: "var(--font-grotesk),system-ui,sans-serif".
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' })
+const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://convertdox.com'),
@@ -60,19 +67,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${jakarta.variable} ${grotesk.variable}`}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap"
-          rel="stylesheet"
-        />
       </head>
-      <body style={{ margin: 0, padding: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+      <body style={{ margin: 0, padding: 0, fontFamily: "var(--font-jakarta), system-ui, sans-serif" }}>
         {children}
         <SiteFooter />
 

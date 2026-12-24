@@ -64,13 +64,13 @@ export default function Base64Page() {
   const outputLabel = mode === 'encode' ? 'Base64 Encoded' : 'Decoded Text'
 
   return (
-    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#fff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🔐</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Base64 Encoder / Decoder</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Base64 Encoder / Decoder</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Encode text to Base64 or decode Base64 back to plain text. Instant, free, private.</p>
           </div>
         </div>
@@ -82,12 +82,12 @@ export default function Base64Page() {
 
         {/* Mode toggle */}
         <div style={{ display:'flex',alignItems:'center',justifyContent:'center',gap:'16px',marginBottom:'28px' }}>
-          <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'18px',fontWeight:700,color:mode==='encode'?'#0F2A4A':'#94a3b8' }}>Plain Text</div>
+          <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'18px',fontWeight:700,color:mode==='encode'?'#0F2A4A':'#94a3b8' }}>Plain Text</div>
           <button onClick={switchMode}
             style={{ background:'#0F2A4A',border:'none',borderRadius:'999px',padding:'10px 20px',cursor:'pointer',display:'flex',alignItems:'center',gap:'8px',color:'white',fontFamily:'inherit',fontSize:'14px',fontWeight:600 }}>
             ⇄ Switch
           </button>
-          <div style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'18px',fontWeight:700,color:mode==='decode'?'#0F2A4A':'#94a3b8' }}>Base64</div>
+          <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'18px',fontWeight:700,color:mode==='decode'?'#0F2A4A':'#94a3b8' }}>Base64</div>
         </div>
 
         {/* Mode badge */}
@@ -158,7 +158,7 @@ export default function Base64Page() {
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px' }}>
             {[
               { icon:'🖼️', title:'Inline Images', desc:'Embed icons in HTML or CSS without a separate request.' },
@@ -176,7 +176,7 @@ export default function Base64Page() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Base64 Tool?</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Base64 Tool?</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Base64 encoding is one of those operations every developer hits weekly — decoding an API token, generating a data URI, building a Basic Auth header — and yet most online tools for it bury the conversion under ads, send your input to a server, or quietly truncate large inputs. The ConvertDox Base64 Encoder/Decoder does the job cleanly: paste in, click, copy out. The encode/decode happens with the browser&apos;s native btoa()/atob() and TextEncoder APIs, which means your input never travels over the network. That&apos;s important because Base64 strings often contain credentials, tokens, or PII — exactly the data you don&apos;t want a third party logging. The tool handles text in both directions and also supports small file uploads for cases where you want a data URI for a logo or favicon. Both URL-safe and standard Base64 variants are recognized on decode, so you can paste tokens copied from JWT headers, OAuth flows, and webhook payloads without worrying about character substitutions. For larger workflows, the same approach scales to the <a href="/image-to-base64" style={{ color:'#E85D04',fontWeight:600 }}>Image to Base64</a> tool which handles full image files; for JSON payloads with Base64 fields, our <a href="/json-formatter" style={{ color:'#E85D04',fontWeight:600 }}>JSON Formatter</a> pairs nicely. Bookmark this page once and Base64 stops being friction.</p>
         </section>
       </div>

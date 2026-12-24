@@ -25,7 +25,7 @@ export default function TipCalculatorPage() {
   const presets = [10,15,18,20,25]
 
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       {/* Hero */}
@@ -33,7 +33,7 @@ export default function TipCalculatorPage() {
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🍽</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Tip Calculator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Tip Calculator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Calculate tip and split the bill instantly. Never do restaurant math again.</p>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function TipCalculatorPage() {
             <div style={{ display:'flex',alignItems:'center',gap:'16px' }}>
               <button onClick={()=>setPeople(Math.max(1,people-1))} style={{ width:'44px',height:'44px',borderRadius:'50%',border:'2px solid #e2e8f0',background:'white',fontSize:'22px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,transition:'all 0.15s' }}>−</button>
               <div style={{ textAlign:'center',minWidth:'60px' }}>
-                <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'32px',fontWeight:800,color:'#0F2A4A',lineHeight:1 }}>{people}</div>
+                <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'32px',fontWeight:800,color:'#0F2A4A',lineHeight:1 }}>{people}</div>
                 <div style={{ fontSize:'12px',color:'#94a3b8',marginTop:'3px' }}>{people===1?'person':'people'}</div>
               </div>
               <button onClick={()=>setPeople(people+1)} style={{ width:'44px',height:'44px',borderRadius:'50%',border:'2px solid #e2e8f0',background:'white',fontSize:'22px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,transition:'all 0.15s' }}>+</button>
@@ -93,26 +93,26 @@ export default function TipCalculatorPage() {
           <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px' }}>
             <div style={{ background:'#FFF7ED',border:'2px solid #FED7AA',borderRadius:'14px',padding:'18px',textAlign:'center' }}>
               <div style={{ fontSize:'13px',color:'#C2410C',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>Tip Amount</div>
-              <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'32px',fontWeight:800,color:'#C2410C' }}>${tip.toFixed(2)}</div>
+              <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'32px',fontWeight:800,color:'#C2410C' }}>${tip.toFixed(2)}</div>
             </div>
             <div style={{ background:'#F0FDF4',border:'2px solid #BBF7D0',borderRadius:'14px',padding:'18px',textAlign:'center' }}>
               <div style={{ fontSize:'13px',color:'#166534',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>Total Bill</div>
-              <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'32px',fontWeight:800,color:'#166534' }}>${total.toFixed(2)}</div>
+              <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'32px',fontWeight:800,color:'#166534' }}>${total.toFixed(2)}</div>
             </div>
             {people>1 && <>
               <div style={{ background:'#EFF6FF',border:'2px solid #BFDBFE',borderRadius:'14px',padding:'18px',textAlign:'center' }}>
                 <div style={{ fontSize:'13px',color:'#1D4ED8',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>Tip / Person</div>
-                <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'28px',fontWeight:800,color:'#1D4ED8' }}>${tipPer.toFixed(2)}</div>
+                <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'28px',fontWeight:800,color:'#1D4ED8' }}>${tipPer.toFixed(2)}</div>
               </div>
               <div style={{ background:'#0F2A4A',borderRadius:'14px',padding:'18px',textAlign:'center' }}>
                 <div style={{ fontSize:'13px',color:'rgba(255,255,255,0.6)',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>Each Person Pays</div>
-                <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'28px',fontWeight:800,color:'white' }}>${perP.toFixed(2)}</div>
+                <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'28px',fontWeight:800,color:'white' }}>${perP.toFixed(2)}</div>
               </div>
             </>}
             {people===1 && (
               <div style={{ gridColumn:'1/-1',background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',borderRadius:'14px',padding:'20px',textAlign:'center' }}>
                 <div style={{ fontSize:'13px',color:'rgba(255,255,255,0.6)',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>You Pay Total</div>
-                <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'40px',fontWeight:800,color:'white' }}>${total.toFixed(2)}</div>
+                <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'40px',fontWeight:800,color:'white' }}>${total.toFixed(2)}</div>
               </div>
             )}
           </div>
@@ -123,7 +123,7 @@ export default function TipCalculatorPage() {
 
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Tip Calculator</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Tip Calculator</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Settle the bill in seconds — tip, split, and per-person totals, all live.</p>
           <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Enter the bill total (pre-tip).</li>
@@ -134,7 +134,7 @@ export default function TipCalculatorPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Common Use Cases</h2>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px' }}>
             {[
               { icon:'🍽️', title:'Restaurant Dining', desc:'Quick math at the end of a group meal.' },
@@ -152,7 +152,7 @@ export default function TipCalculatorPage() {
         </section>
 
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'What is the standard tip percentage?', a:'In the US, 15% is the floor for acceptable service, 18–20% is standard, and 25%+ signals exceptional service. In Europe and most of Asia, service charges are usually included and a 5–10% top-up suffices when warranted.' },
             { q:'Should I tip on tax?', a:'Strictly speaking, tip is calculated on the pre-tax subtotal. In practice many people tip on the post-tax total because the math is easier and the difference is small.' },
@@ -169,7 +169,7 @@ export default function TipCalculatorPage() {
         </section>
 
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Tip Calculator?</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Tip Calculator?</h2>
           <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>End-of-meal mental arithmetic is one of those small everyday tasks that quietly causes friction. The ConvertDox Tip Calculator removes the friction: enter the bill, pick a tip percentage, set how many people are splitting, and the per-person share appears immediately. Preset tip buttons at the most common percentages (15%, 18%, 20%) handle the typical case; the custom field handles everything else, including the increasingly common scenario of paying through a kiosk that suggests 22%. The calculator updates live as you change any input, which is faster than typing on a phone keypad and confirming each digit. Because the whole thing runs in your browser, there&apos;s no sign-up, no app to install, and no data leaves your device — useful if you don&apos;t want a restaurant chain&apos;s analytics service knowing what you ate. The tool is responsive and works on phones, so you can pull it up at the table without an awkward delay. If you split bills regularly with the same group, save the page to your home screen and the calculator launches like an app. Beyond meals, it&apos;s useful for taxi fares, delivery orders, salon visits, hotel housekeeping, and any other service where tipping is customary — anywhere you&apos;d otherwise be doing percentage math in your head while five people stare at you.</p>
         </section>
       </div>

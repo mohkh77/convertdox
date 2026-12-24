@@ -102,13 +102,13 @@ export default function ZakatCalculatorPage() {
   const labelStyle = { display:'block', fontSize:'13px', fontWeight:700, color:'#0F2A4A', marginBottom:'6px' }
 
   return (
-    <div style={{ minHeight:'100vh', background:'#fff', fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'#fff', fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px', margin:'0 auto', display:'flex', alignItems:'center', gap:'16px' }}>
           <div style={{ width:'56px', height:'56px', background:'rgba(232,93,4,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>🕌</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Zakat Calculator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Zakat Calculator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Calculate Zakat on cash, gold, and silver — with live metal prices and both nisab thresholds</p>
           </div>
         </div>
@@ -251,7 +251,7 @@ export default function ZakatCalculatorPage() {
       {/* SEO content */}
       <div style={{ maxWidth:'720px', margin:'40px auto 0', padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Calculate Your Zakat</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Calculate Your Zakat</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
             {['Enter your cash and savings, plus the grams of gold and silver you own.','Live gold and silver prices load automatically — adjust them or enter your local prices if needed.','Choose which nisab threshold to apply (gold or silver).','If your total wealth meets the nisab, your Zakat is calculated at 2.5%.','Review the result and consult a scholar for your specific circumstances.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
@@ -259,7 +259,7 @@ export default function ZakatCalculatorPage() {
           </ol>
         </section>
         <section>
-          <h2 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
             { q:'What is nisab?', a:'Nisab is the minimum amount of wealth a Muslim must hold before Zakat becomes obligatory. It is set at the value of 87.48 grams of gold or 612.36 grams of silver. If your total qualifying wealth is below the nisab, no Zakat is due.' },
             { q:'Should I use the gold or silver nisab?', a:'Both are valid. The silver nisab is a lower threshold, so using it means more people pay Zakat and more wealth reaches recipients — many scholars recommend it for this reason. Others use the gold nisab. Follow the guidance of a scholar you trust.' },

@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import NavBar from '@/components/NavBar'
 
-const H2: React.CSSProperties = { fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginTop:'40px',marginBottom:'14px',letterSpacing:'-0.3px' }
-const H3: React.CSSProperties = { fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'19px',fontWeight:700,color:'#0F2A4A',marginTop:'24px',marginBottom:'10px' }
+const H2: React.CSSProperties = { fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginTop:'40px',marginBottom:'14px',letterSpacing:'-0.3px' }
+const H3: React.CSSProperties = { fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'19px',fontWeight:700,color:'#0F2A4A',marginTop:'24px',marginBottom:'10px' }
 const P: React.CSSProperties = { fontSize:'16px',color:'#334155',lineHeight:'1.75',marginBottom:'14px' }
 const STRONG: React.CSSProperties = { color:'#0F2A4A',fontWeight:700 }
 const A: React.CSSProperties = { color:'#E85D04',fontWeight:600,textDecoration:'underline' }
@@ -26,7 +26,7 @@ const FAQ: { q: string; a: string }[] = [
 
 export default function Page() {
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
 
       <article style={{ maxWidth:'780px',margin:'0 auto',padding:'48px 24px' }}>
@@ -39,7 +39,7 @@ export default function Page() {
           <span style={{ fontSize:'13px',color:'#94a3b8' }}>Jan 2026</span>
         </div>
 
-        <h1 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'clamp(28px,4vw,42px)',fontWeight:800,color:'#0F2A4A',lineHeight:1.2,letterSpacing:'-0.5px',margin:'0 0 20px' }}>
+        <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(28px,4vw,42px)',fontWeight:800,color:'#0F2A4A',lineHeight:1.2,letterSpacing:'-0.5px',margin:'0 0 20px' }}>
           How to Count Words Online: 5 Methods Compared (2026 Guide)
         </h1>
 
@@ -148,14 +148,14 @@ wc article.txt`}</code></pre>
         {/* CTA */}
         <div style={{ background:'linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 100%)',border:'1.5px solid #FED7AA',borderRadius:'16px',padding:'28px',marginTop:'40px',textAlign:'center' }}>
           <div style={{ fontSize:'32px',marginBottom:'8px' }}>📝</div>
-          <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:'0 0 8px' }}>Try the ConvertDox Word Counter</h3>
+          <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:'0 0 8px' }}>Try the ConvertDox Word Counter</h3>
           <p style={{ fontSize:'15px',color:'#64748b',margin:'0 0 18px' }}>Free, instant, browser-only — with reading time and word density built in.</p>
           <a href="/word-counter" style={{ display:'inline-block',background:'#E85D04',color:'white',padding:'12px 26px',borderRadius:'10px',fontSize:'15px',fontWeight:700,textDecoration:'none' }}>Open Word Counter →</a>
         </div>
 
         {/* Related */}
         <div style={{ marginTop:'48px' }}>
-          <h3 style={{ fontFamily:"'Space Grotesk',system-ui,sans-serif",fontSize:'18px',fontWeight:800,color:'#0F2A4A',marginBottom:'14px' }}>Related Articles</h3>
+          <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'18px',fontWeight:800,color:'#0F2A4A',marginBottom:'14px' }}>Related Articles</h3>
           <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px' }}>
             <Link href="/blog/what-is-json-formatter" style={{ background:'white',border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'16px',textDecoration:'none' }}>
               <div style={{ fontSize:'12px',color:'#E85D04',fontWeight:700,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>Developer Tools</div>

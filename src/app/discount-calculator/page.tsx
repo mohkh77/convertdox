@@ -23,13 +23,13 @@ export default function DiscountCalculatorPage() {
   const presets = [5,10,15,20,25,30,40,50,60,70]
 
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🏷</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Discount Calculator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Discount Calculator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Find the sale price, savings amount, and percentage saved instantly.</p>
           </div>
         </div>
@@ -78,15 +78,15 @@ export default function DiscountCalculatorPage() {
           <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px' }}>
             <div style={{ background:'#FEF2F2',border:'2px solid #FECACA',borderRadius:'14px',padding:'18px',textAlign:'center' }}>
               <div style={{ fontSize:'12.5px',color:'#DC2626',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>You Save</div>
-              <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'30px',fontWeight:800,color:'#DC2626' }}>${savings.toFixed(2)}</div>
+              <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'30px',fontWeight:800,color:'#DC2626' }}>${savings.toFixed(2)}</div>
             </div>
             <div style={{ background:'#F0FDF4',border:'2px solid #BBF7D0',borderRadius:'14px',padding:'18px',textAlign:'center' }}>
               <div style={{ fontSize:'12.5px',color:'#16A34A',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>% Saved</div>
-              <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'30px',fontWeight:800,color:'#16A34A' }}>{pctSaved.toFixed(1)}%</div>
+              <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'30px',fontWeight:800,color:'#16A34A' }}>{pctSaved.toFixed(1)}%</div>
             </div>
             <div style={{ gridColumn:'1/-1',background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',borderRadius:'14px',padding:'20px',textAlign:'center' }}>
               <div style={{ fontSize:'13px',color:'rgba(255,255,255,0.6)',fontWeight:600,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:'6px' }}>Final Price</div>
-              <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'44px',fontWeight:800,color:'#F48C42' }}>${finalPrice.toFixed(2)}</div>
+              <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'44px',fontWeight:800,color:'#F48C42' }}>${finalPrice.toFixed(2)}</div>
             </div>
           </div>
         </div>

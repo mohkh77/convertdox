@@ -40,7 +40,7 @@ export default function ToolPageSEO({
       maxWidth: '860px',
       margin: '0 auto',
       padding: '0 24px 48px',
-      fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif"
+      fontFamily: "var(--font-jakarta),system-ui,sans-serif"
     }}>
 
       <section style={{ marginBottom: '40px' }}>
@@ -49,7 +49,7 @@ export default function ToolPageSEO({
           fontWeight: 800,
           color: '#0F2A4A',
           marginBottom: '16px',
-          fontFamily: "'Space Grotesk',system-ui,sans-serif"
+          fontFamily: "var(--font-grotesk),system-ui,sans-serif"
         }}>
           What is {toolName}?
         </h2>
@@ -78,7 +78,7 @@ export default function ToolPageSEO({
           fontWeight: 800,
           color: '#0F2A4A',
           marginBottom: '16px',
-          fontFamily: "'Space Grotesk',system-ui,sans-serif"
+          fontFamily: "var(--font-grotesk),system-ui,sans-serif"
         }}>
           How to Use {toolName}
         </h2>
@@ -100,7 +100,7 @@ export default function ToolPageSEO({
           fontWeight: 800,
           color: '#0F2A4A',
           marginBottom: '16px',
-          fontFamily: "'Space Grotesk',system-ui,sans-serif"
+          fontFamily: "var(--font-grotesk),system-ui,sans-serif"
         }}>
           When You Need {toolName}
         </h2>
@@ -144,7 +144,7 @@ export default function ToolPageSEO({
           fontWeight: 800,
           color: '#0F2A4A',
           marginBottom: '16px',
-          fontFamily: "'Space Grotesk',system-ui,sans-serif"
+          fontFamily: "var(--font-grotesk),system-ui,sans-serif"
         }}>
           Tips for Best Results
         </h2>
@@ -166,7 +166,7 @@ export default function ToolPageSEO({
           fontWeight: 800,
           color: '#0F2A4A',
           marginBottom: '16px',
-          fontFamily: "'Space Grotesk',system-ui,sans-serif"
+          fontFamily: "var(--font-grotesk),system-ui,sans-serif"
         }}>
           Frequently Asked Questions
         </h2>
@@ -197,7 +197,7 @@ export default function ToolPageSEO({
           fontWeight: 800,
           color: '#0F2A4A',
           marginBottom: '16px',
-          fontFamily: "'Space Grotesk',system-ui,sans-serif"
+          fontFamily: "var(--font-grotesk),system-ui,sans-serif"
         }}>
           Related Tools
         </h2>

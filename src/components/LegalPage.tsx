@@ -19,7 +19,7 @@ export default function LegalPage({ title, fileName }: LegalPageProps) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: "var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <main style={{ maxWidth: '900px', margin: '40px auto 80px', padding: '0 24px' }}>
         <div style={{

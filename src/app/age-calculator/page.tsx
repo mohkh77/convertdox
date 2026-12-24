@@ -62,13 +62,13 @@ export default function AgeCalculatorPage() {
   const r = calcAge()
 
   return (
-    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif" }}>
+    <div style={{ minHeight:'100vh',background:'#ffffff',fontFamily:"var(--font-jakarta),system-ui,sans-serif" }}>
       <NavBar />
       <div style={{ background:'linear-gradient(135deg,#0F2A4A,#1a3a5c)',padding:'48px 24px 40px' }}>
         <div style={{ maxWidth:'1100px',margin:'0 auto',display:'flex',alignItems:'center',gap:'16px' }}>
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🎂</div>
           <div>
-            <h1 style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Age Calculator</h1>
+            <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Age Calculator</h1>
             <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Calculate your exact age in years, months, days, weeks, and hours.</p>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function AgeCalculatorPage() {
             <div style={{ display:'flex',justifyContent:'center',gap:'20px',flexWrap:'wrap' }}>
               {[{num:r.years,label:'Years'},{num:r.months,label:'Months'},{num:r.days,label:'Days'}].map(item=>(
                 <div key={item.label} style={{ textAlign:'center' }}>
-                  <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'clamp(36px,6vw,56px)',fontWeight:800,color:item.label==='Years'?'#F48C42':'white',lineHeight:1 }}>{item.num}</div>
+                  <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(36px,6vw,56px)',fontWeight:800,color:item.label==='Years'?'#F48C42':'white',lineHeight:1 }}>{item.num}</div>
                   <div style={{ fontSize:'13px',color:'rgba(255,255,255,0.5)',marginTop:'4px' }}>{item.label}</div>
                 </div>
               ))}
@@ -120,7 +120,7 @@ export default function AgeCalculatorPage() {
               <div key={s.label} style={{ background:s.bg,borderRadius:'14px',padding:'16px',display:'flex',alignItems:'center',gap:'12px' }}>
                 <span style={{ fontSize:'24px' }}>{s.icon}</span>
                 <div>
-                  <div style={{ fontFamily:"'Space Grotesk', system-ui, sans-serif",fontSize:'22px',fontWeight:800,color:s.color,lineHeight:1 }}>{s.val}</div>
+                  <div style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'22px',fontWeight:800,color:s.color,lineHeight:1 }}>{s.val}</div>
                   <div style={{ fontSize:'12px',color:'#64748b',marginTop:'3px' }}>{s.label}</div>
                 </div>
               </div>

@@ -1,4 +1,6 @@
 'use client'
+import AITextarea from '@/components/AITextarea'
+import { aiInputLimits } from '@/lib/ai-input-limits'
 import { useState } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
@@ -17,7 +19,11 @@ export default function EmailWriter() {
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
 
+  const overLimit = purpose.length > aiInputLimits.emailWriter.purpose || context.length > aiInputLimits.emailWriter.context
+  const submitDisabled = overLimit || loading || purpose.trim().length < 10
+
   async function handleSubmit() {
+    if (overLimit) return
     if (purpose.trim().length < 10) { setError("Please describe the email's purpose (at least 10 characters)"); return }
     setLoading(true); setError(''); setResult('')
     try {
@@ -53,16 +59,16 @@ export default function EmailWriter() {
       <div style={{ maxWidth:'860px', margin:'32px auto 0', padding:'0 24px 48px' }}>
         <div style={{ background:'white', padding:'32px', borderRadius:'16px', boxShadow:'0 1px 3px rgba(0,0,0,0.05)' }}>
           <div style={{ marginBottom:'20px' }}>
-            <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>What is this email about? <span style={{ color:'#E85D04' }}>*</span></label>
-            <textarea value={purpose} onChange={e => setPurpose(e.target.value)}
+            <label htmlFor="purpose" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>What is this email about? <span style={{ color:'#E85D04' }}>*</span></label>
+            <AITextarea id="purpose" limit={aiInputLimits.emailWriter.purpose} value={purpose} onChange={e => setPurpose(e.target.value)}
               placeholder="e.g. Requesting a meeting to discuss Q3 project progress..."
               style={{ ...inp, minHeight:'100px', resize:'vertical' }} />
           </div>
 
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'16px', marginBottom:'20px' }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap:'16px', marginBottom:'20px' }}>
             <div>
-              <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Recipient <span style={{ color:'#94a3b8', fontWeight:400 }}>(optional)</span></label>
-              <input type="text" value={recipient} onChange={e => setRecipient(e.target.value)} placeholder="e.g. my manager, a client, HR" style={inp} />
+              <label htmlFor="recipient" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Recipient <span style={{ color:'#94a3b8', fontWeight:400 }}>(optional)</span></label>
+              <input id="recipient" maxLength={aiInputLimits.emailWriter.recipient} type="text" value={recipient} onChange={e => setRecipient(e.target.value)} placeholder="e.g. my manager, a client, HR" style={inp} />
             </div>
             <div>
               <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Tone</label>
@@ -79,18 +85,18 @@ export default function EmailWriter() {
           </div>
 
           <div style={{ marginBottom:'24px' }}>
-            <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Additional context <span style={{ color:'#94a3b8', fontWeight:400 }}>(optional)</span></label>
-            <textarea value={context} onChange={e => setContext(e.target.value)}
+            <label htmlFor="context" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Additional context <span style={{ color:'#94a3b8', fontWeight:400 }}>(optional)</span></label>
+            <AITextarea id="context" limit={aiInputLimits.emailWriter.context} value={context} onChange={e => setContext(e.target.value)}
               placeholder="Any other details, deadlines, or background information..."
               style={{ ...inp, minHeight:'100px', resize:'vertical' }} />
           </div>
 
-          <button onClick={handleSubmit} disabled={loading || purpose.trim().length < 10}
-            style={{ background: loading || purpose.trim().length < 10 ? '#cbd5e1' : '#E85D04', color:'white', border:'none', padding:'14px 32px', borderRadius:'10px', fontSize:'15px', fontWeight:700, cursor: loading || purpose.trim().length < 10 ? 'not-allowed' : 'pointer', fontFamily:'inherit' }}>
+          <button onClick={handleSubmit} disabled={submitDisabled}
+            style={{ background: submitDisabled ? '#cbd5e1' : '#E85D04', color:'white', border:'none', padding:'14px 32px', borderRadius:'10px', fontSize:'15px', fontWeight:700, cursor: submitDisabled ? 'not-allowed' : 'pointer', fontFamily:'inherit' }}>
             {loading ? '⏳ Writing…' : '✉ Write Email'}
           </button>
 
-          {error && <div style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
+          {error && <div role="alert" style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
 
           {result && (
             <div style={{ marginTop:'24px' }}>

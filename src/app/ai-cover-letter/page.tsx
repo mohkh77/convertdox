@@ -1,4 +1,6 @@
 'use client'
+import AITextarea from '@/components/AITextarea'
+import { aiInputLimits } from '@/lib/ai-input-limits'
 import { useState } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
@@ -17,7 +19,11 @@ export default function CoverLetterGenerator() {
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
 
+  const overLimit = skills.length > aiInputLimits.coverLetter.skills || experience.length > aiInputLimits.coverLetter.experience
+  const submitDisabled = overLimit || loading || !jobTitle.trim() || !company.trim() || skills.trim().length < 20
+
   async function handleSubmit() {
+    if (overLimit) return
     if (!jobTitle.trim() || !company.trim() || skills.trim().length < 20) {
       setError('Please fill in Job Title, Company Name, and at least 20 characters of skills'); return
     }
@@ -54,37 +60,37 @@ export default function CoverLetterGenerator() {
 
       <div style={{ maxWidth:'860px', margin:'32px auto 0', padding:'0 24px 48px' }}>
         <div style={{ background:'white', padding:'32px', borderRadius:'16px', boxShadow:'0 1px 3px rgba(0,0,0,0.05)' }}>
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'16px', marginBottom:'20px' }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap:'16px', marginBottom:'20px' }}>
             <div>
-              <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Job Title <span style={{ color:'#E85D04' }}>*</span></label>
-              <input type="text" value={jobTitle} onChange={e => setJobTitle(e.target.value)} placeholder="e.g. Software Engineer" style={inp} />
+              <label htmlFor="jobTitle" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Job Title <span style={{ color:'#E85D04' }}>*</span></label>
+              <input id="jobTitle" maxLength={aiInputLimits.coverLetter.jobTitle} type="text" value={jobTitle} onChange={e => setJobTitle(e.target.value)} placeholder="e.g. Software Engineer" style={inp} />
             </div>
             <div>
-              <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Company Name <span style={{ color:'#E85D04' }}>*</span></label>
-              <input type="text" value={company} onChange={e => setCompany(e.target.value)} placeholder="e.g. Google" style={inp} />
+              <label htmlFor="company" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Company Name <span style={{ color:'#E85D04' }}>*</span></label>
+              <input id="company" maxLength={aiInputLimits.coverLetter.company} type="text" value={company} onChange={e => setCompany(e.target.value)} placeholder="e.g. Google" style={inp} />
             </div>
           </div>
 
           <div style={{ marginBottom:'20px' }}>
-            <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Your skills and qualifications <span style={{ color:'#E85D04' }}>*</span></label>
-            <textarea value={skills} onChange={e => setSkills(e.target.value)}
+            <label htmlFor="skills" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Your skills and qualifications <span style={{ color:'#E85D04' }}>*</span></label>
+            <AITextarea id="skills" limit={aiInputLimits.coverLetter.skills} value={skills} onChange={e => setSkills(e.target.value)}
               placeholder="List your relevant skills, technologies, certifications, or qualifications..."
               style={{ ...inp, minHeight:'120px', resize:'vertical' }} />
           </div>
 
           <div style={{ marginBottom:'24px' }}>
-            <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Relevant experience <span style={{ color:'#94a3b8', fontWeight:400 }}>(optional)</span></label>
-            <textarea value={experience} onChange={e => setExperience(e.target.value)}
+            <label htmlFor="experience" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Relevant experience <span style={{ color:'#94a3b8', fontWeight:400 }}>(optional)</span></label>
+            <AITextarea id="experience" limit={aiInputLimits.coverLetter.experience} value={experience} onChange={e => setExperience(e.target.value)}
               placeholder="Describe your relevant work experience, projects, or achievements..."
               style={{ ...inp, minHeight:'120px', resize:'vertical' }} />
           </div>
 
-          <button onClick={handleSubmit} disabled={loading || !jobTitle.trim() || !company.trim() || skills.trim().length < 20}
-            style={{ background: loading || !jobTitle.trim() || !company.trim() || skills.trim().length < 20 ? '#cbd5e1' : '#E85D04', color:'white', border:'none', padding:'14px 32px', borderRadius:'10px', fontSize:'15px', fontWeight:700, cursor: loading || !jobTitle.trim() || !company.trim() || skills.trim().length < 20 ? 'not-allowed' : 'pointer', fontFamily:'inherit' }}>
+          <button onClick={handleSubmit} disabled={submitDisabled}
+            style={{ background: submitDisabled ? '#cbd5e1' : '#E85D04', color:'white', border:'none', padding:'14px 32px', borderRadius:'10px', fontSize:'15px', fontWeight:700, cursor: submitDisabled ? 'not-allowed' : 'pointer', fontFamily:'inherit' }}>
             {loading ? '⏳ Generating…' : '📝 Generate Cover Letter'}
           </button>
 
-          {error && <div style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
+          {error && <div role="alert" style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
 
           {result && (
             <div style={{ marginTop:'24px' }}>

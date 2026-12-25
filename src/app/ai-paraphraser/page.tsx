@@ -1,4 +1,6 @@
 'use client'
+import AITextarea from '@/components/AITextarea'
+import { aiInputLimits } from '@/lib/ai-input-limits'
 import { useState } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
@@ -14,7 +16,11 @@ export default function AIParaphraser() {
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
 
+  const overLimit = text.length > aiInputLimits.paraphraser
+  const submitDisabled = overLimit || loading || text.trim().length < 20
+
   async function handleSubmit() {
+    if (overLimit) return
     if (text.trim().length < 20) { setError('Please enter at least 20 characters'); return }
     setLoading(true); setError(''); setResult('')
     try {
@@ -49,13 +55,11 @@ export default function AIParaphraser() {
 
       <div style={{ maxWidth:'860px', margin:'32px auto 0', padding:'0 24px 48px' }}>
         <div style={{ background:'white', padding:'32px', borderRadius:'16px', boxShadow:'0 1px 3px rgba(0,0,0,0.05)' }}>
-          <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Text to paraphrase</label>
-          <textarea
-            value={text} onChange={e => { setText(e.target.value); setError('') }}
+          <label htmlFor="text" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Text to paraphrase</label>
+          <AITextarea id="text" limit={aiInputLimits.paraphraser} value={text} onChange={e => { setText(e.target.value); setError('') }}
             placeholder="Enter the text you want to rewrite..."
             style={{ width:'100%', minHeight:'200px', padding:'16px', border:'1.5px solid #e2e8f0', borderRadius:'10px', fontSize:'15px', fontFamily:'inherit', outline:'none', resize:'vertical', boxSizing:'border-box' as const }}
           />
-          <div style={{ fontSize:'13px', color:'#94a3b8', marginTop:'4px' }}>{text.length.toLocaleString()} characters</div>
 
           <div style={{ marginTop:'20px' }}>
             <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Writing style</label>
@@ -69,12 +73,12 @@ export default function AIParaphraser() {
             </select>
           </div>
 
-          <button onClick={handleSubmit} disabled={loading || text.trim().length < 20}
-            style={{ marginTop:'24px', background: loading || text.trim().length < 20 ? '#cbd5e1' : '#E85D04', color:'white', border:'none', padding:'14px 32px', borderRadius:'10px', fontSize:'15px', fontWeight:700, cursor: loading || text.trim().length < 20 ? 'not-allowed' : 'pointer', fontFamily:'inherit' }}>
+          <button onClick={handleSubmit} disabled={submitDisabled}
+            style={{ marginTop:'24px', background: submitDisabled ? '#cbd5e1' : '#E85D04', color:'white', border:'none', padding:'14px 32px', borderRadius:'10px', fontSize:'15px', fontWeight:700, cursor: submitDisabled ? 'not-allowed' : 'pointer', fontFamily:'inherit' }}>
             {loading ? '⏳ Paraphrasing…' : '↺ Paraphrase'}
           </button>
 
-          {error && <div style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
+          {error && <div role="alert" style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
 
           {result && (
             <div style={{ marginTop:'24px' }}>
@@ -162,7 +166,7 @@ export default function AIParaphraser() {
           },
           {
             question: 'Can I paraphrase very long text?',
-            answer: 'The tool works best with text under 5000 characters per request. For longer documents, paraphrase in sections of 1-2 paragraphs at a time, then combine the results.',
+            answer: `You can paraphrase up to ${aiInputLimits.paraphraser.toLocaleString('en-US')} characters per request. For longer documents, paraphrase in sections of 1-2 paragraphs at a time, then combine the results.`,
           },
           {
             question: 'Does it work for non-English languages?',

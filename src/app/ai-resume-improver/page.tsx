@@ -1,4 +1,6 @@
 'use client'
+import AITextarea from '@/components/AITextarea'
+import { aiInputLimits } from '@/lib/ai-input-limits'
 import { useState } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
@@ -12,7 +14,11 @@ export default function ResumeImprover() {
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
 
+  const overLimit = text.length > aiInputLimits.resumeImprover
+  const submitDisabled = overLimit || loading || text.trim().length < 20
+
   async function handleSubmit() {
+    if (overLimit) return
     if (text.trim().length < 20) { setError('Please enter at least 20 characters'); return }
     setLoading(true); setError(''); setResult('')
     try {
@@ -51,20 +57,18 @@ export default function ResumeImprover() {
             💡 <strong>Tip:</strong> Paste your resume bullet points one per line. The AI will rewrite them to be more impactful with action verbs and quantifiable results.
           </div>
 
-          <label style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Resume bullet points</label>
-          <textarea
-            value={text} onChange={e => { setText(e.target.value); setError('') }}
+          <label htmlFor="text" style={{ display:'block', fontSize:'14px', fontWeight:700, color:'#0F2A4A', marginBottom:'8px' }}>Resume bullet points</label>
+          <AITextarea id="text" limit={aiInputLimits.resumeImprover} value={text} onChange={e => { setText(e.target.value); setError('') }}
             placeholder={"Paste your resume bullet points here (one per line)...\n\nExamples:\n- Managed a team\n- Worked on sales\n- Helped with customer service"}
             style={{ width:'100%', minHeight:'220px', padding:'16px', border:'1.5px solid #e2e8f0', borderRadius:'10px', fontSize:'15px', fontFamily:'inherit', outline:'none', resize:'vertical', boxSizing:'border-box' as const }}
           />
-          <div style={{ fontSize:'13px', color:'#94a3b8', marginTop:'4px' }}>{text.length.toLocaleString()} characters</div>
 
-          <button onClick={handleSubmit} disabled={loading || text.trim().length < 20}
-            style={{ marginTop:'24px', background: loading || text.trim().length < 20 ? '#cbd5e1' : '#E85D04', color:'white', border:'none', padding:'14px 32px', borderRadius:'10px', fontSize:'15px', fontWeight:700, cursor: loading || text.trim().length < 20 ? 'not-allowed' : 'pointer', fontFamily:'inherit' }}>
+          <button onClick={handleSubmit} disabled={submitDisabled}
+            style={{ marginTop:'24px', background: submitDisabled ? '#cbd5e1' : '#E85D04', color:'white', border:'none', padding:'14px 32px', borderRadius:'10px', fontSize:'15px', fontWeight:700, cursor: submitDisabled ? 'not-allowed' : 'pointer', fontFamily:'inherit' }}>
             {loading ? '⏳ Improving…' : '📄 Improve Resume'}
           </button>
 
-          {error && <div style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
+          {error && <div role="alert" style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
 
           {result && (
             <div style={{ marginTop:'24px' }}>

@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Script from 'next/script'
+import { useRouter } from 'next/navigation'
 import NavBar from '@/components/NavBar'
 import LatestBlogPosts from '@/components/LatestBlogPosts'
 import { TOOLS, CATS, TOOL_COUNT_LABEL, getPopularTools, searchTools } from '@/lib/tools'
@@ -1055,6 +1056,7 @@ const JSON_LD = [
 ]
 
 export default function HomePage() {
+  const router = useRouter()
   const [activeCat, setActiveCat] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [recentTools, setRecentTools] = useState<string[]>([])
@@ -1079,7 +1081,7 @@ export default function HomePage() {
       }))
     } catch { /* ignore */ }
     const ext = file.name.split('.').pop()?.toLowerCase() ?? ''
-    window.location.href = `/convert?type=${getFileCategory(ext)}&ext=${ext}`
+    router.push(`/convert?type=${getFileCategory(ext)}&ext=${encodeURIComponent(ext)}`)
   }
 
   useEffect(() => {

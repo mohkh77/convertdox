@@ -217,27 +217,31 @@ export default function PdfAnnotator() {
   }, [strokes, shapes, texts, pageNum, pendingTextPos, draftText, cursorOn])
 
   // Render the current page to the page canvas + size the overlay to match
-  const renderPage = useCallback(async () => {
+  useEffect(() => {
     if (!pdf) return
-    const page = await pdf.getPage(pageNum)
-    const viewport = page.getViewport({ scale: RENDER_SCALE })
-    const unscaled = page.getViewport({ scale: 1 })
-    const canvas = pageCanvasRef.current
-    const overlay = overlayRef.current
-    if (!canvas || !overlay) return
-    const ctx = canvas.getContext('2d')!
-    canvas.width = viewport.width
-    canvas.height = viewport.height
-    overlay.width = viewport.width
-    overlay.height = viewport.height
-    await page.render({ canvasContext: ctx, viewport }).promise
-    const vpInfo = { width: viewport.width, height: viewport.height, pdfWidth: unscaled.width, pdfHeight: unscaled.height }
-    viewportRef.current = vpInfo
-    setVpState(vpInfo)
-    redrawOverlay()
+    let cancelled = false
+    async function renderPage() {
+      const page = await pdf!.getPage(pageNum)
+      const viewport = page.getViewport({ scale: RENDER_SCALE })
+      const unscaled = page.getViewport({ scale: 1 })
+      const canvas = pageCanvasRef.current
+      const overlay = overlayRef.current
+      if (!canvas || !overlay || cancelled) return
+      const ctx = canvas.getContext('2d')!
+      canvas.width = viewport.width
+      canvas.height = viewport.height
+      overlay.width = viewport.width
+      overlay.height = viewport.height
+      await page.render({ canvasContext: ctx, viewport }).promise
+      if (cancelled) return
+      const vpInfo = { width: viewport.width, height: viewport.height, pdfWidth: unscaled.width, pdfHeight: unscaled.height }
+      viewportRef.current = vpInfo
+      setVpState(vpInfo)
+      redrawOverlay()
+    }
+    renderPage()
+    return () => { cancelled = true }
   }, [pdf, pageNum, redrawOverlay])
-
-  useEffect(() => { if (pdf) renderPage() }, [pdf, pageNum, renderPage])
 
   useEffect(() => { redrawOverlay() }, [strokes, shapes, texts, pageNum, pendingTextPos, draftText, cursorOn, redrawOverlay])
 

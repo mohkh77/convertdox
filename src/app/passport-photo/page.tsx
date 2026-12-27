@@ -34,10 +34,7 @@ const COUNTRIES = [
 export default function PassportPhotoPage() {
   const [file, setFile] = useState<File | null>(null)
   const [country, setCountry] = useState('us')
-  const [replaceBg, setReplaceBg] = useState(false)
   const [resultUrl, setResultUrl] = useState<string | null>(null)
-  const [statusMsg, setStatusMsg] = useState('')
-  const [processing, setProcessing] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -51,45 +48,14 @@ export default function PassportPhotoPage() {
 
   // Called by the editor with the already-cropped, correctly-sized JPEG blob
   const handleCropped = async (croppedBlob: Blob) => {
-    setProcessing(true); setError(''); setSuccess(false); setStatusMsg('')
+    setError(''); setSuccess(false)
     try {
-      let finalBlob: Blob = croppedBlob
-
-      if (replaceBg) {
-        // Remove background from the cropped image, then composite onto the country color
-        setStatusMsg('Loading model (first run may take a moment)…')
-        const { removeBackground } = await import('@imgly/background-removal')
-        setStatusMsg('Removing background…')
-        const cutout = await removeBackground(croppedBlob)
-
-        setStatusMsg('Applying passport background…')
-        finalBlob = await new Promise<Blob>((resolve, reject) => {
-          const img = new Image()
-          img.onload = () => {
-            const canvas = document.createElement('canvas')
-            canvas.width = img.naturalWidth
-            canvas.height = img.naturalHeight
-            const ctx = canvas.getContext('2d')
-            if (!ctx) { reject(new Error('Canvas not supported')); return }
-            ctx.fillStyle = selectedCountry.bgColor || '#FFFFFF'
-            ctx.fillRect(0, 0, canvas.width, canvas.height)
-            ctx.drawImage(img, 0, 0)
-            canvas.toBlob(b => b ? resolve(b) : reject(new Error('Failed to create image')), 'image/jpeg', 0.95)
-          }
-          img.onerror = () => reject(new Error('Failed to load cutout'))
-          img.src = URL.createObjectURL(cutout)
-        })
-      }
-
       // Show the result as a preview the user can confirm before downloading
-      const url = URL.createObjectURL(finalBlob)
+      const url = URL.createObjectURL(croppedBlob)
       setResultUrl(url)
       setSuccess(true)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create passport photo. Please try again.')
-    } finally {
-      setProcessing(false)
-      setStatusMsg('')
     }
   }
 
@@ -149,18 +115,6 @@ export default function PassportPhotoPage() {
               </div>
             </div>
 
-            {/* Background replacement toggle */}
-            <div style={{ marginTop:'16px', paddingTop:'16px', borderTop:'1.5px solid #f1f5f9' }}>
-              <label style={{ display:'flex', alignItems:'flex-start', gap:'10px', cursor:'pointer' }}>
-                <input type="checkbox" checked={replaceBg} onChange={e => setReplaceBg(e.target.checked)} style={{ marginTop:'3px', width:'18px', height:'18px', accentColor:'#E85D04', cursor:'pointer' }} />
-                <span>
-                  <span style={{ fontSize:'14px', fontWeight:700, color:'#0F2A4A' }}>✨ Replace background with {selectedCountry.name} passport color</span>
-                  <span style={{ display:'block', fontSize:'12px', color:'#94a3b8', marginTop:'4px', lineHeight:'1.5' }}>
-                    Removes your photo&apos;s background and replaces it with the required color ({selectedCountry.bg}). Runs an AI model in your browser — the first run downloads it (a few seconds). Works best with a clear subject. Always check the result before submitting.
-                  </span>
-                </span>
-              </label>
-            </div>
           </div>
         </div>
 
@@ -177,6 +131,13 @@ export default function PassportPhotoPage() {
           <button style={{ background:'#E85D04', color:'white', padding:'12px 32px', borderRadius:'10px', border:'none', fontSize:'14px', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>Select Photo</button>
           <div style={{ fontSize:'12px', color:'#94a3b8', marginTop:'12px' }}>JPG, PNG, WebP · Max 20 MB</div>
           <input ref={fileInputRef} type="file" accept="image/*" style={{ display:'none' }} onChange={e => handleFile(e.target.files?.[0] ?? null)} />
+        </div>
+
+        <div style={{ marginTop:'12px', background:'#F8FAFC', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'12px 16px', fontSize:'13px', color:'#475569', lineHeight:1.6 }}>
+          Use a photo taken against a plain, light background.{' '}
+          <a href="https://travel.state.gov/content/travel/en/passports/requirements/photos.html" target="_blank" rel="noopener noreferrer" style={{ color:'#E85D04', fontWeight:600, textDecoration:'underline' }}>
+            U.S. passport rules don&apos;t allow photos edited with software or AI.
+          </a>
         </div>
 
         {file && (
@@ -199,16 +160,15 @@ export default function PassportPhotoPage() {
               file={file}
               targetWidth={selectedCountry.pxW}
               targetHeight={selectedCountry.pxH}
-              bgColor={replaceBg ? selectedCountry.bgColor : '#FFFFFF'}
+              bgColor="#FFFFFF"
               showGuides={true}
               onCropped={handleCropped}
-              exportLabel={processing ? '⏳ Working…' : (replaceBg ? '✨ Create with background' : '🛂 Create Passport Photo')}
+              exportLabel="🛂 Create Passport Photo"
             />
           </div>
         )}
 
         {error && <div style={{ marginTop:'16px', background:'#FEE2E2', border:'1.5px solid #FCA5A5', borderRadius:'10px', padding:'12px 16px', color:'#991B1B', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
-        {processing && statusMsg && <div style={{ marginTop:'16px', background:'#EFF6FF', border:'1.5px solid #BFDBFE', borderRadius:'10px', padding:'12px 16px', color:'#1E40AF', fontSize:'14px', fontWeight:600 }}>⏳ {statusMsg}</div>}
           {resultUrl && (
             <div style={{ marginTop:'24px', background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'16px', padding:'24px', textAlign:'center' as const }}>
               <div style={{ fontSize:'16px', fontWeight:800, color:'#166534', marginBottom:'4px' }}>✅ Your {selectedCountry.flag} {selectedCountry.name} passport photo is ready</div>
@@ -227,7 +187,7 @@ export default function PassportPhotoPage() {
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Make a Passport Photo</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Take a photo with your face centered against a plain background.','Upload the photo here.','Click "Create Passport Photo" — image is cropped to 600×600px at 300 DPI.','Download and print at 2×2 inches on photo paper.'].map((s,i) => (
+            {['Take a photo with your face centered against a plain, light background.','Upload the photo here.','Click "Create Passport Photo" — image is cropped to 600×600px at 300 DPI.','Download and print at 2×2 inches on photo paper.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
             ))}
           </ol>
@@ -237,7 +197,7 @@ export default function PassportPhotoPage() {
           {[
             { q:'Does this meet official passport requirements?', a:'The tool sizes your photo to the correct official dimensions for the country you select (24 countries supported). You position your face using the interactive editor with a head-placement guide. However, each country also has rules for background, head size, and expression — always verify against the official source before submitting.' },
             { q:'How do I position my face correctly?', a:'After uploading, an interactive editor appears with a guide oval. Drag your photo and use the zoom slider (or pinch on mobile) to line up your face within the oval, then click Create. You preview the result before downloading.' },
-            { q:'Can it replace my background?', a:'Yes. Turn on "Replace background" before creating your photo. It removes your existing background in your browser and replaces it with the color required for the selected country (white or light grey). Always check the result, as automatic removal works best with a clear subject.' },
+            { q:'Can it replace my background?', a:'No. This tool only crops and sizes your photo to the required dimensions — it does not remove or replace the background. Use a photo taken against a plain, light background that meets the selected country\'s rules.' },
             { q:'Can I use this for visa photos?', a:'Many visa photos follow the same dimensions as passport photos. Select the relevant country and check that country\'s specific visa requirements for any extra rules.' },
             { q:'Is there a file size limit?', a:'Images up to 20 MB are supported, and processing happens in your browser.' },
           ].map(faq => (

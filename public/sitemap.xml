@@ -236,6 +236,7 @@
   <url><loc>https://convertdox.com/disclaimer</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://convertdox.com/security</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://convertdox.com/dmca</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://convertdox.com/third-party-notices</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://convertdox.com/acceptable-use</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 
   <!-- Rotate PDF — 2026-05-29 -->

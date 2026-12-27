@@ -4,19 +4,19 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/copy-pdf-worker.js && next build",
+    "build": "node scripts/copy-pdf-worker.js && node scripts/copy-ort-runtime.js && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/split.mjs && playwright test",
-    "postinstall": "node scripts/copy-pdf-worker.js"
+    "test": "node --test tests/split.mjs tests/bg-remove.mjs && playwright test",
+    "postinstall": "node scripts/copy-pdf-worker.js && node scripts/copy-ort-runtime.js"
   },
   "dependencies": {
-    "@imgly/background-removal": "^1.7.0",
     "@vercel/analytics": "^2.0.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.16.0",
     "next": "16.5.3",
     "next-mdx-remote": "^6.0.0",
+    "onnxruntime-web": "1.31.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^3.11.174",
     "qrcode": "^1.5.4",

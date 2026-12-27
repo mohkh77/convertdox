@@ -316,6 +316,56 @@ export function isNearlyEmpty(stats: MaskStats): boolean {
   return stats.hasNaN || stats.foreground < NEARLY_EMPTY_FOREGROUND
 }
 
+export type RunProvider = 'webgpu' | 'wasm'
+
+export interface FallbackRun {
+  logits: Float32Array
+  provider: RunProvider
+  fellBack: boolean
+  stats: MaskStats
+}
+
+/**
+ * Runs the model on the chosen provider. On WebGPU, if creating the session or
+ * running it throws (shader error, lost device, GPU out of memory) or the mask is
+ * nearly empty, the WebGPU session is released and the photo is retried once on
+ * the CPU. Our own errors (download, offline, integrity) are not retried, because
+ * the CPU would fail the same way. If the CPU also fails, its error is thrown.
+ */
+export async function runWithCpuFallback(
+  provider: RunProvider,
+  runOn: (provider: RunProvider) => Promise<Float32Array>,
+  hooks: {
+    releaseGpu: () => Promise<void> | void
+    onRetry?: (reason: 'error' | 'empty', error?: unknown) => void
+  },
+): Promise<FallbackRun> {
+  if (provider === 'webgpu') {
+    let reason: 'error' | 'empty'
+    let gpuError: unknown
+    try {
+      const logits = await runOn('webgpu')
+      const stats = maskStats(logits)
+      if (!isNearlyEmpty(stats)) return { logits, provider: 'webgpu', fellBack: false, stats }
+      reason = 'empty'
+    } catch (error) {
+      if (error instanceof BgRemoveError) throw error
+      reason = 'error'
+      gpuError = error
+    }
+    hooks.onRetry?.(reason, gpuError)
+    try {
+      await hooks.releaseGpu()
+    } catch {
+      // A lost device may fail to release; the CPU retry does not depend on it.
+    }
+    const logits = await runOn('wasm')
+    return { logits, provider: 'wasm', fellBack: true, stats: maskStats(logits) }
+  }
+  const logits = await runOn('wasm')
+  return { logits, provider: 'wasm', fellBack: false, stats: maskStats(logits) }
+}
+
 // ---------------------------------------------------------------------------
 // Model download with progress, size and SHA-256 checks
 // ---------------------------------------------------------------------------

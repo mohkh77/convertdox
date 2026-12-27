@@ -6,7 +6,7 @@ export type WorkerRequest =
   | { type: 'check-cache' }
   | { type: 'remove'; bitmap: ImageBitmap; allowDownload: boolean; preferCpu: boolean }
 
-export type Phase = 'download' | 'prepare' | 'process' | 'retry-cpu'
+export type Phase = 'download' | 'prepare' | 'process' | 'retry-cpu' | 'retry-cpu-error'
 
 export type WorkerResponse =
   | { type: 'cache-status'; cached: boolean }

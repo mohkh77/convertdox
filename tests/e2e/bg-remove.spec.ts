@@ -210,3 +210,89 @@ test('third-party notices are public and linked from the footer', async ({ page 
     expect(res.status(), file).toBe(200)
   }
 })
+
+/** Counts full page loads of /bg-remove and client-side (RSC) fetches of it. */
+function watchBgRemoveLoads(page: Page) {
+  const seen = { documents: 0, clientSide: 0 }
+  page.on('request', r => {
+    const url = new URL(r.url())
+    if (url.pathname !== '/bg-remove') return
+    if (r.resourceType() === 'document') seen.documents++
+    else if (url.searchParams.has('_rsc') || r.headers()['rsc']) seen.clientSide++
+  })
+  return seen
+}
+/** crossOriginIsolated of the current document; null while a reload is replacing it. */
+const isolated = (page: Page) => page.evaluate(() => window.crossOriginIsolated).catch(() => null)
+
+test.describe('Background Remover cross-origin isolation', () => {
+  test.beforeEach(({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'Phones are covered by their own test below.')
+  })
+
+  test('arriving from /all-tools ends cross-origin isolated after exactly one reload', async ({ page }) => {
+    await installNetworkGuard(page)
+    await page.goto('/all-tools')
+    const loads = watchBgRemoveLoads(page)
+    await page.locator('a[href="/bg-remove"]').first().click()
+    await expect(page).toHaveURL(/\/bg-remove$/)
+    await expect.poll(() => isolated(page), { timeout: 20_000 }).toBe(true)
+    await page.waitForTimeout(2_000) // a reload loop would show up here
+    expect(loads.clientSide).toBeGreaterThan(0) // the link really was an in-site navigation
+    expect(loads.documents).toBe(1) // ...followed by one full reload
+    expect(await isolated(page)).toBe(true)
+    await expect(page.getByText('Drop your image here')).toBeVisible()
+  })
+
+  test('opening /bg-remove directly does not reload', async ({ page }) => {
+    await installNetworkGuard(page)
+    const loads = watchBgRemoveLoads(page)
+    await page.goto('/bg-remove')
+    await page.waitForTimeout(2_000)
+    expect(loads.documents).toBe(1)
+    expect(await isolated(page)).toBe(true)
+  })
+
+  test('if isolation is unavailable it reloads only once and still works with one thread', async ({ page }) => {
+    await installNetworkGuard(page)
+    // Strip the isolation headers, like a browser or proxy that doesn't honour them.
+    await page.context().route('**/bg-remove', async route => {
+      if (route.request().resourceType() !== 'document') return route.fallback()
+      const response = await route.fetch()
+      const headers = { ...response.headers() }
+      delete headers['cross-origin-opener-policy']
+      delete headers['cross-origin-embedder-policy']
+      await route.fulfill({ response, headers })
+    })
+    await page.goto('/all-tools')
+    const loads = watchBgRemoveLoads(page)
+    await page.locator('a[href="/bg-remove"]').first().click()
+    await expect(page).toHaveURL(/\/bg-remove$/)
+    await expect.poll(() => loads.documents, { timeout: 20_000 }).toBe(1)
+    await page.waitForTimeout(3_000)
+    expect(loads.documents).toBe(1) // no reload loop
+    expect(await isolated(page)).toBe(false)
+
+    await seedTinyModel(page)
+    await page.locator('input[type=file]').setInputFiles(await photo(page, 160, 120))
+    await page.getByRole('button', { name: /Remove Background/ }).click()
+    const result = page.getByTestId('bg-result')
+    await expect(result).toBeVisible({ timeout: 45_000 })
+    await expect(result).toHaveAttribute('data-threads', '1')
+  })
+})
+
+test.describe('Background Remover isolation on a phone', () => {
+  test.use({ userAgent: IPHONE_UA, viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true })
+
+  test('arriving from /all-tools on a phone does not reload', async ({ page }) => {
+    await installNetworkGuard(page)
+    await page.goto('/all-tools')
+    const loads = watchBgRemoveLoads(page)
+    await page.evaluate(() => (document.querySelector('a[href="/bg-remove"]') as HTMLAnchorElement).click())
+    await expect(page).toHaveURL(/\/bg-remove$/)
+    await expect(page.getByTestId('bg-phone-message')).toBeVisible()
+    await page.waitForTimeout(2_000)
+    expect(loads.documents).toBe(0)
+  })
+})

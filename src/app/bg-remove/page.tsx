@@ -15,11 +15,30 @@ function detectPhoneOrTablet(): boolean {
   return isPhoneOrTablet({ userAgent: nav.userAgent, maxTouchPoints: nav.maxTouchPoints, uaDataMobile: nav.userAgentData?.mobile, touchOnly })
 }
 
+// In-site links open this page without a full load, so the COOP/COEP headers that make
+// it cross-origin isolated (needed for multi-threaded CPU processing) never apply.
+// Reload once, before a photo is chosen. The flag is set before reloading, so a browser
+// that still isn't isolated afterwards is not reloaded again in this tab, and is cleared
+// once isolation works so the next in-site visit can reload too.
+const ISOLATION_RELOAD_KEY = 'convertdox:bg-remove:isolation-reload:v1'
+function reloadOnceForIsolation(): void {
+  if (detectPhoneOrTablet()) return // phones never use the model
+  try {
+    if (window.crossOriginIsolated) { sessionStorage.removeItem(ISOLATION_RELOAD_KEY); return }
+    if (sessionStorage.getItem(ISOLATION_RELOAD_KEY)) return
+    sessionStorage.setItem(ISOLATION_RELOAD_KEY, '1')
+  } catch {
+    return // no storage to guard against a reload loop: keep working with one thread
+  }
+  location.reload()
+}
+
 const PHASE_LABEL: Record<Progress['phase'], string> = {
   download: 'Downloading the AI model…',
   prepare: 'Preparing the AI model…',
   process: 'Removing background…',
   'retry-cpu': 'Your graphics card returned an empty result. Trying again on the processor…',
+  'retry-cpu-error': 'Your graphics card ran into a problem. Trying again on the processor…',
 }
 
 export default function BgRemovePage() {
@@ -35,6 +54,7 @@ export default function BgRemovePage() {
   const isPhone = useSyncExternalStore(noopSubscribe, detectPhoneOrTablet, () => false)
   const processing = stage === 'checking' || stage === 'working'
 
+  useEffect(() => { reloadOnceForIsolation() }, [])
   useEffect(() => () => clientRef.current?.dispose(), [])
 
   const client = () => (clientRef.current ??= new BgRemoverClient())
@@ -114,7 +134,7 @@ export default function BgRemovePage() {
           <div style={{ width:'56px', height:'56px', background:'rgba(232,93,4,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>✂️</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Background Remover</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Remove image backgrounds instantly — runs in your browser, your photo never leaves your device</p>
+            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Remove image backgrounds in your browser — your photo never leaves your device. The first run downloads and prepares the AI model; after that, each photo takes a few seconds.</p>
           </div>
         </div>
       </div>
@@ -213,7 +233,7 @@ export default function BgRemovePage() {
               backgroundSize:'20px 20px', backgroundPosition:'0 0,0 10px,10px -10px,-10px 0px'
             }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- local blob URL */}
-              <img src={resultUrl} alt="Background removed" data-testid="bg-result" data-width={result?.width} data-height={result?.height} data-provider={result?.provider} data-timings={result ? JSON.stringify(result.timings) : undefined} style={{ maxWidth:'100%', maxHeight:'420px', borderRadius:'8px' }} />
+              <img src={resultUrl} alt="Background removed" data-testid="bg-result" data-width={result?.width} data-height={result?.height} data-provider={result?.provider} data-threads={result?.threads} data-timings={result ? JSON.stringify(result.timings) : undefined} style={{ maxWidth:'100%', maxHeight:'420px', borderRadius:'8px' }} />
             </div>
             {result && <div style={{ fontSize:'12.5px', color:'#94a3b8', textAlign:'center' as const, marginTop:'10px' }}>{result.width} × {result.height} px · processed on your device ({result.provider === 'webgpu' ? 'graphics card' : 'processor'})</div>}
             <div style={{ display:'flex', gap:'12px', justifyContent:'center', marginTop:'20px', flexWrap:'wrap' as const }}>

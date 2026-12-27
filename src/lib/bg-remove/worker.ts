@@ -23,8 +23,8 @@ import {
   downloadVerified,
   isNearlyEmpty,
   logitsToAlpha,
-  maskStats,
   rgbaToTensor,
+  runWithCpuFallback,
   type AdapterLike,
 } from './core'
 import type { WorkerRequest, WorkerResponse, Provider } from './protocol'
@@ -243,41 +243,29 @@ async function removeBackground(request: Extract<WorkerRequest, { type: 'remove'
     const ortReady = loadOrt()
     ortReady.catch(() => undefined)
     const useGpu = !preferCpu && (await webGpuUsable())
-    let provider: Provider = useGpu ? 'webgpu' : 'wasm'
-    let fellBack = false
-    let session: Ort.InferenceSession
-    try {
-      session = await getSession(provider, allowDownload)
-    } catch (error) {
-      if (provider !== 'webgpu' || error instanceof BgRemoveError) throw error
-      // WebGPU session creation failed: use the CPU instead.
-      provider = 'wasm'
-      fellBack = true
-      session = await getSession(provider, allowDownload)
-    }
+    let input: Float32Array | null = null
+    let ort: OrtModule | null = null
 
-    const ort = await ortReady
-    const input = modelInput(bitmap)
-    post({ type: 'progress', phase: 'process', loaded: 0, total: 0 })
-    let started = performance.now()
-    let logits = await infer(session, ort, input)
-    post({ type: 'timing', name: `inference-${provider}`, ms: performance.now() - started })
-    let stats = maskStats(logits)
-
-    if (provider === 'webgpu' && isNearlyEmpty(stats)) {
-      // Known WebGPU failure mode: a nearly blank mask without an error. Retry once on CPU.
-      post({ type: 'progress', phase: 'retry-cpu', loaded: 0, total: 0 })
-      void releaseSession('webgpu')
-      provider = 'wasm'
-      fellBack = true
-      session = await getSession(provider, allowDownload)
-      started = performance.now()
-      logits = await infer(session, ort, input)
+    const runOn = async (provider: Provider) => {
+      const session = await getSession(provider, allowDownload)
+      ort ??= await ortReady
+      input ??= modelInput(bitmap)
+      post({ type: 'progress', phase: 'process', loaded: 0, total: 0 })
+      const started = performance.now()
+      const logits = await infer(session, ort, input)
       post({ type: 'timing', name: `inference-${provider}`, ms: performance.now() - started })
-      stats = maskStats(logits)
+      return logits
     }
 
-    started = performance.now()
+    const { logits, provider, fellBack, stats } = await runWithCpuFallback(useGpu ? 'webgpu' : 'wasm', runOn, {
+      releaseGpu: () => releaseSession('webgpu'),
+      onRetry: (reason, error) => {
+        if (error) console.warn('[bg-remove] WebGPU failed, retrying on the CPU:', error)
+        post({ type: 'progress', phase: reason === 'empty' ? 'retry-cpu' : 'retry-cpu-error', loaded: 0, total: 0 })
+      },
+    })
+
+    const started = performance.now()
     const blob = await compose(bitmap, logitsToAlpha(logits))
     post({ type: 'timing', name: 'compose', ms: performance.now() - started })
     post({
@@ -288,7 +276,7 @@ async function removeBackground(request: Extract<WorkerRequest, { type: 'remove'
       provider,
       fellBack,
       emptyResult: isNearlyEmpty(stats),
-      threads: provider === 'wasm' ? ort.env.wasm.numThreads ?? 1 : 0,
+      threads: provider === 'wasm' ? (await ortReady).env.wasm.numThreads ?? 1 : 0,
     })
   } catch (error) {
     if (error instanceof BgRemoveError && error.code === 'cancelled') return

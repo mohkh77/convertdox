@@ -23,6 +23,7 @@ import {
   maskStats,
   readImageHeader,
   rgbaToTensor,
+  runWithCpuFallback,
 } from '../src/lib/bg-remove/core.ts'
 
 const UA = {
@@ -217,4 +218,76 @@ test('errors map to clear user messages', () => {
   assert.equal(classifyError(new DOMException('The source image could not be decoded.', 'InvalidStateError')), 'unsupported-image')
   assert.equal(classifyError(new DOMException('aborted', 'AbortError')), 'cancelled')
   assert.equal(classifyError(new Error('something odd')), 'failed')
+})
+
+// WebGPU -> CPU fallback (used by src/lib/bg-remove/worker.ts). The worker passes a runOn()
+// that creates the session and calls session.run() for the given provider.
+const SIZE = 512 * 512
+const goodMask = () => { const m = new Float32Array(SIZE).fill(-8); m.fill(8, 0, SIZE / 4); return m }
+function fakeProviders(behaviour) {
+  const calls = []
+  const released = []
+  return {
+    calls, released,
+    runOn: async provider => {
+      calls.push(provider)
+      const b = behaviour[provider]
+      if (b instanceof Error) throw b
+      return b()
+    },
+    hooks: { releaseGpu: () => { released.push('webgpu') }, onRetry: (reason, error) => calls.push(`retry:${reason}${error ? ':' + error.message : ''}`) },
+  }
+}
+
+test('WebGPU run throws (shader error, lost device, out of memory): release it and retry once on CPU', async () => {
+  for (const message of ['WebGPU validation error: shader compilation failed', 'GPUDevice was lost', 'Out of memory allocating GPU buffer']) {
+    const f = fakeProviders({ webgpu: new Error(message), wasm: goodMask })
+    const run = await runWithCpuFallback('webgpu', f.runOn, f.hooks)
+    assert.equal(run.provider, 'wasm')
+    assert.equal(run.fellBack, true, 'the page stores this so the browser uses CPU next time')
+    assert.equal(isNearlyEmpty(run.stats), false)
+    assert.deepEqual(f.calls, ['webgpu', `retry:error:${message}`, 'wasm'])
+    assert.deepEqual(f.released, ['webgpu'])
+  }
+})
+
+test('WebGPU and CPU both fail: the CPU error is shown as the normal error', async () => {
+  const f = fakeProviders({ webgpu: new Error('GPUDevice was lost'), wasm: new RangeError('Array buffer allocation failed') })
+  await assert.rejects(runWithCpuFallback('webgpu', f.runOn, f.hooks), error => {
+    assert.equal(classifyError(error), 'low-memory')
+    return true
+  })
+  assert.deepEqual(f.calls, ['webgpu', 'retry:error:GPUDevice was lost', 'wasm'], 'only one CPU retry')
+  const g = fakeProviders({ webgpu: new Error('shader error'), wasm: new Error('wasm abort') })
+  await assert.rejects(runWithCpuFallback('webgpu', g.runOn, g.hooks), /wasm abort/)
+})
+
+test('a nearly empty WebGPU mask is retried once on CPU; good WebGPU results are kept', async () => {
+  const empty = fakeProviders({ webgpu: () => new Float32Array(SIZE).fill(-2), wasm: goodMask })
+  const run = await runWithCpuFallback('webgpu', empty.runOn, empty.hooks)
+  assert.equal(run.provider, 'wasm')
+  assert.equal(run.fellBack, true)
+  assert.deepEqual(empty.calls, ['webgpu', 'retry:empty', 'wasm'])
+
+  const ok = fakeProviders({ webgpu: goodMask, wasm: new Error('must not run') })
+  const kept = await runWithCpuFallback('webgpu', ok.runOn, ok.hooks)
+  assert.equal(kept.provider, 'webgpu')
+  assert.equal(kept.fellBack, false)
+  assert.deepEqual(ok.released, [])
+})
+
+test('download and offline errors are not retried on CPU, and CPU-only runs are not retried', async () => {
+  const f = fakeProviders({ webgpu: new BgRemoveError('offline'), wasm: goodMask })
+  await assert.rejects(runWithCpuFallback('webgpu', f.runOn, f.hooks), e => e.code === 'offline')
+  assert.deepEqual(f.calls, ['webgpu'])
+
+  const cpu = fakeProviders({ webgpu: goodMask, wasm: new Error('wasm abort') })
+  await assert.rejects(runWithCpuFallback('wasm', cpu.runOn, cpu.hooks), /wasm abort/)
+  assert.deepEqual(cpu.calls, ['wasm'])
+})
+
+test('a WebGPU session that cannot be released does not stop the CPU retry', async () => {
+  const f = fakeProviders({ webgpu: new Error('GPUDevice was lost'), wasm: goodMask })
+  const run = await runWithCpuFallback('webgpu', f.runOn, { releaseGpu: async () => { throw new Error('already destroyed') } })
+  assert.equal(run.provider, 'wasm')
 })

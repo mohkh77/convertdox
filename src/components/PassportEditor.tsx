@@ -13,7 +13,7 @@ type PassportEditorProps = {
   /** Show ICAO head-position guides */
   showGuides?: boolean
   /** Called with the cropped JPEG blob when the user clicks the export button.
-   *  The parent decides what to do next (background replacement, download, etc.) */
+   *  The parent decides what to do next (preview, download, etc.) */
   onCropped: (blob: Blob) => void
   /** Optional label for the export button */
   exportLabel?: string

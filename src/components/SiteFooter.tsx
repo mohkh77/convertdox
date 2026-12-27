@@ -34,6 +34,7 @@ export default function SiteFooter() {
         { label: 'DMCA',             href: '/dmca' },
         { label: 'Acceptable Use',   href: '/acceptable-use' },
         { label: 'Disclaimer',       href: '/disclaimer' },
+        { label: 'Third-Party Notices', href: '/third-party-notices' },
       ],
     },
   ]

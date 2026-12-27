@@ -24,6 +24,9 @@
 # production
 /build
 
+# ONNX Runtime files copied from node_modules by scripts/copy-ort-runtime.js
+/public/ort/
+
 # misc
 .DS_Store
 *.pem

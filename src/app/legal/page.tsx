@@ -15,6 +15,7 @@ const LINKS = [
   { href: '/dmca',              icon: '©',  title: 'Copyright & DMCA',            desc: 'Copyright policy and how to submit takedown notices.' },
   { href: '/acceptable-use',    icon: '⚖️', title: 'Acceptable Use Policy',       desc: 'Permitted and prohibited uses of our tools.' },
   { href: '/disclaimer',        icon: '⚠️', title: 'Disclaimer',                  desc: 'Important disclaimers, including AI-generated content.' },
+  { href: '/third-party-notices', icon: '📜', title: 'Third-Party Notices',       desc: 'Licences for the open-source software and AI models we use.' },
 ]
 
 export default function LegalHub() {

@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // Third-party minified files served from public/
     "public/pdf.worker.min.mjs",
     "public/pdf.worker.min.js",
+    "public/ort/**",
   ]),
 ]);
 

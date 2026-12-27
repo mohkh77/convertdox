@@ -9,8 +9,8 @@ const crossOriginIsolation = [
 ];
 
 const nextConfig: NextConfig = {
-  // pdfjs-dist requires Node.js `canvas` package for server-side use.
-  // We only use it in the browser, so exclude it from the server bundle.
+  // pdfjs-dist is only used in the browser (see src/lib/pdf-config.ts); keep it, and its
+  // optional Node.js canvas package, out of the server bundle.
   serverExternalPackages: ['pdfjs-dist'],
   images: {
     remotePatterns: [
@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
           { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
+      },
+      {
+        // Versioned pdf.js worker and data files (public/pdfjs/<version>/) never change.
+        source: '/pdfjs/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },

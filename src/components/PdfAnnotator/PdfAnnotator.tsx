@@ -1,7 +1,7 @@
 'use client'
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { getPdfJs } from '@/lib/pdf-config'
-import type { PDFDocumentProxy } from '@/lib/pdf-config'
+import { isRenderCancelled, openPdf, pdfErrorMessage } from '@/lib/pdf-config'
+import type { PageViewport, PDFDocumentProxy, RenderTask } from '@/lib/pdf-config'
 
 // A stroke is a list of points in PDF-space (origin bottom-left, in PDF points).
 type Point = { x: number; y: number }
@@ -17,6 +17,28 @@ type PageTexts = { [pageNumber: number]: TextItem[] }
 const SHAPE_TOOLS: ToolKind[] = ['rect', 'ellipse', 'line', 'check', 'cross']
 
 const RENDER_SCALE = 1.5 // display scale for the page canvas
+
+// pdf.js viewports convert between canvas pixels (origin top-left) and PDF user space
+// (origin bottom-left), taking the page's /Rotate and its box origin into account.
+const toScreen = (vp: PageViewport, p: Point): Point => {
+  const [x, y] = vp.convertToViewportPoint(p.x, p.y)
+  return { x, y }
+}
+const toPdf = (vp: PageViewport, p: Point): Point => {
+  const [x, y] = vp.convertToPdfPoint(p.x, p.y)
+  return { x, y }
+}
+
+// The two strokes of a check or cross mark between two corners, in screen coordinates.
+function markLines(kind: 'check' | 'cross', a: Point, b: Point): [Point, Point][] {
+  const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y)
+  const w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y)
+  if (kind === 'check') {
+    const mid = { x: x + w * 0.4, y: y + h * 0.9 }
+    return [[{ x: x + w * 0.1, y: y + h * 0.55 }, mid], [mid, { x: x + w * 0.9, y: y + h * 0.1 }]]
+  }
+  return [[{ x, y }, { x: x + w, y: y + h }], [{ x: x + w, y }, { x, y: y + h }]]
+}
 
 export default function PdfAnnotator() {
   const [file, setFile] = useState<File | null>(null)
@@ -79,7 +101,7 @@ export default function PdfAnnotator() {
     syncUndoRedoFlags()
   }
   const [textSize, setTextSize] = useState(16)
-  const [vpState, setVpState] = useState<{ width: number; height: number; pdfWidth: number; pdfHeight: number } | null>(null)
+  const [vpState, setVpState] = useState<{ width: number; height: number } | null>(null)
   const [pendingTextPos, setPendingTextPos] = useState<Point | null>(null)
   const [draftText, setDraftText] = useState('')
   const [cursorOn, setCursorOn] = useState(true)
@@ -99,8 +121,8 @@ export default function PdfAnnotator() {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const pageCanvasRef = useRef<HTMLCanvasElement>(null)   // rendered PDF page
   const overlayRef = useRef<HTMLCanvasElement>(null)       // drawing overlay
-  // Current page viewport info needed to map screen <-> PDF coordinates
-  const viewportRef = useRef<{ width: number; height: number; pdfWidth: number; pdfHeight: number } | null>(null)
+  // Viewport of the page on screen, to map screen <-> PDF coordinates
+  const viewportRef = useRef<PageViewport | null>(null)
   const drawingRef = useRef<{ active: boolean; pts: Point[] }>({ active: false, pts: [] })
   const shapeRef = useRef<{ active: boolean; start: Point | null; end: Point | null }>({ active: false, start: null, end: null })
 
@@ -109,10 +131,8 @@ export default function PdfAnnotator() {
     if (f.type !== 'application/pdf') { setError('Please select a PDF file'); return }
     setError(''); setBusy(true)
     try {
-      const pdfjs = await getPdfJs()
-      const buf = await f.arrayBuffer()
-      // isEvalSupported: false — mitigates CVE-2024-4367 (crafted PDF fonts running JS) on pdfjs-dist 3.x
-      const doc = await pdfjs.getDocument({ data: buf, isEvalSupported: false }).promise
+      // pdf.js takes ownership of this buffer; exporting reads the file again.
+      const doc = await (await openPdf(await f.arrayBuffer())).promise
       setFile(f)
       setPdf(doc)
       setPageCount(doc.numPages)
@@ -124,18 +144,20 @@ export default function PdfAnnotator() {
       resetHistory()
       setPendingTextPos(null)
       setDraftText('')
-    } catch {
-      setError('Could not open this PDF.')
+    } catch (err) {
+      setError(pdfErrorMessage(err))
     } finally {
       setBusy(false)
     }
   }, [])
 
+  // Free the previous document's worker and memory when it is replaced or closed.
+  useEffect(() => () => { void pdf?.loadingTask.destroy() }, [pdf])
+
   // Draw one shape onto a ctx using SCREEN coordinates
   const drawShapeScreen = (ctx: CanvasRenderingContext2D, sh: Shape) => {
     const vp = viewportRef.current!
-    const toS = (p: Point) => ({ x: p.x * (vp.width / vp.pdfWidth), y: (vp.pdfHeight - p.y) * (vp.height / vp.pdfHeight) })
-    const a = toS(sh.start), b = toS(sh.end)
+    const a = toScreen(vp, sh.start), b = toScreen(vp, sh.end)
     ctx.strokeStyle = sh.color
     ctx.lineWidth = sh.width
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'
@@ -148,13 +170,8 @@ export default function PdfAnnotator() {
       ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2)
     } else if (sh.kind === 'line') {
       ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y)
-    } else if (sh.kind === 'check') {
-      ctx.moveTo(x + w * 0.1, y + h * 0.55)
-      ctx.lineTo(x + w * 0.4, y + h * 0.9)
-      ctx.lineTo(x + w * 0.9, y + h * 0.1)
-    } else if (sh.kind === 'cross') {
-      ctx.moveTo(x, y); ctx.lineTo(x + w, y + h)
-      ctx.moveTo(x + w, y); ctx.lineTo(x, y + h)
+    } else {
+      for (const [p, q] of markLines(sh.kind, a, b)) { ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y) }
     }
     ctx.stroke()
   }
@@ -174,9 +191,8 @@ export default function PdfAnnotator() {
       ctx.lineCap = 'round'; ctx.lineJoin = 'round'
       ctx.beginPath()
       st.points.forEach((p, i) => {
-        const sx = p.x * (vp.width / vp.pdfWidth)
-        const sy = (vp.pdfHeight - p.y) * (vp.height / vp.pdfHeight)
-        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy)
+        const sp = toScreen(vp, p)
+        if (i === 0) ctx.moveTo(sp.x, sp.y); else ctx.lineTo(sp.x, sp.y)
       })
       ctx.stroke()
     }
@@ -186,21 +202,19 @@ export default function PdfAnnotator() {
     // Draw committed text items directly on the canvas
     const pageTexts = texts[pageNum] || []
     for (const t of pageTexts) {
-      const sx = t.pos.x * (vp.width / vp.pdfWidth)
-      const sy = (vp.pdfHeight - t.pos.y) * (vp.height / vp.pdfHeight)
+      const sp = toScreen(vp, t.pos)
       ctx.fillStyle = t.color
-      ctx.font = `${t.size * (vp.height / vp.pdfHeight)}px Helvetica, Arial, sans-serif`
+      ctx.font = `${t.size * vp.scale}px Helvetica, Arial, sans-serif`
       ctx.textBaseline = 'top'
       t.text.split('\n').forEach((line, i) => {
-        ctx.fillText(line, sx, sy + i * t.size * 1.2 * (vp.height / vp.pdfHeight))
+        ctx.fillText(line, sp.x, sp.y + i * t.size * 1.2 * vp.scale)
       })
     }
     // Draw in-progress draft text + blinking cursor
     if (pendingTextPos) {
-      const mx = pendingTextPos.x * (vp.width / vp.pdfWidth)
-      const my = (vp.pdfHeight - pendingTextPos.y) * (vp.height / vp.pdfHeight)
-      const scl = vp.width / vp.pdfWidth
-      const lineH = textSize * 1.2 * (vp.height / vp.pdfHeight)
+      const { x: mx, y: my } = toScreen(vp, pendingTextPos)
+      const scl = vp.scale
+      const lineH = textSize * 1.2 * scl
       ctx.fillStyle = penColor
       ctx.font = `${textSize * scl}px Helvetica, Arial, sans-serif`
       ctx.textBaseline = 'top'
@@ -216,32 +230,42 @@ export default function PdfAnnotator() {
     }
   }, [strokes, shapes, texts, pageNum, pendingTextPos, draftText, cursorOn])
 
-  // Render the current page to the page canvas + size the overlay to match
+  // The page render below must not restart on every stroke, so it reaches the latest
+  // redrawOverlay through a ref instead of depending on it.
+  const redrawRef = useRef(redrawOverlay)
+  useEffect(() => { redrawRef.current = redrawOverlay }, [redrawOverlay])
+
+  // Render the current page to the page canvas + size the overlay to match.
+  // Changing page (or document) cancels the render in progress first: pdf.js refuses to
+  // start a second render into a canvas that is still being drawn.
   useEffect(() => {
     if (!pdf) return
     let cancelled = false
+    let task: RenderTask | null = null
     async function renderPage() {
-      const page = await pdf!.getPage(pageNum)
-      const viewport = page.getViewport({ scale: RENDER_SCALE })
-      const unscaled = page.getViewport({ scale: 1 })
-      const canvas = pageCanvasRef.current
-      const overlay = overlayRef.current
-      if (!canvas || !overlay || cancelled) return
-      const ctx = canvas.getContext('2d')!
-      canvas.width = viewport.width
-      canvas.height = viewport.height
-      overlay.width = viewport.width
-      overlay.height = viewport.height
-      await page.render({ canvasContext: ctx, viewport }).promise
-      if (cancelled) return
-      const vpInfo = { width: viewport.width, height: viewport.height, pdfWidth: unscaled.width, pdfHeight: unscaled.height }
-      viewportRef.current = vpInfo
-      setVpState(vpInfo)
-      redrawOverlay()
+      try {
+        const page = await pdf!.getPage(pageNum)
+        const canvas = pageCanvasRef.current
+        const overlay = overlayRef.current
+        if (!canvas || !overlay || cancelled) return
+        const viewport = page.getViewport({ scale: RENDER_SCALE })
+        canvas.width = viewport.width
+        canvas.height = viewport.height
+        overlay.width = viewport.width
+        overlay.height = viewport.height
+        viewportRef.current = viewport
+        setVpState({ width: viewport.width, height: viewport.height })
+        redrawRef.current()
+        task = page.render({ canvas, viewport })
+        await task.promise
+      } catch (err) {
+        if (cancelled || isRenderCancelled(err)) return
+        setError(`Could not show page ${pageNum} of this PDF.`)
+      }
     }
     renderPage()
-    return () => { cancelled = true }
-  }, [pdf, pageNum, redrawOverlay])
+    return () => { cancelled = true; task?.cancel() }
+  }, [pdf, pageNum])
 
   useEffect(() => { redrawOverlay() }, [strokes, shapes, texts, pageNum, pendingTextPos, draftText, cursorOn, redrawOverlay])
 
@@ -266,10 +290,7 @@ export default function PdfAnnotator() {
   }, [pendingTextPos])
 
   // Convert a screen point (canvas px, origin top-left) to PDF point (origin bottom-left)
-  const toPdfPoint = (sx: number, sy: number): Point => {
-    const vp = viewportRef.current!
-    return { x: sx * (vp.pdfWidth / vp.width), y: vp.pdfHeight - sy * (vp.pdfHeight / vp.height) }
-  }
+  const toPdfPoint = (sx: number, sy: number): Point => toPdf(viewportRef.current!, { x: sx, y: sy })
 
   // Pointer handlers for freehand drawing
   const getLocalXY = (e: React.PointerEvent) => {
@@ -344,9 +365,8 @@ export default function PdfAnnotator() {
     ctx.strokeStyle = activeColor; ctx.lineWidth = activeWidth; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
     ctx.beginPath()
     drawingRef.current.pts.forEach((p, i) => {
-      const sx = p.x * (vp.width / vp.pdfWidth)
-      const sy = (vp.pdfHeight - p.y) * (vp.height / vp.pdfHeight)
-      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy)
+      const sp = toScreen(vp, p)
+      if (i === 0) ctx.moveTo(sp.x, sp.y); else ctx.lineTo(sp.x, sp.y)
     })
     ctx.stroke()
     ctx.globalAlpha = 1
@@ -390,10 +410,10 @@ export default function PdfAnnotator() {
 
   // Export: burn strokes onto the PDF with pdf-lib (in the browser)
   const exportPdf = async () => {
-    if (!file) return
+    if (!file || !pdf) return
     setBusy(true); setError('')
     try {
-      const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib')
+      const { PDFDocument, rgb, StandardFonts, degrees } = await import('pdf-lib')
       const bytes = await file.arrayBuffer()
       const doc = await PDFDocument.load(bytes)
       const helv = await doc.embedFont(StandardFonts.Helvetica)
@@ -426,10 +446,17 @@ export default function PdfAnnotator() {
       const lineSeg = (page: PdfPage, a: Point, b: Point, c: { r: number; g: number; b: number }, w: number) => {
         page.drawLine({ start: { x: a.x, y: a.y }, end: { x: b.x, y: b.y }, thickness: w, color: rgb(c.r, c.g, c.b) })
       }
-      Object.entries(shapes).forEach(([pgStr, pageShapes]) => {
+      // Unscaled pdf.js viewport per page: marks and text are laid out the way they look on
+      // screen, then mapped back to PDF space, so they also match on rotated pages.
+      const viewports = new Map<number, PageViewport>()
+      const viewportFor = async (n: number) => {
+        if (!viewports.has(n)) viewports.set(n, (await pdf.getPage(n)).getViewport({ scale: 1 }))
+        return viewports.get(n)!
+      }
+      for (const [pgStr, pageShapes] of Object.entries(shapes)) {
         const idx = parseInt(pgStr, 10) - 1
         const page = pages[idx]
-        if (!page) return
+        if (!page) continue
         for (const sh of pageShapes) {
           const c = hexToRgb(sh.color)
           const x = Math.min(sh.start.x, sh.end.x), y = Math.min(sh.start.y, sh.end.y)
@@ -440,33 +467,37 @@ export default function PdfAnnotator() {
             page.drawEllipse({ x: x + w / 2, y: y + h / 2, xScale: w / 2, yScale: h / 2, borderColor: rgb(c.r, c.g, c.b), borderWidth: sh.width, opacity: 0 })
           } else if (sh.kind === 'line') {
             lineSeg(page, sh.start, sh.end, c, sh.width)
-          } else if (sh.kind === 'check') {
-            lineSeg(page, { x: x + w * 0.1, y: y + h * 0.45 }, { x: x + w * 0.4, y: y + h * 0.1 }, c, sh.width)
-            lineSeg(page, { x: x + w * 0.4, y: y + h * 0.1 }, { x: x + w * 0.9, y: y + h * 0.9 }, c, sh.width)
-          } else if (sh.kind === 'cross') {
-            lineSeg(page, { x, y: y + h }, { x: x + w, y }, c, sh.width)
-            lineSeg(page, { x, y }, { x: x + w, y: y + h }, c, sh.width)
+          } else {
+            const vp = await viewportFor(idx + 1)
+            for (const [p, q] of markLines(sh.kind, toScreen(vp, sh.start), toScreen(vp, sh.end))) {
+              lineSeg(page, toPdf(vp, p), toPdf(vp, q), c, sh.width)
+            }
           }
         }
-      })
-      // Text items
-      Object.entries(texts).forEach(([pgStr, pageTexts]) => {
+      }
+      // Text items: pos is the top-left corner on screen; pdf-lib draws from the baseline, one
+      // font size further down the screen, turned with the page so the text reads upright.
+      for (const [pgStr, pageTexts] of Object.entries(texts)) {
         const idx = parseInt(pgStr, 10) - 1
         const page = pages[idx]
-        if (!page) return
+        if (!page) continue
+        const vp = await viewportFor(idx + 1)
         for (const t of pageTexts) {
           if (!t.text.trim()) continue
           const c = hexToRgb(t.color)
+          const top = toScreen(vp, t.pos)
+          const origin = toPdf(vp, { x: top.x, y: top.y + t.size })
           page.drawText(t.text, {
-            x: t.pos.x,
-            y: t.pos.y - t.size,
+            x: origin.x,
+            y: origin.y,
             size: t.size,
             font: helv,
             color: rgb(c.r, c.g, c.b),
             lineHeight: t.size * 1.2,
+            rotate: degrees(vp.rotation),
           })
         }
-      })
+      }
 
       const out = await doc.save()
       const blob = new Blob([out.buffer as ArrayBuffer], { type: 'application/pdf' })
@@ -550,7 +581,7 @@ export default function PdfAnnotator() {
             <button onClick={() => setPageNum(n => Math.min(pageCount, n + 1))} disabled={pageNum >= pageCount} style={btn()}>Next ▶</button>
             <div style={{ flex: 1 }} />
             <button onClick={exportPdf} disabled={busy} style={{ ...btn(), background: busy ? '#cbd5e1' : '#E85D04', color: 'white', borderColor: 'transparent' }}>{busy ? '⏳' : '⬇️ Download annotated PDF'}</button>
-            <button onClick={() => { setFile(null); setPdf(null); setStrokes({}); setShapes({}); setTexts({}) }} style={{ ...btn(), color: '#DC2626' }}>✕ Close</button>
+            <button onClick={() => { setFile(null); setPdf(null); setStrokes({}); setShapes({}); setTexts({}); setError('') }} style={{ ...btn(), color: '#DC2626' }}>✕ Close</button>
           </div>
 
           {/* Hidden key-catcher: captures typing for in-place canvas text */}

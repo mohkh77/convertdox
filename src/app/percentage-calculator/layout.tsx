@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Percentage Calculator | ConvertDox', description: 'Calculate percentages instantly — 5 types of calculations.' },
+  twitter: { card: 'summary_large_image', title: 'Free Percentage Calculator | ConvertDox', description: 'Calculate percentages instantly — 5 types of calculations.' },
   alternates: { canonical: 'https://convertdox.com/percentage-calculator' },
 }
 export default function PercentageCalculatorLayout({ children }: { children: React.ReactNode }) {

@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description: 'Free online text tools: word counter, character counter, text case converter, lorem ipsum generator, markdown editor, reverse text, remove duplicates, sort lines, find & replace, and more.',
   alternates: { canonical: 'https://convertdox.com/tools/text' },
   openGraph: {
+    type: 'website',
     title: 'Text Tools | ConvertDox',
     description: 'Free online text tools — 15+ tools for writers, developers, and creators.',
     url: 'https://convertdox.com/tools/text',

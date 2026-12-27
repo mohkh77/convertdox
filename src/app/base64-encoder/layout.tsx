@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Base64 Encoder/Decoder | ConvertDox', description: 'Encode and decode Base64 strings instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Base64 Encoder/Decoder | ConvertDox', description: 'Encode and decode Base64 strings instantly.' },
   alternates: { canonical: 'https://convertdox.com/base64-encoder' },
 }
 export default function Base64EncoderLayout({ children }: { children: React.ReactNode }) {

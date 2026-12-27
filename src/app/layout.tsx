@@ -5,13 +5,16 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import SiteFooter from '@/components/SiteFooter'
 import { TOOL_COUNT_LABEL } from '@/lib/tools'
-import { SITE_FILE_HANDLING, SITE_FILE_HANDLING_SHORT } from '@/lib/file-handling'
+import { SITE_FILE_HANDLING } from '@/lib/file-handling'
 
 // Self-hosted by next/font: the files are downloaded at build time and served from our own domain,
 // so visitors' browsers never contact Google. Use them through the CSS variables, e.g.
 // fontFamily: "var(--font-grotesk),system-ui,sans-serif".
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' })
 const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap' })
+
+const previewImage = 'https://convertdox.com/og-image-v2.png'
+const previewAlt = 'ConvertDox — 180+ free file tools. PDF, images, documents, AI and calculators. No ads, no cookies, no sign-up.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://convertdox.com'),
@@ -41,13 +44,9 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     title: `ConvertDox — ${TOOL_COUNT_LABEL} Free Online Tools`,
     description: 'Every online tool you need in one place. Free, fast, and private.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'ConvertDox — Free Online Tools' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `ConvertDox — ${TOOL_COUNT_LABEL} Free Online Tools`,
-    description: `${TOOL_COUNT_LABEL} free online tools. No signup. ${SITE_FILE_HANDLING_SHORT}. 100% free forever.`,
-    images: ['/og-image.png'],
     creator: '@convertdox',
   },
   robots: {
@@ -71,6 +70,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Route metadata replaces nested openGraph and twitter objects. Keep the shared image on every route. */}
+        <meta property="og:image" content={previewImage} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={previewAlt} />
+        <meta name="twitter:image" content={previewImage} />
+        <meta name="twitter:image:alt" content={previewAlt} />
       </head>
       <body style={{ margin: 0, padding: 0, fontFamily: "var(--font-jakarta), system-ui, sans-serif" }}>
         {children}

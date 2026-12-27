@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free HEX RGB Converter | ConvertDox', description: 'Convert between HEX, RGB and HSL colour codes instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free HEX RGB Converter | ConvertDox', description: 'Convert between HEX, RGB and HSL colour codes instantly.' },
   alternates: { canonical: 'https://convertdox.com/hex-rgb-converter' },
 }
 export default function HexRgbConverterLayout({ children }: { children: React.ReactNode }) {

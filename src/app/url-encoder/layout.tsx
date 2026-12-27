@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free URL Encoder/Decoder | ConvertDox', description: 'Encode and decode URL strings instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free URL Encoder/Decoder | ConvertDox', description: 'Encode and decode URL strings instantly.' },
   alternates: { canonical: 'https://convertdox.com/url-encoder' },
 }
 export default function UrlEncoderLayout({ children }: { children: React.ReactNode }) {

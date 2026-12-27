@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description: 'Free online calculators and converters: tip calculator, BMI, percentage, age, discount, unit converter, loan calculator, timezone converter, date difference, salary, compound interest, and more.',
   alternates: { canonical: 'https://convertdox.com/tools/calculators' },
   openGraph: {
+    type: 'website',
     title: 'Calculators & Converters | ConvertDox',
     description: 'Free online calculators and converters — 20+ tools for everyday math.',
     url: 'https://convertdox.com/tools/calculators',

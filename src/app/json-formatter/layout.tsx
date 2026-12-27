@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free JSON Formatter | ConvertDox', description: 'Format, validate and minify JSON instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free JSON Formatter | ConvertDox', description: 'Format, validate and minify JSON instantly.' },
   alternates: { canonical: 'https://convertdox.com/json-formatter' },
 }
 export default function JsonFormatterLayout({ children }: { children: React.ReactNode }) {

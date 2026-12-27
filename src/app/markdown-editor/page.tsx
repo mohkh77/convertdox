@@ -231,7 +231,7 @@ export default function MarkdownEditorPage() {
             { q:'What is Markdown?', a:'A lightweight plain-text formatting syntax that converts to HTML. Created by John Gruber in 2004 and now standard across GitHub, Reddit, Discord, and most modern documentation tooling.' },
             { q:'What is the difference between Markdown and HTML?', a:'Markdown is the source — short syntax like **bold** or # Heading. HTML is the output — <strong>bold</strong> or <h1>Heading</h1>. Markdown is easier to write; HTML is what browsers render.' },
             { q:'Can I use Markdown on all platforms?', a:'On most modern ones — GitHub, GitLab, Notion, Obsidian, Discord, Reddit, Slack, Trello. Some platforms use slight dialect variations (GFM, CommonMark, MultiMarkdown) but the basics are universal.' },
-            { q:'How do I add images in Markdown?', a:'Use ![alt text](url) — for example ![ConvertDox logo](https://convertdox.com/og-image.png). For local images, use a relative path; for web images, use the full URL.' },
+            { q:'How do I add images in Markdown?', a:'Use ![alt text](url) — for example ![ConvertDox logo](https://convertdox.com/og-image-v2.png). For local images, use a relative path; for web images, use the full URL.' },
             { q:'What are the most useful Markdown shortcuts?', a:'**bold**, *italic*, # Heading, - bullet, 1. numbered, [link](url), ![image](url), `inline code`, ```code block```, > blockquote, and --- for horizontal rule. Master those ten and you cover 95% of everyday writing.' },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'10px',padding:'14px 18px',marginBottom:'8px' }}>

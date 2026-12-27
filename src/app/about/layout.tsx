@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'About ConvertDox', description: 'Free online tools — PDF, Calculators, Text, QR Code and more.' },
+  twitter: { card: 'summary_large_image', title: 'About ConvertDox', description: 'Free online tools — PDF, Calculators, Text, QR Code and more.' },
   alternates: { canonical: 'https://convertdox.com/about' },
 }
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

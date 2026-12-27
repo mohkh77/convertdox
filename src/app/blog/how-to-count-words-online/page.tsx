@@ -174,11 +174,11 @@ wc article.txt`}</code></pre>
         '@type': 'Article',
         'headline': 'How to Count Words Online: 5 Methods Compared (2026 Guide)',
         'description': 'Five reliable ways to count words online — dedicated tools, Word, Google Docs, the command line, and AI chat.',
-        'image': 'https://convertdox.com/og-image.png',
+        'image': 'https://convertdox.com/og-image-v2.png',
         'datePublished': '2026-01-15',
         'dateModified': '2026-01-15',
         'author': { '@type': 'Organization', 'name': 'ConvertDox', 'url': 'https://convertdox.com' },
-        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image.png' } },
+        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image-v2.png' } },
       }) }} />
     </div>
   )

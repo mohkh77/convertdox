@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description: 'Free online fun tools: random number generator, coin flip, stopwatch, magic 8 ball, decision maker, team picker, emoji picker, yes/no picker, morse code, and ASCII art.',
   alternates: { canonical: 'https://convertdox.com/tools/fun' },
   openGraph: {
+    type: 'website',
     title: 'Fun & Decision Tools | ConvertDox',
     description: 'Free online fun tools — 10 tools for entertainment and decisions.',
     url: 'https://convertdox.com/tools/fun',

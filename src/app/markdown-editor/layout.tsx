@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Markdown Editor | ConvertDox', description: 'Write and preview Markdown live in your browser.' },
+  twitter: { card: 'summary_large_image', title: 'Free Markdown Editor | ConvertDox', description: 'Write and preview Markdown live in your browser.' },
   alternates: { canonical: 'https://convertdox.com/markdown-editor' },
 }
 export default function MarkdownEditorLayout({ children }: { children: React.ReactNode }) {

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Password Generator | ConvertDox', description: 'Generate strong, secure passwords instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Password Generator | ConvertDox', description: 'Generate strong, secure passwords instantly.' },
   alternates: { canonical: 'https://convertdox.com/password-generator' },
 }
 export default function PasswordGeneratorLayout({ children }: { children: React.ReactNode }) {

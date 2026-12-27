@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Unit Converter | ConvertDox', description: 'Convert any unit — length, weight, temperature and more.' },
+  twitter: { card: 'summary_large_image', title: 'Free Unit Converter | ConvertDox', description: 'Convert any unit — length, weight, temperature and more.' },
   alternates: { canonical: 'https://convertdox.com/unit-converter' },
 }
 export default function UnitConverterLayout({ children }: { children: React.ReactNode }) {

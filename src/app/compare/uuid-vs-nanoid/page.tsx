@@ -136,11 +136,11 @@ export default function Page() {
         '@type': 'Article',
         'headline': 'UUID vs NanoID: Which Should You Use?',
         'description': 'A practical comparison of UUID and NanoID identifiers — length, performance, collision risk, and recommendations.',
-        'image': 'https://convertdox.com/og-image.png',
+        'image': 'https://convertdox.com/og-image-v2.png',
         'datePublished': '2026-01-15',
         'dateModified': '2026-01-15',
         'author': { '@type': 'Organization', 'name': 'ConvertDox', 'url': 'https://convertdox.com' },
-        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image.png' } },
+        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image-v2.png' } },
       }) }} />
     </div>
   )

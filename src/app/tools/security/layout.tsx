@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description: 'Free online security tools: cryptographically secure password generator, password strength checker, PIN generator, and username generator.',
   alternates: { canonical: 'https://convertdox.com/tools/security' },
   openGraph: {
+    type: 'website',
     title: 'Security Tools | ConvertDox',
     description: 'Free online security tools — 4 tools to keep your accounts safe.',
     url: 'https://convertdox.com/tools/security',

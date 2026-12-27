@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Legal | ConvertDox', description: 'Privacy policy, terms of use and cookie policy.' },
+  twitter: { card: 'summary_large_image', title: 'Legal | ConvertDox', description: 'Privacy policy, terms of use and cookie policy.' },
   alternates: { canonical: 'https://convertdox.com/legal' },
 }
 export default function LegalLayout({ children }: { children: React.ReactNode }) {

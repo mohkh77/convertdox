@@ -2,29 +2,30 @@
 const sharp = require('sharp')
 const path = require('path')
 
-const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"
+    font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" fill="white">
   <rect width="1200" height="630" fill="#0F2A4A"/>
-  <rect x="80" y="80" width="100" height="100" rx="20" fill="#E85D04"/>
-  <svg x="88" y="88" width="84" height="84" viewBox="0 0 44 44" fill="none">
-    <rect x="6" y="10" width="13" height="17" rx="2" fill="white" opacity="0.95"/>
-    <rect x="25" y="17" width="13" height="17" rx="2" fill="#F48C42"/>
-    <polygon points="20,20 24,22 20,24" fill="white"/>
-  </svg>
-  <text x="204" y="155" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" fill="white">ConvertDox</text>
-  <text x="80" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" fill="white">85+ Free Online Tools</text>
-  <text x="80" y="380" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" fill="#F48C42">No Signup Required</text>
-  <text x="80" y="480" font-family="system-ui, -apple-system, sans-serif" font-size="30" fill="rgba(255,255,255,0.7)">Word Counter  •  QR Generator  •  JSON Formatter  •  BMI Calculator  •  80+ More</text>
-  <text x="80" y="556" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="rgba(255,255,255,0.45)">convertdox.com</text>
+  <rect y="618" width="1200" height="12" fill="#E85D04"/>
+  <text x="69" y="121" font-size="64" letter-spacing="-2">Convert<tspan fill="#E85D04">Dox</tspan></text>
+  <text x="64" y="293" font-size="129" letter-spacing="-4">180+ free file tools</text>
+  <text x="71" y="373" font-size="52" font-weight="500">PDF, images, documents, AI and calculators</text>
+  <rect x="72" y="454" width="282" height="94" rx="16"/>
+  <rect x="380" y="454" width="354" height="94" rx="16"/>
+  <rect x="760" y="454" width="368" height="94" rx="16"/>
+  <g fill="#0F2A4A" font-size="46" text-anchor="middle">
+    <text x="213" y="517">No ads</text>
+    <text x="557" y="517">No cookies</text>
+    <text x="944" y="517">No sign-up</text>
+  </g>
 </svg>`
 
-const outPath = path.join(__dirname, '..', 'public', 'og-image.png')
+const outPath = path.join(__dirname, '..', 'public', 'og-image-v2.png')
 
 sharp(Buffer.from(svg))
-  .resize(1200, 630)
-  .png()
+  .png({ compressionLevel: 9 })
   .toFile(outPath)
   .then(info => {
-    console.log('og-image.png created:', info.width + 'x' + info.height, Math.round(info.size / 1024) + 'KB')
+    console.log(path.basename(outPath), info.width + 'x' + info.height, info.size + ' bytes')
   })
   .catch(err => {
     console.error('Error:', err.message)

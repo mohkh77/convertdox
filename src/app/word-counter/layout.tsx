@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Word Counter | ConvertDox', description: 'Count words and characters instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Word Counter | ConvertDox', description: 'Count words and characters instantly.' },
   alternates: { canonical: 'https://convertdox.com/word-counter' },
 }
 export default function WordCounterLayout({ children }: { children: React.ReactNode }) {

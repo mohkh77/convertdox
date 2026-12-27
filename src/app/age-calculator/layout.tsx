@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Age Calculator | ConvertDox', description: 'Find your exact age, zodiac sign and next birthday instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Age Calculator | ConvertDox', description: 'Find your exact age, zodiac sign and next birthday instantly.' },
   alternates: { canonical: 'https://convertdox.com/age-calculator' },
 }
 export default function AgeCalculatorLayout({ children }: { children: React.ReactNode }) {

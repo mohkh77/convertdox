@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Text Case Converter | ConvertDox', description: 'Convert text case instantly — UPPER, lower, Title, camelCase.' },
+  twitter: { card: 'summary_large_image', title: 'Free Text Case Converter | ConvertDox', description: 'Convert text case instantly — UPPER, lower, Title, camelCase.' },
   alternates: { canonical: 'https://convertdox.com/text-case-converter' },
 }
 export default function TextCaseConverterLayout({ children }: { children: React.ReactNode }) {

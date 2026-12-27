@@ -183,11 +183,11 @@ export default function Page() {
         '@type': 'Article',
         'headline': 'What Is a JSON Formatter and Why Every Developer Needs One',
         'description': 'Learn what JSON formatters do, the most common validation errors, and how to format any payload in seconds.',
-        'image': 'https://convertdox.com/og-image.png',
+        'image': 'https://convertdox.com/og-image-v2.png',
         'datePublished': '2026-01-15',
         'dateModified': '2026-01-15',
         'author': { '@type': 'Organization', 'name': 'ConvertDox', 'url': 'https://convertdox.com' },
-        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image.png' } },
+        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image-v2.png' } },
       }) }} />
     </div>
   )

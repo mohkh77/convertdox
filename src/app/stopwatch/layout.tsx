@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Stopwatch & Timer | ConvertDox', description: 'Free online stopwatch and countdown timer in your browser.' },
+  twitter: { card: 'summary_large_image', title: 'Free Stopwatch & Timer | ConvertDox', description: 'Free online stopwatch and countdown timer in your browser.' },
   alternates: { canonical: 'https://convertdox.com/stopwatch' },
 }
 export default function StopwatchLayout({ children }: { children: React.ReactNode }) {

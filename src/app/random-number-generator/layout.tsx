@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Random Number Generator | ConvertDox', description: 'Generate random numbers in any range instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Random Number Generator | ConvertDox', description: 'Generate random numbers in any range instantly.' },
   alternates: { canonical: 'https://convertdox.com/random-number-generator' },
 }
 export default function RandomNumberGeneratorLayout({ children }: { children: React.ReactNode }) {

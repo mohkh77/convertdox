@@ -175,11 +175,11 @@ with open("logo-copy.png", "wb") as f:
         '@type': 'Article',
         'headline': 'How to Convert Images to Base64: Complete Guide for Developers',
         'description': 'When and how to convert images to Base64 — with HTML, CSS, JavaScript, and Python examples.',
-        'image': 'https://convertdox.com/og-image.png',
+        'image': 'https://convertdox.com/og-image-v2.png',
         'datePublished': '2026-01-15',
         'dateModified': '2026-01-15',
         'author': { '@type': 'Organization', 'name': 'ConvertDox', 'url': 'https://convertdox.com' },
-        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image.png' } },
+        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image-v2.png' } },
       }) }} />
     </div>
   )

@@ -1038,7 +1038,7 @@ const JSON_LD = [
     '@type': 'Organization',
     'name': 'ConvertDox',
     'url': 'https://convertdox.com',
-    'logo': 'https://convertdox.com/og-image.png',
+    'logo': 'https://convertdox.com/og-image-v2.png',
     'description': `${TOOL_COUNT_LABEL} free online tools — no signup. ${SITE_FILE_HANDLING}`,
   },
   {

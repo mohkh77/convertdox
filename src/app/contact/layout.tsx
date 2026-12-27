@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Contact ConvertDox', description: 'Get in touch — bug reports, feedback or tool requests.' },
+  twitter: { card: 'summary_large_image', title: 'Contact ConvertDox', description: 'Get in touch — bug reports, feedback or tool requests.' },
   alternates: { canonical: 'https://convertdox.com/contact' },
 }
 export default function ContactLayout({ children }: { children: React.ReactNode }) {

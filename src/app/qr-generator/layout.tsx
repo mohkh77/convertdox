@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free QR Code Generator | ConvertDox', description: 'Generate QR codes for URLs, WiFi and email instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free QR Code Generator | ConvertDox', description: 'Generate QR codes for URLs, WiFi and email instantly.' },
   alternates: { canonical: 'https://convertdox.com/qr-generator' },
 }
 export default function QrGeneratorLayout({ children }: { children: React.ReactNode }) {

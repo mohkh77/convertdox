@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free BMI Calculator | ConvertDox', description: 'Calculate your body mass index instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free BMI Calculator | ConvertDox', description: 'Calculate your body mass index instantly.' },
   alternates: { canonical: 'https://convertdox.com/bmi-calculator' },
 }
 export default function BmiCalculatorLayout({ children }: { children: React.ReactNode }) {

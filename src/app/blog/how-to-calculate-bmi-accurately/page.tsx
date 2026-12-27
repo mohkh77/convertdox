@@ -202,11 +202,11 @@ BMI = 23.5`}</code></pre>
         '@type': 'Article',
         'headline': 'How to Calculate BMI Accurately: Formula, Categories & Limitations',
         'description': 'The metric and imperial BMI formulas, a worked example, the standard category table, and where BMI falls short.',
-        'image': 'https://convertdox.com/og-image.png',
+        'image': 'https://convertdox.com/og-image-v2.png',
         'datePublished': '2026-01-15',
         'dateModified': '2026-01-15',
         'author': { '@type': 'Organization', 'name': 'ConvertDox', 'url': 'https://convertdox.com' },
-        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image.png' } },
+        'publisher': { '@type': 'Organization', 'name': 'ConvertDox', 'logo': { '@type': 'ImageObject', 'url': 'https://convertdox.com/og-image-v2.png' } },
       }) }} />
     </div>
   )

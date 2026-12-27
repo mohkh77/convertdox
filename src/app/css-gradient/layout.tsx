@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free CSS Gradient Generator | ConvertDox', description: 'Create beautiful CSS gradients and copy the code instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free CSS Gradient Generator | ConvertDox', description: 'Create beautiful CSS gradients and copy the code instantly.' },
   alternates: { canonical: 'https://convertdox.com/css-gradient' },
 }
 export default function CssGradientLayout({ children }: { children: React.ReactNode }) {

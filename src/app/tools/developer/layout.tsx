@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description: 'Free online developer tools: JSON formatter, Base64 encoder, URL encoder, CSV to JSON, UUID generator, JWT decoder, hash generator, XML formatter, YAML converter, regex tester, and more.',
   alternates: { canonical: 'https://convertdox.com/tools/developer' },
   openGraph: {
+    type: 'website',
     title: 'Developer Tools | ConvertDox',
     description: 'Free online developer tools — 24+ tools for developers and engineers.',
     url: 'https://convertdox.com/tools/developer',

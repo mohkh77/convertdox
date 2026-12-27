@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Coin Flip & Dice Roller | ConvertDox', description: 'Flip coins and roll dice online instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Coin Flip & Dice Roller | ConvertDox', description: 'Flip coins and roll dice online instantly.' },
   alternates: { canonical: 'https://convertdox.com/coin-flip' },
 }
 export default function CoinFlipLayout({ children }: { children: React.ReactNode }) {

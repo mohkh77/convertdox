@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Tip Calculator | ConvertDox', description: 'Calculate tips and split bills instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Tip Calculator | ConvertDox', description: 'Calculate tips and split bills instantly.' },
   alternates: { canonical: 'https://convertdox.com/tip-calculator' },
 }
 export default function TipCalculatorLayout({ children }: { children: React.ReactNode }) {

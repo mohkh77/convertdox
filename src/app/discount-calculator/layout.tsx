@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Free Discount Calculator | ConvertDox', description: 'Calculate sale price and savings instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Discount Calculator | ConvertDox', description: 'Calculate sale price and savings instantly.' },
   alternates: { canonical: 'https://convertdox.com/discount-calculator' },
 }
 export default function DiscountCalculatorLayout({ children }: { children: React.ReactNode }) {

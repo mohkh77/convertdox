@@ -154,7 +154,7 @@ export default function AnimationGeneratorPage() {
 
         <div style={{ marginTop: '20px', background: '#fff', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '20px' }}>
           <div style={{ fontSize: '13px', fontWeight: 700, color: '#0F2A4A', marginBottom: '14px' }}>Keyframe editor</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: '14px' }}>
             {frames.map((f, i) => (
               <div key={i} style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '10px', padding: '14px' }}>
                 <div style={{ fontSize: '13px', fontWeight: 700, color: '#0F2A4A', marginBottom: '8px' }}>{['0%','50%','100%'][i]}</div>

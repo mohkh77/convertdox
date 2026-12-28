@@ -32,7 +32,7 @@ export default function BlogIndexPage() {
             New blog posts coming soon — check back next week!
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(320px,1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(320px,100%),1fr))', gap: '24px' }}>
             {posts.map(post => (
               <Link key={post.slug} href={`/blog/${post.slug}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column' }}>
                 <article style={{ background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '18px', overflow: 'hidden', display: 'flex', flexDirection: 'column', flex: 1, boxShadow: '0 2px 10px rgba(15,42,74,0.05)', transition: 'box-shadow 0.15s' }}>

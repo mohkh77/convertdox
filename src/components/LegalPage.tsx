@@ -99,6 +99,12 @@ export default function LegalPage({ title, fileName }: LegalPageProps) {
               color: #334155 !important;
               font-family: inherit !important;
             }
+            @media (max-width: 600px) {
+              /* Wide tables scroll inside the page instead of widening it. */
+              .legal-content table { display: block !important; overflow-x: auto !important; }
+              .legal-content table td,
+              .legal-content table th { padding: 8px !important; overflow-wrap: anywhere; }
+            }
             .legal-content table th {
               background: #f8fafc !important;
               font-weight: 700 !important;

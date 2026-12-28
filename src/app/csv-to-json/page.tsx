@@ -220,7 +220,7 @@ export default function CsvToJsonPage() {
         </div>
 
         {/* Info cards */}
-        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'16px',marginTop:'40px' }}>
+        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(260px,100%),1fr))',gap:'16px',marginTop:'40px' }}>
           {[
             { title:'Custom Delimiters', body:'Supports comma, semicolon, tab, and pipe delimiters. Perfect for TSV files and European CSV formats that use semicolons.' },
             { title:'Quoted Fields', body:'Handles quoted fields containing commas and special characters correctly — just like Excel and Google Sheets export.' },

@@ -7,7 +7,7 @@ import { TOOL_COUNT_LABEL } from '@/lib/tools'
 
 // ─── Logo ────────────────────────────────────────────────────────────────────
 const Logo = () => (
-  <div style={{ width: '40px', height: '40px', background: '#0F2A4A', borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+  <div className="cdx-logo" style={{ width: '40px', height: '40px', background: '#0F2A4A', borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
     <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
       <rect x="6" y="10" width="13" height="17" rx="2" fill="white" opacity="0.95" />
       <rect x="25" y="17" width="13" height="17" rx="2" fill="#E85D04" />
@@ -352,19 +352,30 @@ export default function NavBar() {
           .cdx-search-w { width: 180px; }
         }
         @media (max-width: 560px) {
-          .cdx-search-w { width: 140px; }
+          .cdx-search-w { width: auto; flex: 0 1 140px; min-width: 0; }
+          .cdx-search-w input { text-overflow: ellipsis; }
+          .cdx-search-drop { position: fixed !important; top: 70px !important; left: 12px !important; right: 12px !important; }
+        }
+        /* Small phones (iPhone SE/mini, 320–400px): shrink the brand and spacing so the bar fits the screen. */
+        @media (max-width: 400px) {
+          .cdx-bar { padding: 0 12px !important; gap: 10px !important; }
+          .cdx-brand { gap: 7px !important; }
+          .cdx-logo { width: 34px !important; height: 34px !important; }
+          .cdx-word { font-size: 18px !important; }
+          .cdx-right { gap: 4px !important; }
+          .cdx-search-w input { padding-right: 10px !important; }
         }
       `}</style>
 
       <nav style={{ position: 'sticky', top: 0, zIndex: 200, background: 'white', borderBottom: '1.5px solid #e2e8f0', boxShadow: '0 1px 4px rgba(15,42,74,0.05)', fontFamily: '-apple-system,BlinkMacSystemFont,sans-serif' }}>
 
         {/* ── Top Bar ── */}
-        <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px', height: '64px', display: 'flex', alignItems: 'center', gap: '16px', justifyContent: 'space-between' }}>
+        <div className="cdx-bar" style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px', height: '64px', display: 'flex', alignItems: 'center', gap: '16px', justifyContent: 'space-between' }}>
 
           {/* Logo */}
-          <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '9px', flexShrink: 0 }}>
+          <Link href="/" className="cdx-brand" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '9px', flexShrink: 0 }}>
             <Logo />
-            <span style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '21px', fontWeight: 800, color: '#0F2A4A', letterSpacing: '-0.5px' }}>
+            <span className="cdx-word" style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '21px', fontWeight: 800, color: '#0F2A4A', letterSpacing: '-0.5px' }}>
               Convert<span style={{ color: '#E85D04' }}>Dox</span>
             </span>
           </Link>
@@ -401,13 +412,14 @@ export default function NavBar() {
           </div>
 
           {/* Right side: search + blog + dark mode + mobile toggle */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+          <div className="cdx-right" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px', flex: '0 1 auto', minWidth: 0 }}>
 
             {/* Search */}
             <div ref={searchRef} className="cdx-search-w" style={{ position: 'relative' }}>
               <input
                 type="text"
                 placeholder={`Search ${TOOL_COUNT_LABEL} tools…`}
+                aria-label={`Search ${TOOL_COUNT_LABEL} tools`}
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 onFocus={() => setShowSearch(true)}
@@ -433,7 +445,7 @@ export default function NavBar() {
 
               {/* Search dropdown */}
               {showSearch && searchQuery.length >= 2 && (
-                <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 8px 32px rgba(15,42,74,0.12)', zIndex: 300, overflow: 'hidden' }}>
+                <div className="cdx-search-drop" style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 8px 32px rgba(15,42,74,0.12)', zIndex: 300, overflow: 'hidden' }}>
                   {searchResults.length > 0 ? (
                     searchResults.map(tool => (
                       <button
@@ -464,7 +476,7 @@ export default function NavBar() {
               className="cdx-mobile-toggle"
               onClick={() => setMobileOpen(o => !o)}
               aria-label="Toggle menu"
-              style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '6px', color: '#0F2A4A', alignItems: 'center', justifyContent: 'center' }}>
+              style={{ flexShrink: 0, background: 'transparent', border: 'none', cursor: 'pointer', padding: '6px', color: '#0F2A4A', alignItems: 'center', justifyContent: 'center' }}>
               <svg width="22" height="22" viewBox="0 0 22 22">
                 {mobileOpen ? (
                   <path d="M4 4L18 18M4 18L18 4" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />

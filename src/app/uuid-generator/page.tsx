@@ -205,7 +205,7 @@ export default function UuidGeneratorPage() {
         </div>
 
         {/* Info cards */}
-        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'16px' }}>
+        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(260px,100%),1fr))',gap:'16px' }}>
           {[
             { title:'What is a UUID?', body:'A UUID (Universally Unique Identifier) is a 128-bit label used to uniquely identify information in computer systems. UUID v4 uses random generation for maximum uniqueness.' },
             { title:'Use Cases', body:'Database primary keys · Session IDs · File names · API keys · Distributed systems · Request tracking · Feature flags · Transaction IDs' },

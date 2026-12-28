@@ -9,6 +9,12 @@ const crossOriginIsolation = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Put the site's small stylesheet (about 12 KB, 3 KB gzipped) in a <style> tag in the HTML instead of a
+    // separate render-blocking request. On slow mobile connections that request waited behind fonts and scripts
+    // for about 0.8 s before the first paint. See node_modules/next/dist/docs/.../next-config-js/inlineCss.md.
+    inlineCss: true,
+  },
   // pdfjs-dist is only used in the browser (see src/lib/pdf-config.ts); keep it, and its
   // optional Node.js canvas package, out of the server bundle.
   serverExternalPackages: ['pdfjs-dist'],

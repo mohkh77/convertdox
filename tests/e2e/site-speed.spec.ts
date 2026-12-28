@@ -17,3 +17,11 @@ test('Split PDF shows its heading and upload box with JavaScript turned off', as
   await expect(page.getByText('Split your PDF into individual pages')).toBeVisible()
   await context.close()
 })
+
+for (const path of ['/', '/all-tools', '/split-pdf', '/bmi-calculator']) {
+  test(`${path} inlines its stylesheet instead of a render-blocking request`, async ({ request }) => {
+    const html = await (await request.get(path)).text()
+    expect(html).toMatch(/<style[^>]*data-precedence="next"/)
+    expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/)
+  })
+}

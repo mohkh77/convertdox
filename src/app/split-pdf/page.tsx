@@ -1,17 +1,11 @@
 'use client'
-import dynamic from 'next/dynamic'
+import PDFEditor from '@/components/PDFEditor/PDFEditor'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
-// pdfjs-dist requires browser APIs (Canvas, Worker) — disable SSR entirely
-const PDFEditor = dynamic(() => import('@/components/PDFEditor/PDFEditor'), {
-  ssr: false,
-  loading: () => (
-    <div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '-apple-system,sans-serif', color: '#64748b', fontSize: '15px' }}>
-      Loading editor…
-    </div>
-  ),
-})
+// The editor's first screen (title, description, upload box) is rendered on the server, so it is in the HTML
+// and shows before the JavaScript loads. pdf.js itself still loads only in the browser, when a PDF is opened
+// (getPdfJs in src/lib/pdf-config.ts), and every other browser API the editor uses runs in event handlers.
 
 export default function SplitPDFPage() {
   function handleComplete(blob: Blob, filename: string) {

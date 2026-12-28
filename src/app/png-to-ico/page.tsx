@@ -115,7 +115,7 @@ export default function PngToIcoPage() {
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Convert PNG to ICO</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your PNG logo or icon (at least 64×64px recommended).','Click "Convert PNG to ICO" — four sizes are generated instantly.','Download the ZIP and extract the ICO files.','Use the appropriate size in your website or application.'].map((s,i) => (
+            {['Upload your PNG logo or icon (at least 64×64px recommended).','Click "Convert PNG to ICO" — four sizes are generated.','Download the ZIP and extract the ICO files.','Use the appropriate size in your website or application.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
             ))}
           </ol>

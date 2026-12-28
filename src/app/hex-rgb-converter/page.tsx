@@ -54,7 +54,7 @@ export default function HexRgbPage() {
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🎨</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>HEX ↔ RGB Converter</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Convert between HEX and RGB colour codes instantly. Includes HSL, CSS and more.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Convert between HEX and RGB colour codes. Includes HSL, CSS and more.</p>
           </div>
         </div>
       </div>
@@ -157,7 +157,7 @@ export default function HexRgbPage() {
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the HEX ↔ RGB Converter</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Switch between the two most common colour formats instantly, in either direction.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Switch between the two most common colour formats, in either direction.</p>
           <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Enter a hex code (e.g. #E85D04) <em>or</em> RGB values (e.g. 232, 93, 4).</li>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 2:</strong> The other format updates live in the opposite input.</li>
@@ -202,7 +202,7 @@ export default function HexRgbPage() {
 
         <section>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox HEX ↔ RGB Converter?</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Web developers and designers shuffle between HEX and RGB colour formats constantly — and the conversion math, while not difficult, is the kind of small task that breaks flow. The ConvertDox HEX ↔ RGB Converter handles both directions live: type in one format and the other updates instantly, with a colour swatch confirming the result. It accepts both shorthand 3-digit hex codes (#F60) and full 6-digit codes (#FF6600), and accepts RGB values as comma-separated numbers, function-call syntax (rgb(255, 102, 0)), or just digits separated by spaces. The conversion is bidirectional and lossless because both formats describe the same underlying 8-bit-per-channel sRGB colour. Working in your browser means no data leaves your device — relevant if you&apos;re sampling colours from confidential brand guidelines. For broader colour work, ConvertDox includes a <a href="/color-palette" style={{ color:'#E85D04',fontWeight:600 }}>palette generator</a>, a <a href="/css-gradient" style={{ color:'#E85D04',fontWeight:600 }}>CSS gradient builder</a>, and a <a href="/color-blindness" style={{ color:'#E85D04',fontWeight:600 }}>colour blindness simulator</a> — but for the single most common conversion task in web work, this page is the fastest. See our <a href="/compare/hex-vs-rgb" style={{ color:'#E85D04',fontWeight:600 }}>HEX vs RGB guide</a> for when to choose one format over the other.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Web developers and designers shuffle between HEX and RGB colour formats constantly — and the conversion math, while not difficult, is the kind of small task that breaks flow. The ConvertDox HEX ↔ RGB Converter handles both directions live: type in one format and the other updates as you type, with a colour swatch confirming the result. It accepts both shorthand 3-digit hex codes (#F60) and full 6-digit codes (#FF6600), and accepts RGB values as comma-separated numbers, function-call syntax (rgb(255, 102, 0)), or just digits separated by spaces. The conversion is bidirectional and lossless because both formats describe the same underlying 8-bit-per-channel sRGB colour. Working in your browser means no data leaves your device — relevant if you&apos;re sampling colours from confidential brand guidelines. For broader colour work, ConvertDox includes a <a href="/color-palette" style={{ color:'#E85D04',fontWeight:600 }}>palette generator</a>, a <a href="/css-gradient" style={{ color:'#E85D04',fontWeight:600 }}>CSS gradient builder</a>, and a <a href="/color-blindness" style={{ color:'#E85D04',fontWeight:600 }}>colour blindness simulator</a> — but for the single most common conversion task in web work, this page is the fastest. See our <a href="/compare/hex-vs-rgb" style={{ color:'#E85D04',fontWeight:600 }}>HEX vs RGB guide</a> for when to choose one format over the other.</p>
         </section>
       </div>
 

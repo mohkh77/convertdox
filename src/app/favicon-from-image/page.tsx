@@ -117,7 +117,7 @@ export default function FaviconFromImagePage() {
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Generate Favicons</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your logo or icon image (square works best).','Click "Generate Favicons" — all sizes are created instantly.','Download favicons.zip and extract the files.','Copy the HTML snippet into your <head> tag and upload icons to your site root.'].map((s,i) => (
+            {['Upload your logo or icon image (square works best).','Click "Generate Favicons" — all sizes are created.','Download favicons.zip and extract the files.','Copy the HTML snippet into your <head> tag and upload icons to your site root.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
             ))}
           </ol>

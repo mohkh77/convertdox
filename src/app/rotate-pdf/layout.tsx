@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://convertdox.com/rotate-pdf' },
   openGraph: {
     title: 'Rotate PDF — Rotate PDF Pages Online Free',
-    description: 'Rotate PDF pages online. Free, instant download.',
+    description: 'Rotate PDF pages online. Free, no signup.',
     url: 'https://convertdox.com/rotate-pdf',
     siteName: 'ConvertDox',
     type: 'website',

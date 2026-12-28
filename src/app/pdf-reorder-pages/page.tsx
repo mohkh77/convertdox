@@ -111,7 +111,7 @@ export default function PdfReorderPagesPage() {
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Reorder PDF Pages</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload the PDF whose pages you want to rearrange.','Count the total pages and type the new order (e.g., "3,1,2,4").','Click "Reorder Pages" — the tool rearranges them instantly.','Download your reordered PDF.'].map((s,i) => (
+            {['Upload the PDF whose pages you want to rearrange.','Count the total pages and type the new order (e.g., "3,1,2,4").','Click "Reorder Pages" — the tool rearranges them.','Download your reordered PDF.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
             ))}
           </ol>

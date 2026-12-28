@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { toolCount } from '@/lib/tools'
 
 export const metadata: Metadata = {
   title: 'Text Tools — Word Counter, Case Converter, Lorem Ipsum & More',
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: 'Text Tools | ConvertDox',
-    description: 'Free online text tools — 15+ tools for writers, developers, and creators.',
+    description: `Free online text tools — ${toolCount('text')} tools for writers, developers, and creators.`,
     url: 'https://convertdox.com/tools/text',
   },
 }

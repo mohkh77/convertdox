@@ -182,7 +182,7 @@ export default function RegexTesterPage() {
       <ToolPageSEO
         toolName="Regex Tester"
         whatIs="A regex tester lets you build and test regular expressions against sample text in real time. A regular expression (regex) is a pattern used to search, match, and manipulate text — finding email addresses in a document, validating a phone number format, or extracting specific data from a string. Because regex syntax is notoriously tricky, a tester that highlights matches as you type is invaluable for getting a pattern right before using it in your code."
-        whatIsExtended="Regular expressions are powerful but easy to get wrong — a single misplaced character changes what a pattern matches. A regex tester removes the guesswork by showing you exactly what your pattern matches in your test text, instantly. The ConvertDox Regex Tester runs entirely in your browser, highlighting matches and capture groups as you refine your expression. It's useful for developers writing validation, data extraction, or search-and-replace logic in any language that supports regex."
+        whatIsExtended="Regular expressions are powerful but easy to get wrong — a single misplaced character changes what a pattern matches. A regex tester removes the guesswork by showing you exactly what your pattern matches in your test text,. The ConvertDox Regex Tester runs entirely in your browser, highlighting matches and capture groups as you refine your expression. It's useful for developers writing validation, data extraction, or search-and-replace logic in any language that supports regex."
         howToUse={[
           'Type or paste your regular expression into the pattern field',
           'Set any flags you need, such as global (g), case-insensitive (i), or multiline (m)',
@@ -196,7 +196,7 @@ export default function RegexTesterPage() {
           { title: 'Extracting Data', description: 'Develop a pattern to pull specific values — dates, IDs, URLs — out of a block of text.' },
           { title: 'Search and Replace', description: 'Test a pattern for find-and-replace operations in code editors or scripts before running it.' },
           { title: 'Log Parsing', description: 'Craft expressions to match and extract fields from log files and structured text.' },
-          { title: 'Learning Regex', description: 'Experiment with patterns and see results instantly to understand how regex syntax works.' },
+          { title: 'Learning Regex', description: 'Experiment with patterns and see results to understand how regex syntax works.' },
           { title: 'Cleaning Text', description: 'Build patterns to strip unwanted characters or normalize formatting in messy data.' },
         ]}
         tips={[

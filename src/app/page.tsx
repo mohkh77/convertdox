@@ -4,7 +4,7 @@ import Script from 'next/script'
 import { useRouter } from 'next/navigation'
 import NavBar from '@/components/NavBar'
 import LatestBlogPosts from '@/components/LatestBlogPosts'
-import { TOOLS, CATS, TOOL_COUNT_LABEL, getPopularTools, searchTools } from '@/lib/tools'
+import { TOOLS, CATS, TOOL_COUNT_LABEL, getPopularTools, searchTools, toolCount } from '@/lib/tools'
 import { SITE_FILE_HANDLING, SITE_FILE_HANDLING_SHORT } from '@/lib/file-handling'
 
 const ICON_COLORS: Record<string, string> = {
@@ -1224,7 +1224,7 @@ export default function HomePage() {
             accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.txt,.csv,.json"
             onChange={(e) => { const f=e.target.files?.[0]; if(f) handleFileUpload(f) }}/>
           <div className="cdx-hero-perks" style={{ display:'flex',justifyContent:'center',gap:'16px',marginTop:'14px',flexWrap:'wrap' as const }}>
-            {[{icon:'🔒',text:SITE_FILE_HANDLING_SHORT},{icon:'🆓',text:'100% free'},{icon:'⚡',text:'Instant'},{icon:'🚫',text:'No signup'}].map(i=>(
+            {[{icon:'🔒',text:SITE_FILE_HANDLING_SHORT},{icon:'🆓',text:'100% free'},{icon:'🚫',text:'No signup'}].map(i=>(
               <span key={i.text} style={{ fontSize:'11px',color:'rgba(255,255,255,0.5)',display:'flex',alignItems:'center',gap:'4px' }}><span>{i.icon}</span>{i.text}</span>
             ))}
           </div>
@@ -1365,9 +1365,9 @@ export default function HomePage() {
               </div>
               <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'20px',fontWeight:700,color:'#0F2A4A',margin:'0 0 12px' }}>Fast and Easy</h3>
               <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',margin:0,padding:'0 8px' }}>
-                Just open your tool, paste your text or drop your file, and get instant
-                results. Most tools work in real time — no loading screens, no waiting,
-                no friction whatsoever.
+                Just open your tool, paste your text or drop your file, and get your
+                results. Text tools and calculators update as you type. File and AI tools
+                upload your input first, so they take a little longer.
               </p>
             </div>
 
@@ -1471,13 +1471,13 @@ export default function HomePage() {
             <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'24px',fontWeight:800,color:'#0F2A4A',marginBottom:'24px',textAlign:'center' }}>Browse Tools by Category</h2>
             <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))',gap:'14px' }}>
               {[
-                { icon:'📝', title:'Text Tools',       desc:'15 tools', href:'/tools/text' },
-                { icon:'🔢', title:'Calculators',      desc:'21 tools', href:'/tools/calculators' },
-                { icon:'💻', title:'Developer Tools',  desc:'25 tools', href:'/tools/developer' },
-                { icon:'🎨', title:'Color Tools',      desc:'7 tools',  href:'/tools/color' },
-                { icon:'🔒', title:'Security Tools',   desc:'4 tools',  href:'/tools/security' },
+                { icon:'📝', title:'Text Tools',       desc:`${toolCount('text')} tools`, href:'/tools/text' },
+                { icon:'🔢', title:'Calculators',      desc:`${toolCount('calc')} tools`, href:'/tools/calculators' },
+                { icon:'💻', title:'Developer Tools',  desc:`${toolCount('dev')} tools`, href:'/tools/developer' },
+                { icon:'🎨', title:'Color Tools',      desc:`${toolCount('color')} tools`,  href:'/tools/color' },
+                { icon:'🔒', title:'Security Tools',   desc:`${toolCount('security')} tools`,  href:'/tools/security' },
                 { icon:'📱', title:'QR Code Tools',    desc:'1 tool',   href:'/tools/qr' },
-                { icon:'🎲', title:'Fun Tools',        desc:'10 tools', href:'/tools/fun' },
+                { icon:'🎲', title:'Fun Tools',        desc:`${toolCount('fun')} tools`, href:'/tools/fun' },
               ].map(c => (
                 <a key={c.href} href={c.href} style={{ background:'white',border:'1.5px solid #e2e8f0',borderRadius:'14px',padding:'20px',textDecoration:'none',display:'flex',alignItems:'center',gap:'14px' }}>
                   <div style={{ fontSize:'32px' }}>{c.icon}</div>

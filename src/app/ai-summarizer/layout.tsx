@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'AI Summarizer — Free Online Text Summarizer',
-  description: 'Summarize long articles, documents, and text instantly with AI. Get concise summaries in seconds. Free, no signup required.',
+  description: 'Summarize long articles, documents, and text with AI and get a concise summary. Free, no signup required.',
   alternates: { canonical: 'https://convertdox.com/ai-summarizer' },
   openGraph: {
     title: 'AI Summarizer — Free Online Text Summarizer',
-    description: 'Summarize long text instantly with AI. Free, no signup.',
+    description: 'Summarize long text with AI. Free, no signup.',
     url: 'https://convertdox.com/ai-summarizer',
     siteName: 'ConvertDox',
     type: 'website',

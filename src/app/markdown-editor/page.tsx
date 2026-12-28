@@ -83,7 +83,7 @@ function hello() {
 
 ---
 
-Start editing on the left to see your preview update instantly! ✨`
+Start editing on the left to see your preview update as you type! ✨`
 
 export default function MarkdownEditorPage() {
   const [markdown, setMarkdown] = useState(DEFAULT_MD)
@@ -128,7 +128,7 @@ export default function MarkdownEditorPage() {
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>📝</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Markdown Editor</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Write and preview Markdown in real time. Copy as HTML instantly.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Write and preview Markdown in real time. Copy as HTML.</p>
           </div>
         </div>
       </div>
@@ -243,7 +243,7 @@ export default function MarkdownEditorPage() {
 
         <section>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Markdown Editor?</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Markdown is the lingua franca of modern writing for developers, technical writers, and anyone who maintains documentation. The ConvertDox Markdown Editor gives you a split-pane editor with live HTML preview, which is the fastest way to learn the syntax and to catch formatting mistakes before publishing. The editor supports the CommonMark specification — the standardized version of Markdown — plus the GitHub-Flavored Markdown extensions for tables, task lists, strikethrough, and fenced code blocks. Everything runs in your browser, so drafts are private and the editor works offline once the page is cached. You can paste an entire long-form article, restructure headings, and export clean HTML in seconds without ever opening Word or Google Docs. For developers, this is the simplest way to author a README.md or polish a long issue write-up; for writers, it&apos;s a distraction-free environment with no formatting toolbar, no autosave anxiety, and no AI summarisation getting in the way. The output is plain HTML that pastes into any CMS, any email client, and any documentation tool. If you live in Markdown already, this editor is a reliable scratch pad; if you&apos;re learning Markdown, the live preview shortens the feedback loop significantly. Pair it with our <a href="/markdown-cheatsheet" style={{ color:'#E85D04',fontWeight:600 }}>Markdown Cheatsheet</a> for a quick syntax reference.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Markdown is the lingua franca of modern writing for developers, technical writers, and anyone who maintains documentation. The ConvertDox Markdown Editor gives you a split-pane editor with live HTML preview, which is the fastest way to learn the syntax and to catch formatting mistakes before publishing. The editor supports the CommonMark specification — the standardized version of Markdown — plus the GitHub-Flavored Markdown extensions for tables, task lists, strikethrough, and fenced code blocks. Everything runs in your browser, so drafts are private and the editor works offline once the page is cached. You can paste an entire long-form article, restructure headings, and export clean HTML without ever opening Word or Google Docs. For developers, this is the simplest way to author a README.md or polish a long issue write-up; for writers, it&apos;s a distraction-free environment with no formatting toolbar, no autosave anxiety, and no AI summarisation getting in the way. The output is plain HTML that pastes into any CMS, any email client, and any documentation tool. If you live in Markdown already, this editor is a reliable scratch pad; if you&apos;re learning Markdown, the live preview shortens the feedback loop significantly. Pair it with our <a href="/markdown-cheatsheet" style={{ color:'#E85D04',fontWeight:600 }}>Markdown Cheatsheet</a> for a quick syntax reference.</p>
         </section>
       </div>
 

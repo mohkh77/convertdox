@@ -205,9 +205,9 @@ export default function LogoMakerPage() {
 
         {/* SEO Section */}
         <div style={{ marginTop: '60px', background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1.5px solid #e2e8f0' }}>
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>Free Logo Maker — Create Your Logo in Seconds</h2>
+          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>Free Logo Maker — Create a Simple Text Logo</h2>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
-            A professional-looking logo doesn&apos;t have to cost hundreds of dollars. Our free logo maker lets you create a clean, modern logo using your company initials or short name — no design skills required. Simply type your initials, pick a color palette, choose a shape, and download your PNG logo instantly.
+            A professional-looking logo doesn&apos;t have to cost hundreds of dollars. Our free logo maker lets you create a clean, modern logo using your company initials or short name — no design skills required. Simply type your initials, pick a color palette, choose a shape, and download your PNG logo.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
             Text and monogram logos are used everywhere — app icons, email signatures, business cards, social media profiles, and letterheads. A simple two-letter logo in a bold color is often more memorable than a complex illustration. Companies like IBM, HP, LG, and GE have built globally recognized brands from their initials alone.
@@ -216,7 +216,7 @@ export default function LogoMakerPage() {
             Our tool supports square, rounded-corner, and circular shapes — perfect for different contexts. Rounded squares work great on app stores. Circles are ideal for social media profile pictures. Squares suit favicon and watermark use. You can export at 200×200 for thumbnails or up to 1200×1200 for high-resolution print quality.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8 }}>
-            Everything runs in your browser — nothing is uploaded to any server. Your logo is generated instantly on your device, and the PNG download is completely private. ConvertDox is 100% free with no account required.
+            Everything runs in your browser — nothing is uploaded to any server. Your logo is generated on your device, and the PNG download is completely private. ConvertDox is 100% free with no account required.
           </p>
         </div>
       </div>

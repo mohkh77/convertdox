@@ -44,7 +44,7 @@ const FUN_TOOLS = [
   },
   {
     title: 'Team Picker',
-    desc: 'Shuffle names into random fair teams instantly.',
+    desc: 'Shuffle names into random fair teams.',
     href: '/team-picker',
     features: ['Paste list of names', 'Choose number of teams', 'Randomised fair split'],
   },
@@ -70,7 +70,13 @@ const FUN_TOOLS = [
     title: 'ASCII Art Generator',
     desc: 'Convert text to ASCII art with various font styles.',
     href: '/ascii-art',
-    features: ['Multiple ASCII font styles', 'Copy output instantly', 'Adjustable width option'],
+    features: ['Multiple ASCII font styles', 'Copy output', 'Adjustable width option'],
+  },
+  {
+    title: 'Pomodoro Timer',
+    desc: 'Focus timer with work and break intervals.',
+    href: '/pomodoro-timer',
+    features: ['25/5 Pomodoro intervals', 'Custom timer lengths', 'Session counter'],
   },
 ] as const
 
@@ -83,7 +89,7 @@ export default function FunToolsPage() {
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '80px 24px 64px', textAlign: 'center' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '999px', padding: '5px 16px', fontSize: '13px', color: 'rgba(255,255,255,0.85)', marginBottom: '28px' }}>
-            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>10 TOOLS</span>
+            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>{FUN_TOOLS.length} TOOLS</span>
             Fun &amp; Decision Tools
           </div>
           <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,5vw,52px)', fontWeight: 800, color: 'white', lineHeight: 1.15, letterSpacing: '-0.5px', margin: '0 0 18px' }}>
@@ -102,7 +108,7 @@ export default function FunToolsPage() {
         <div style={{ marginBottom: '40px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#E85D04', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '10px' }}>Fun &amp; Decision</div>
           <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 12px' }}>All Fun Tools</h2>
-          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>10 free tools for entertainment, games, and quick decisions.</p>
+          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>{FUN_TOOLS.length} free tools for entertainment, games, and quick decisions.</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '20px' }}>

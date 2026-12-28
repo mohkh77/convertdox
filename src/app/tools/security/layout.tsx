@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { toolCount } from '@/lib/tools'
 
 export const metadata: Metadata = {
   title: 'Security Tools — Password Generator, PIN Generator & More',
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: 'Security Tools | ConvertDox',
-    description: 'Free online security tools — 4 tools to keep your accounts safe.',
+    description: `Free online security tools — ${toolCount('security')} tools to keep your accounts safe.`,
     url: 'https://convertdox.com/tools/security',
   },
 }

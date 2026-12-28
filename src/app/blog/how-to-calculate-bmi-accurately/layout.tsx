@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'How to Calculate BMI Accurately: Formula, Categories & Limits',
-  description: 'The metric and imperial BMI formulas, a step-by-step worked example, the standard category table, and where BMI falls short as a measurement.',
+  title: 'How to Calculate BMI: Formula, Worked Example & Categories',
+  description: 'BMI = kg ÷ m², or lbs ÷ in² × 703. A step-by-step worked example in both units, the adult category table (18.5–24.9 is the healthy range), and where BMI falls short.',
   alternates: { canonical: 'https://convertdox.com/blog/how-to-calculate-bmi-accurately' },
   openGraph: {
     title: 'How to Calculate BMI Accurately',

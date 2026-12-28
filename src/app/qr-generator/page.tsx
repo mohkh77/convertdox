@@ -73,7 +73,7 @@ export default function QRGeneratorPage() {
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>📱</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>QR Code Generator</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Create free QR codes for URL, text, WiFi, and email. Download as PNG instantly.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Create free QR codes for URL, text, WiFi, and email. Download as PNG.</p>
           </div>
         </div>
       </div>
@@ -228,7 +228,7 @@ export default function QRGeneratorPage() {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         'name': 'QR Code Generator',
-        'description': 'Free QR code generator for URLs, text, WiFi credentials, and contact cards. Customizable colours, instant download.',
+        'description': 'Free QR code generator for URLs, text, WiFi credentials, and contact cards. Customizable colours, PNG download.',
         'url': 'https://convertdox.com/qr-generator',
         'applicationCategory': 'UtilityApplication',
         'operatingSystem': 'Any',

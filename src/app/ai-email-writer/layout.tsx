@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://convertdox.com/ai-email-writer' },
   openGraph: {
     title: 'AI Email Writer — Write Professional Emails Free',
-    description: 'Generate professional emails instantly with AI. Free, no signup.',
+    description: 'Generate professional emails with AI. Free, no signup.',
     url: 'https://convertdox.com/ai-email-writer',
     siteName: 'ConvertDox',
     type: 'website',

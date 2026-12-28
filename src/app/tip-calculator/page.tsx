@@ -34,7 +34,7 @@ export default function TipCalculatorPage() {
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🍽</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Tip Calculator</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Calculate tip and split the bill instantly. Never do restaurant math again.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Calculate tip and split the bill. Never do restaurant math again.</p>
           </div>
         </div>
       </div>
@@ -124,7 +124,7 @@ export default function TipCalculatorPage() {
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Tip Calculator</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Settle the bill in seconds — tip, split, and per-person totals, all live.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Settle the bill — tip, split, and per-person totals, all live.</p>
           <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Enter the bill total (pre-tip).</li>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 2:</strong> Choose a preset tip percentage (15%, 18%, 20%) or enter a custom number.</li>
@@ -178,7 +178,7 @@ export default function TipCalculatorPage() {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         'name': 'Tip Calculator',
-        'description': 'Free tip calculator with bill splitting. Calculates tip amount, total, and per-person share instantly.',
+        'description': 'Free tip calculator with bill splitting. Calculates tip amount, total, and per-person share.',
         'url': 'https://convertdox.com/tip-calculator',
         'applicationCategory': 'UtilityApplication',
         'operatingSystem': 'Any',

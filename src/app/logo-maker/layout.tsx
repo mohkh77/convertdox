@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Free Logo Maker - Create Text Logos Instantly',
-  description: 'Design a simple text or initials logo in seconds. Choose colors, shape, and font. Download as PNG. Free, no signup needed.',
+  title: 'Free Logo Maker - Create Simple Text Logos',
+  description: 'Design a simple text or initials logo. Choose colors, shape, and font. Download as PNG. Free, no signup needed.',
   alternates: { canonical: 'https://convertdox.com/logo-maker' },
   robots: { index: true, follow: true },
 }

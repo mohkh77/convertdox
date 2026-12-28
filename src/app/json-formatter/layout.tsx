@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   keywords: 'json formatter, json validator, json beautifier, json minifier, json viewer',
   openGraph: {
     title: 'Free JSON Formatter & Validator | ConvertDox',
-    description: 'Format, validate and minify JSON with syntax highlighting instantly.',
+    description: 'Format, validate and minify JSON with syntax highlighting.',
     url: 'https://convertdox.com/json-formatter',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free JSON Formatter | ConvertDox', description: 'Format, validate and minify JSON instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free JSON Formatter | ConvertDox', description: 'Format, validate and minify JSON.' },
   alternates: { canonical: 'https://convertdox.com/json-formatter' },
 }
 export default function JsonFormatterLayout({ children }: { children: React.ReactNode }) {

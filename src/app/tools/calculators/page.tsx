@@ -38,7 +38,7 @@ const CALC_TOOLS = [
   },
   {
     title: 'Discount Calculator',
-    desc: 'Find sale price and savings instantly from any discount.',
+    desc: 'Find sale price and savings from any discount.',
     href: '/discount-calculator',
     features: ['Original and sale price calc', 'Percentage discount finder', 'Savings amount display'],
   },
@@ -62,7 +62,7 @@ const CALC_TOOLS = [
   },
   {
     title: 'Salary Calculator',
-    desc: 'Convert hourly to annual salary and vice versa instantly.',
+    desc: 'Convert hourly to annual salary and vice versa.',
     href: '/salary-calculator',
     features: ['Hourly to annual conversion', 'Monthly and weekly rates', 'Overtime calculation'],
   },
@@ -77,12 +77,6 @@ const CALC_TOOLS = [
     desc: 'Calculate BMR and TDEE from age, height, weight and activity.',
     href: '/calorie-calculator',
     features: ['BMR using Mifflin-St Jeor', 'Activity level multiplier', 'Weight goal calorie targets'],
-  },
-  {
-    title: 'Pomodoro Timer',
-    desc: 'Focus timer with work and break intervals.',
-    href: '/pomodoro-timer',
-    features: ['25/5 Pomodoro intervals', 'Custom timer lengths', 'Session counter'],
   },
   {
     title: 'Bitrate Calculator',
@@ -100,7 +94,7 @@ const CALC_TOOLS = [
     title: 'Length Converter',
     desc: 'Convert mm, cm, m, km, ft, inches, miles and more.',
     href: '/length-converter',
-    features: ['Metric and imperial', 'Instant conversion', 'All common length units'],
+    features: ['Metric and imperial', 'All common length units'],
   },
   {
     title: 'Weight Converter',
@@ -112,13 +106,13 @@ const CALC_TOOLS = [
     title: 'Temperature Converter',
     desc: 'Convert between Celsius, Fahrenheit, Kelvin and more.',
     href: '/temperature-converter',
-    features: ['Celsius, Fahrenheit, Kelvin', 'Rankine and Réaumur support', 'Instant conversion'],
+    features: ['Celsius, Fahrenheit, Kelvin', 'Rankine and Réaumur support'],
   },
   {
     title: 'Volume Converter',
     desc: 'Convert ml, litres, cups, gallons, fluid ounces and more.',
     href: '/volume-converter',
-    features: ['Metric and imperial volumes', 'Cooking measurement support', 'Instant conversion'],
+    features: ['Metric and imperial volumes', 'Cooking measurement support'],
   },
   {
     title: 'Speed Converter',
@@ -168,6 +162,18 @@ const CALC_TOOLS = [
     href: '/fuel-cost',
     features: ['MPG & L/100km', 'Round trip option', 'Per-person cost'],
   },
+  {
+    title: 'Zakat Calculator',
+    desc: 'Calculate 2.5% Zakat on cash, gold and silver.',
+    href: '/zakat-calculator',
+    features: ['Live gold and silver prices', 'Gold and silver nisab thresholds', 'Cash, gold and silver'],
+  },
+  {
+    title: 'Pregnancy Calculator',
+    desc: 'Estimate your due date from your last menstrual period.',
+    href: '/pregnancy-due-date-calculator',
+    features: ['Current week and trimester', 'Estimated conception date', 'Key pregnancy milestones'],
+  },
 ] as const
 
 export default function CalculatorsPage() {
@@ -179,7 +185,7 @@ export default function CalculatorsPage() {
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '80px 24px 64px', textAlign: 'center' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '999px', padding: '5px 16px', fontSize: '13px', color: 'rgba(255,255,255,0.85)', marginBottom: '28px' }}>
-            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>29 TOOLS</span>
+            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>{CALC_TOOLS.length} TOOLS</span>
             Calculators &amp; Converters
           </div>
           <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,5vw,52px)', fontWeight: 800, color: 'white', lineHeight: 1.15, letterSpacing: '-0.5px', margin: '0 0 18px' }}>
@@ -198,7 +204,7 @@ export default function CalculatorsPage() {
         <div style={{ marginBottom: '40px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#E85D04', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '10px' }}>Calculators &amp; Converters</div>
           <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 12px' }}>All Calculators</h2>
-          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>29 free calculators and converters for everyday maths and measurements.</p>
+          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>{CALC_TOOLS.length} free calculators and converters for everyday maths and measurements.</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '20px' }}>

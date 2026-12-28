@@ -60,7 +60,7 @@ export default function PDFPageCounterPage() {
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>📄</div>
           <div>
             <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>PDF Page Counter</h1>
-            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Count the exact number of pages in any PDF file instantly</p>
+            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Count the exact number of pages in any PDF file</p>
           </div>
         </div>
       </div>
@@ -148,12 +148,12 @@ export default function PDFPageCounterPage() {
         </div>
 
         <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1.5px solid #e2e8f0' }}>
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>PDF Page Counter — Instant & Accurate</h2>
+          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>PDF Page Counter — Accurate Page Counts</h2>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
-            Need to know exactly how many pages are in a PDF? Our free PDF page counter gives you an instant, accurate count without needing to open the file in a PDF viewer. This is especially useful for large documents, scanned books, legal filings, or print job estimation.
+            Need to know exactly how many pages are in a PDF? Our free PDF page counter gives you an accurate count without needing to open the file in a PDF viewer. This is especially useful for large documents, scanned books, legal filings, or print job estimation.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
-            Simply upload your PDF file (up to 100 MB), click &quot;Count Pages,&quot; and you&apos;ll get the exact page count along with the file name and size within seconds. The tool works with any valid PDF file including scanned documents, encrypted PDFs (if not password-protected), multi-section PDFs, and PDFs with embedded fonts or images.
+            Simply upload your PDF file (up to 100 MB), click &quot;Count Pages,&quot; and you&apos;ll get the exact page count along with the file name and size. The tool works with any valid PDF file including scanned documents, encrypted PDFs (if not password-protected), multi-section PDFs, and PDFs with embedded fonts or images.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8 }}>
             Common use cases: calculating printing costs (many print shops charge per page), verifying document completeness before submission, checking if a PDF was corrupted or truncated, and estimating reading or processing time. Our PDF page counter is 100% free with no account required.

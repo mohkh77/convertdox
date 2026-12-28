@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   keywords: 'text case converter, uppercase, lowercase, title case, camelCase, snake_case',
   openGraph: {
     title: 'Free Text Case Converter | ConvertDox',
-    description: 'Convert text between uppercase, lowercase, title case, camelCase and more instantly.',
+    description: 'Convert text between uppercase, lowercase, title case, camelCase and more.',
     url: 'https://convertdox.com/text-case-converter',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Text Case Converter | ConvertDox', description: 'Convert text case instantly — UPPER, lower, Title, camelCase.' },
+  twitter: { card: 'summary_large_image', title: 'Free Text Case Converter | ConvertDox', description: 'Convert text case — UPPER, lower, Title, camelCase.' },
   alternates: { canonical: 'https://convertdox.com/text-case-converter' },
 }
 export default function TextCaseConverterLayout({ children }: { children: React.ReactNode }) {

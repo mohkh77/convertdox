@@ -101,7 +101,7 @@ export default function WordCounterPage() {
               Word & Character Counter
             </h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0', lineHeight: 1.5 }}>
-              Paste your text below — word count, reading time, and more update instantly.
+              Paste your text below — word count, reading time, and more update as you type.
             </p>
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function WordCounterPage() {
               <textarea
                 value={text}
                 onChange={e => setText(e.target.value)}
-                placeholder="Paste or type your text here...&#10;&#10;Word count, character count, reading time, and more will update instantly as you type."
+                placeholder="Paste or type your text here...&#10;&#10;Word count, character count, reading time, and more will update as you type."
                 style={{ width: '100%', minHeight: '320px', padding: '20px', border: 'none', outline: 'none', resize: 'vertical', fontFamily: 'inherit', fontSize: '15px', color: '#0F2A4A', lineHeight: '1.75', background: 'transparent' }}
               />
               {/* Bottom status bar */}
@@ -334,7 +334,7 @@ export default function WordCounterPage() {
 
         <section>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>Why Use the ConvertDox Word Counter?</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Most word-counting tools online are either buried under ads or send your text to a server for &ldquo;processing.&rdquo; The ConvertDox Word Counter does neither. Every keystroke is measured locally in your browser — your draft never leaves your machine, which matters when you&apos;re working on something confidential like a legal brief, a job application, or unreleased copy. The tool shows the numbers you actually need on a single screen: total words, characters with and without spaces, sentences, paragraphs, lines, reading time, speaking time, unique words, longest word, and average word length. A second tab surfaces word density — the top eight terms in your text and how often each appears, which is the fastest way to catch repetition before an editor does. The third tab consolidates the readability details for a quick before-and-after when you&apos;re tightening prose. Because it&apos;s a static page, it loads instantly and works on every device — phone, tablet, laptop, Chromebook. There&apos;s no account to make, no premium tier to hit, no usage cap. Bookmark it once and the live counter is one click away whenever you need to know if your essay is going to fit, your blog post is the right length, or your tweet is under 280 characters.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7' }}>Most word-counting tools online are either buried under ads or send your text to a server for &ldquo;processing.&rdquo; The ConvertDox Word Counter does neither. Every keystroke is measured locally in your browser — your draft never leaves your machine, which matters when you&apos;re working on something confidential like a legal brief, a job application, or unreleased copy. The tool shows the numbers you actually need on a single screen: total words, characters with and without spaces, sentences, paragraphs, lines, reading time, speaking time, unique words, longest word, and average word length. A second tab surfaces word density — the top eight terms in your text and how often each appears, which is the fastest way to catch repetition before an editor does. The third tab consolidates the readability details for a quick before-and-after when you&apos;re tightening prose. Because it&apos;s a static page, it loads and works on every device — phone, tablet, laptop, Chromebook. There&apos;s no account to make, no premium tier to hit, no usage cap. Bookmark it once and the live counter is one click away whenever you need to know if your essay is going to fit, your blog post is the right length, or your tweet is under 280 characters.</p>
         </section>
       </div>
 

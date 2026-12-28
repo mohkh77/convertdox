@@ -14,7 +14,7 @@ const OTHER_CATS = [
 const TEXT_TOOLS = [
   {
     title: 'Word Counter',
-    desc: 'Count words, characters, sentences, paragraphs and reading time instantly.',
+    desc: 'Count words, characters, sentences, paragraphs and reading time.',
     href: '/word-counter',
     features: ['Real-time word & character count', 'Reading & speaking time estimate', 'Word frequency analysis'],
   },
@@ -28,7 +28,7 @@ const TEXT_TOOLS = [
     title: 'Text Case Converter',
     desc: 'Convert text between UPPER, lower, Title, camelCase, snake_case and more.',
     href: '/text-case-converter',
-    features: ['8 case formats supported', 'Instant conversion preview', 'One-click copy to clipboard'],
+    features: ['8 case formats supported', 'Live conversion preview', 'One-click copy to clipboard'],
   },
   {
     title: 'Lorem Ipsum Generator',
@@ -46,7 +46,7 @@ const TEXT_TOOLS = [
     title: 'Reverse Text',
     desc: 'Reverse characters, words, or flip text upside down.',
     href: '/reverse-text',
-    features: ['Reverse characters or words', 'Upside-down text mode', 'Instant copy to clipboard'],
+    features: ['Reverse characters or words', 'Upside-down text mode', 'One-click copy to clipboard'],
   },
   {
     title: 'Remove Duplicates',
@@ -74,7 +74,7 @@ const TEXT_TOOLS = [
   },
   {
     title: 'Strip HTML Tags',
-    desc: 'Extract plain text from HTML — remove all tags instantly.',
+    desc: 'Extract plain text from HTML — remove all tags.',
     href: '/strip-html',
     features: ['Remove all HTML tags', 'Preserve line breaks option', 'Works with any HTML input'],
   },
@@ -82,7 +82,7 @@ const TEXT_TOOLS = [
     title: 'Quote Generator',
     desc: 'Famous quotes by category — inspiration at a click.',
     href: '/quote-generator',
-    features: ['Hundreds of curated quotes', 'Filter by category or author', 'Copy or share instantly'],
+    features: ['Hundreds of curated quotes', 'Filter by category or author', 'Copy or share'],
   },
   {
     title: 'Lorem Ipsum Advanced',
@@ -94,7 +94,7 @@ const TEXT_TOOLS = [
     title: 'Words to Number',
     desc: '"five hundred" converts to 500 — spoken English to digits.',
     href: '/words-to-number',
-    features: ['Full English number words', 'Handles large numbers', 'Instant conversion'],
+    features: ['Full English number words', 'Handles large numbers'],
   },
   {
     title: 'Text Diff Checker',
@@ -122,7 +122,7 @@ const TEXT_TOOLS = [
   },
   {
     title: 'Text to Speech',
-    desc: 'Convert any text to spoken audio directly in your browser using the Web Speech API.',
+    desc: 'Convert any text to spoken audio with your browser\'s built-in voices (Web Speech API).',
     href: '/text-to-speech',
     features: ['Voice selector', 'Speed & pitch control', 'No download needed'],
   },
@@ -136,13 +136,31 @@ const TEXT_TOOLS = [
     title: 'Letter Spacing Generator',
     desc: 'Add spaces, dots, dashes, or underscores between letters for social media bios and design.',
     href: '/letter-spacing',
-    features: ['5 spacing styles', 'Custom separator', 'Copy instantly'],
+    features: ['5 spacing styles', 'Custom separator', 'Copy'],
   },
   {
     title: 'Sentence Counter',
     desc: 'Count sentences, calculate readability scores, and analyze your writing at the sentence level.',
     href: '/sentence-counter',
     features: ['Flesch reading score', 'Grade level', 'Per-sentence breakdown'],
+  },
+  {
+    title: 'Number to Words',
+    desc: 'Convert numbers to written English words.',
+    href: '/number-to-words',
+    features: ['US and UK English', 'Title case option', 'Numbers up to billions'],
+  },
+  {
+    title: 'Roman Numeral Converter',
+    desc: 'Convert numbers to Roman numerals and back.',
+    href: '/roman-numerals',
+    features: ['Supports 1–3999', 'Shows the breakdown', 'Reference chart'],
+  },
+  {
+    title: 'Detailed Word Counter',
+    desc: 'Count words and analyse your writing in detail.',
+    href: '/detailed-word-counter',
+    features: ['Reading and speaking time', 'Unique word count', 'Readability score'],
   },
 ] as const
 
@@ -155,7 +173,7 @@ export default function TextToolsPage() {
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '80px 24px 64px', textAlign: 'center' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '999px', padding: '5px 16px', fontSize: '13px', color: 'rgba(255,255,255,0.85)', marginBottom: '28px' }}>
-            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>22 TOOLS</span>
+            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>{TEXT_TOOLS.length} TOOLS</span>
             Text Utilities
           </div>
           <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,5vw,52px)', fontWeight: 800, color: 'white', lineHeight: 1.15, letterSpacing: '-0.5px', margin: '0 0 18px' }}>
@@ -174,7 +192,7 @@ export default function TextToolsPage() {
         <div style={{ marginBottom: '40px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#E85D04', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '10px' }}>Text Tools</div>
           <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 12px' }}>All Text Tools</h2>
-          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>15 free tools for writers, students, developers, and everyone in between.</p>
+          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>{TEXT_TOOLS.length} free tools for writers, students, developers, and everyone in between.</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '20px' }}>

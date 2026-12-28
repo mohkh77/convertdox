@@ -107,7 +107,7 @@ export default function PdfToJpgPage() {
       <ToolPageSEO
         toolName="PDF to JPG"
         whatIs="Converting PDF to JPG means turning the pages of a PDF document into individual JPG image files — one image per page. This is useful when you need to use a PDF page as a picture: posting it on social media, embedding it in a presentation, displaying it on a website, or sharing it where images work better than documents. A PDF to JPG converter renders each page as a high-quality image you can use anywhere images are supported."
-        whatIsExtended={`There are good reasons to turn a PDF into images rather than keep it as a document. Images are easier to preview, embed, and post — they display instantly without a PDF reader, and they can't be edited as easily, which is useful for sharing final versions. ConvertDox converts each page to a clear JPG. ${FILE_HANDLING.server} For multi-page PDFs, you get an image for each page, with no watermark added.`}
+        whatIsExtended={`There are good reasons to turn a PDF into images rather than keep it as a document. Images are easier to preview, embed, and post — they display without a PDF reader, and they can't be edited as easily, which is useful for sharing final versions. ConvertDox converts each page to a clear JPG. ${FILE_HANDLING.server} For multi-page PDFs, you get an image for each page, with no watermark added.`}
         howToUse={[
           'Upload the PDF you want to convert by clicking the upload area or dragging the file in',
           'Click Convert to JPG — each page is rendered as a separate JPG image at 150 DPI',

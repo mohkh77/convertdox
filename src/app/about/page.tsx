@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import NavBar from '@/components/NavBar'
-import { TOOL_COUNT_LABEL } from '@/lib/tools'
+import { TOOL_COUNT_LABEL, toolCount } from '@/lib/tools'
 import { SITE_FILE_HANDLING } from '@/lib/file-handling'
 
 export const metadata = {
@@ -36,7 +36,7 @@ export default function AboutPage() {
             ConvertDox was built on a simple belief: <strong>essential online tools should be free, fast, and accessible to everyone</strong>. We saw people paying for basic utilities, watching annoying ads, creating accounts, and waiting for slow uploads just to compress a PDF or convert an image.
           </p>
           <p style={{ fontSize: '16px', color: '#334155', lineHeight: 1.7, margin: 0 }}>
-            We set out to build something better — a single platform with every tool you need, that respects your privacy, doesn&apos;t store your files, and works instantly without sign-ups or paywalls.
+            We set out to build something better — a single platform with every tool you need, that respects your privacy, deletes uploaded files within an hour, and works without sign-ups or paywalls.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ export default function AboutPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '20px', marginBottom: '32px' }}>
           <StatCard number={TOOL_COUNT_LABEL} label="Free Tools" />
           <StatCard number="100%" label="Free Forever" />
-          <StatCard number="0" label="Files Stored" />
+          <StatCard number="1 hour" label="Max File Storage" />
           <StatCard number="∞" label="Uses Per Day" />
         </div>
 
@@ -54,22 +54,22 @@ export default function AboutPage() {
             What ConvertDox Offers
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '20px' }}>
-            <Category icon="📄" title="PDF Tools" count="26 tools"
-              items="Merge, Split, Compress, Convert PDF↔Word/Excel/PPT/JPG, Sign, Watermark, Page Numbers, OCR, and more" />
-            <Category icon="🖼️" title="Image Tools" count="24 tools"
+            <Category icon="📄" title="PDF Tools" count={`${toolCount('pdf')} tools`}
+              items="Merge, Split, Compress, Rotate, Convert PDF↔Word/Excel/PowerPoint/JPG, Sign, Annotate, Page Numbers, Unlock, Protect, and more" />
+            <Category icon="🖼️" title="Image Tools" count={`${toolCount('image')} tools`}
               items="Compress, Resize, Convert (HEIC, WebP, SVG), Crop, Rotate, Watermark, Background Remover, EXIF Stripper, Batch Processing" />
-            <Category icon="🤖" title="AI Tools" count="8 tools"
+            <Category icon="🤖" title="AI Tools" count={`${toolCount('ai')} tools`}
               items="AI Summarizer, Grammar Checker, Paraphraser, Resume Improver, Cover Letter Generator, Email Writer, Translator, Tone Changer" />
-            <Category icon="📝" title="Document Generators" count="8 tools"
-              items="Invoice, Receipt, Quote, Purchase Order, Business Card, Letterhead, Resume Builder, Logo Maker" />
-            <Category icon="🔢" title="Calculators" count="15+ tools"
-              items="EMI, Mortgage, BMI, Age, Pregnancy Due Date, Tip, Discount, Percentage, Tax, Currency" />
-            <Category icon="💻" title="Developer Tools" count="20+ tools"
-              items="JSON Formatter, Base64 Encoder, URL Encoder, Regex Tester, CSS Gradient, Color Picker, Hash Generator" />
-            <Category icon="🔤" title="Text Tools" count="15+ tools"
+            <Category icon="📝" title="Document Generators" count={`${toolCount('docs')} tools`}
+              items="Invoice, Receipt, Purchase Order, Business Card, Letterhead, Resume Builder" />
+            <Category icon="🔢" title="Calculators" count={`${toolCount('calc')} tools`}
+              items="BMI, Age, Pregnancy Due Date, Tip, Discount, Percentage, Tax, Salary, Investment, Unit Converters" />
+            <Category icon="💻" title="Developer Tools" count={`${toolCount('dev')} tools`}
+              items="JSON Formatter, Base64 Encoder, URL Encoder, Regex Tester, JWT Decoder, Hash Generator, CSS Grid Generator" />
+            <Category icon="🔤" title="Text Tools" count={`${toolCount('text')} tools`}
               items="Word Counter, Case Converter, Lorem Ipsum, Markdown Editor, Text Diff, Find & Replace" />
-            <Category icon="🔍" title="OCR & Utilities" count="10+ tools"
-              items="Image to Text, PDF OCR, QR Reader/Generator, YouTube Thumbnail, Passport Photo, Favicon Generator" />
+            <Category icon="🔍" title="OCR & Utilities" count={`${toolCount('ocr', 'util', 'specialty', 'qr')} tools`}
+              items="Image to Text, PDF OCR, Video to Text, QR Reader/Generator, YouTube Thumbnail, Passport Photo, Favicon from Image" />
           </div>
         </div>
 
@@ -83,10 +83,10 @@ export default function AboutPage() {
               text="No hidden costs, no premium tiers, no credit card required. Every tool, free for everyone." />
             <Feature icon="🔒" title="Privacy First"
               text={`${SITE_FILE_HANDLING} We never sell your files or what you type.`} />
-            <Feature icon="⚡" title="Lightning Fast"
-              text="Most tools work instantly in your browser. Heavy processing happens on our optimized servers." />
+            <Feature icon="⚡" title="In Your Browser Where Possible"
+              text="Most tools work in your browser. File conversions and AI tools send your input to our servers." />
             <Feature icon="📱" title="Works Everywhere"
-              text="No downloads, no installations. Use ConvertDox on any device with a web browser." />
+              text="No downloads, no installations. Most tools work on any device with a modern web browser." />
             <Feature icon="🚫" title="No Sign-Up Required"
               text="Jump in and start using any tool immediately. No accounts, no emails, no friction." />
             <Feature icon="🌍" title="Available 24/7"

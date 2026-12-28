@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   keywords: 'age calculator, birthday calculator, zodiac sign calculator, how old am I',
   openGraph: {
     title: 'Free Age Calculator | ConvertDox',
-    description: 'Calculate your exact age, zodiac sign and next birthday countdown instantly.',
+    description: 'Calculate your exact age, zodiac sign and next birthday countdown.',
     url: 'https://convertdox.com/age-calculator',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Age Calculator | ConvertDox', description: 'Find your exact age, zodiac sign and next birthday instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Age Calculator | ConvertDox', description: 'Find your exact age, zodiac sign and next birthday.' },
   alternates: { canonical: 'https://convertdox.com/age-calculator' },
 }
 export default function AgeCalculatorLayout({ children }: { children: React.ReactNode }) {

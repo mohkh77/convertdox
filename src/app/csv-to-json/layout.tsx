@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'CSV to JSON Converter — Free Online Tool',
-  description: 'Convert CSV files to JSON format instantly. Supports custom delimiters, headers, pretty print, and download. Free online CSV converter.',
+  description: 'Convert CSV files to JSON format. Supports custom delimiters, headers, pretty print, and download. Free online CSV converter.',
   keywords: 'csv to json, csv converter, csv parser, json formatter',
-  openGraph: { title: 'CSV to JSON Converter | ConvertDox', description: 'Convert CSV to JSON instantly online.', url: 'https://convertdox.com/csv-to-json', siteName: 'ConvertDox', type: 'website' },
-  twitter: { card: 'summary_large_image', title: 'CSV to JSON | ConvertDox', description: 'Convert CSV to JSON instantly.' },
+  openGraph: { title: 'CSV to JSON Converter | ConvertDox', description: 'Convert CSV to JSON online.', url: 'https://convertdox.com/csv-to-json', siteName: 'ConvertDox', type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'CSV to JSON | ConvertDox', description: 'Convert CSV to JSON.' },
   alternates: { canonical: 'https://convertdox.com/csv-to-json' },
 }
 export default function Layout({ children }: { children: React.ReactNode }) { return <>{children}</> }

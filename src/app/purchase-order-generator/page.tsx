@@ -179,7 +179,7 @@ export default function PurchaseOrderGeneratorPage() {
             POs are essential for businesses of all sizes to manage procurement, control spending, and maintain accurate financial records. They help avoid disputes by clearly specifying quantities, prices, delivery dates, and payment terms upfront.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8 }}>
-            Our free purchase order generator creates professionally formatted PDFs that you can email directly to vendors. All calculation is automatic — just enter your items and the subtotals, tax, and total are calculated instantly. No account needed, completely free.
+            Our free purchase order generator creates professionally formatted PDFs that you can email directly to vendors. All calculation is automatic — just enter your items and the subtotals, tax, and total are calculated. No account needed, completely free.
           </p>
         </div>
       </div>

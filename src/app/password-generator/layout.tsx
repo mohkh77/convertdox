@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Free Password Generator — Cryptographically Secure',
-  description: 'Generate strong, cryptographically secure passwords instantly. Customise length, characters, symbols. Free password generator, no signup.',
+  description: 'Generate strong, cryptographically secure passwords. Customise length, characters, symbols. Free password generator, no signup.',
   keywords: 'password generator, secure password, strong password, random password generator',
   openGraph: {
     title: 'Free Password Generator | ConvertDox',
-    description: 'Generate cryptographically secure passwords with custom settings instantly.',
+    description: 'Generate cryptographically secure passwords with custom settings.',
     url: 'https://convertdox.com/password-generator',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Password Generator | ConvertDox', description: 'Generate strong, secure passwords instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Password Generator | ConvertDox', description: 'Generate strong, secure passwords.' },
   alternates: { canonical: 'https://convertdox.com/password-generator' },
 }
 export default function PasswordGeneratorLayout({ children }: { children: React.ReactNode }) {

@@ -130,7 +130,7 @@ export default function QrReaderPage() {
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Read a QR Code</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Take a screenshot or photo of the QR code.','Upload the image here.','Click "Decode QR Code" — the text is extracted instantly.','Copy the decoded text and use it.'].map((s,i) => (
+            {['Take a screenshot or photo of the QR code.','Upload the image here.','Click "Decode QR Code" — the text is extracted.','Copy the decoded text and use it.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
             ))}
           </ol>

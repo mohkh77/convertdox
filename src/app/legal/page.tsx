@@ -2,8 +2,8 @@ import Link from 'next/link'
 import NavBar from '@/components/NavBar'
 
 export const metadata = {
-  title: 'Legal & Policies',
-  description: 'ConvertDox legal centre: privacy policy, terms of service, cookie policy, file security, DMCA, acceptable use, and disclaimers.',
+  title: 'Legal & Policies — Privacy, Terms, Cookies, File Deletion',
+  description: 'All ConvertDox policies in one place: privacy policy, terms of service, cookie policy, how uploaded files are deleted within 1 hour, DMCA, acceptable use and disclaimers.',
   alternates: { canonical: 'https://convertdox.com/legal' },
 }
 

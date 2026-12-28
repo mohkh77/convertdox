@@ -86,7 +86,7 @@ export default function YouTubeThumbnailPage() {
       {/* Trust strip */}
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '16px 24px 0' }}>
         <div style={{ background: '#F0FDF4', border: '1.5px solid #BBF7D0', borderRadius: '12px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' as const, justifyContent: 'center' }}>
-          {[{ icon: '🔒', text: 'URLs not stored' }, { icon: '🛡', text: 'HTTPS only' }, { icon: '⚡', text: 'Instant results' }, { icon: '🆓', text: '100% free' }].map(item => (
+          {[{ icon: '🔒', text: 'URLs not stored' }, { icon: '🛡', text: 'HTTPS only' }, { icon: '🆓', text: '100% free' }].map(item => (
             <span key={item.text} style={{ fontSize: '13px', color: '#166534', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}><span style={{ fontSize: '16px' }}>{item.icon}</span>{item.text}</span>
           ))}
         </div>
@@ -173,7 +173,7 @@ export default function YouTubeThumbnailPage() {
             {[
               'Copy the YouTube video URL from your browser or the YouTube app.',
               'Paste it into the input above and check the acknowledgment box.',
-              'Click "Get Thumbnails" — all available sizes appear instantly.',
+              'Click "Get Thumbnails" — all available sizes appear as you type.',
               'Click Download next to the resolution you need.',
             ].map((s, i) => (
               <li key={i} style={{ marginBottom: '10px' }}><strong style={{ color: '#0F2A4A' }}>Step {i + 1}:</strong> {s}</li>

@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Free CSS Gradient Generator — Build Beautiful Gradients',
-  description: 'Create beautiful CSS gradients visually. Customise colours, direction and angle. Copy CSS code instantly. Free CSS gradient generator.',
+  description: 'Create beautiful CSS gradients visually. Customise colours, direction and angle. Copy CSS code. Free CSS gradient generator.',
   keywords: 'css gradient generator, linear gradient, radial gradient, gradient maker, css background',
   openGraph: {
     title: 'Free CSS Gradient Generator | ConvertDox',
-    description: 'Build beautiful CSS gradients visually and copy the code instantly.',
+    description: 'Build beautiful CSS gradients visually and copy the code.',
     url: 'https://convertdox.com/css-gradient',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free CSS Gradient Generator | ConvertDox', description: 'Create beautiful CSS gradients and copy the code instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free CSS Gradient Generator | ConvertDox', description: 'Create beautiful CSS gradients and copy the code.' },
   alternates: { canonical: 'https://convertdox.com/css-gradient' },
 }
 export default function CssGradientLayout({ children }: { children: React.ReactNode }) {

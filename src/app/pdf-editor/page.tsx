@@ -250,7 +250,7 @@ export default function PdfEditorPage() {
 
             {/* Privacy note */}
             <div style={{ marginBottom: '20px', fontSize: '12px', color: '#94a3b8', lineHeight: 1.5 }}>
-              Your file is held securely on our server only while you edit. {FILE_HANDLING.server} Use &quot;Delete my file now&quot; to remove it instantly.
+              Your file is held securely on our server only while you edit. {FILE_HANDLING.server} Use &quot;Delete my file now&quot; to remove it.
             </div>
 
             {/* Page grid */}

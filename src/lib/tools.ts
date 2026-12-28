@@ -44,7 +44,7 @@ export const TOOLS: Tool[] = [
   { iconType:'bmi',             title:'BMI Calculator',          desc:'Body mass index — metric & imperial',     href:'/bmi-calculator',            cat:'calc', processing:'none' },
   { iconType:'percentage',      title:'Percentage Calculator',   desc:'5 types of percentage calculations',      href:'/percentage-calculator',     cat:'calc', processing:'none' },
   { iconType:'age',             title:'Age Calculator',          desc:'Exact age + zodiac + next birthday',      href:'/age-calculator',            cat:'calc', processing:'none' },
-  { iconType:'discount',        title:'Discount Calculator',     desc:'Find sale price and savings instantly',   href:'/discount-calculator',       cat:'calc', processing:'none' },
+  { iconType:'discount',        title:'Discount Calculator',     desc:'Find sale price and savings',   href:'/discount-calculator',       cat:'calc', processing:'none' },
   { iconType:'unit',            title:'Unit Converter',          desc:'Length, weight, temperature & more',      href:'/unit-converter',            cat:'calc', processing:'none' },
   // Security
   { iconType:'password',        title:'Password Generator',      desc:'Cryptographically secure passwords',      href:'/password-generator',        cat:'security', processing:'none' },
@@ -70,7 +70,7 @@ export const TOOLS: Tool[] = [
   // Calculators (new)
   { iconType:'timezone',   title:'Time Zone Converter',      desc:'Convert times between any time zones',        href:'/timezone-converter',   cat:'calc', processing:'none' },
   { iconType:'date-diff',  title:'Date Difference',          desc:'Days, weeks, months between two dates',       href:'/date-difference',      cat:'calc', processing:'none' },
-  { iconType:'salary',     title:'Salary Calculator',        desc:'Convert hourly ↔ annual salary instantly',    href:'/salary-calculator',    cat:'calc', processing:'none' },
+  { iconType:'salary',     title:'Salary Calculator',        desc:'Convert hourly ↔ annual salary',    href:'/salary-calculator',    cat:'calc', processing:'none' },
   { iconType:'gpa',        title:'GPA Calculator',           desc:'Calculate GPA from course grades',            href:'/gpa-calculator',       cat:'calc', processing:'none' },
   { iconType:'calorie',    title:'Calorie Calculator',       desc:'BMR & TDEE from age, height & weight',        href:'/calorie-calculator',   cat:'calc', processing:'none' },
   { iconType:'pomodoro',   title:'Pomodoro Timer',           desc:'Focus timer with work & break intervals',     href:'/pomodoro-timer',       cat:'fun', processing:'none' },
@@ -130,12 +130,12 @@ export const TOOLS: Tool[] = [
   { iconType:'beautifier',   title:'Code Beautifier',         desc:'Format HTML, CSS, JS, SQL, XML, JSON',      href:'/code-beautifier',       cat:'dev', processing:'browser' },
   { iconType:'words-num',    title:'Words to Number',         desc:'"five hundred" converts to 500',            href:'/words-to-number',       cat:'text', processing:'browser' },
   { iconType:'ascii',        title:'ASCII Art Generator',     desc:'Convert text to ASCII art fonts',           href:'/ascii-art',             cat:'fun', processing:'none' },
-  // Batch 5 — New 20 tools
+  // Batch 5
   { iconType:'anagram',      title:'Anagram Generator',       desc:'Generate letter rearrangements from any word',            href:'/anagram-generator',           cat:'text', processing:'browser' },
   { iconType:'palindrome',   title:'Palindrome Checker',      desc:'Check if text reads same forwards and backwards',         href:'/palindrome-checker',          cat:'text', processing:'browser' },
   { iconType:'word-freq',    title:'Word Frequency Counter',  desc:'Count word occurrences and visualize frequency',          href:'/word-frequency',              cat:'text', processing:'browser' },
   { iconType:'tts',          title:'Text to Speech',          desc:'Convert text to spoken audio via browser',                href:'/text-to-speech',              cat:'text', processing:'none', thirdParty:true },
-  { iconType:'stt',          title:'Speech to Text',          desc:'Voice transcription in your browser',                     href:'/speech-to-text',              cat:'text', processing:'none', thirdParty:true },
+  { iconType:'stt',          title:'Speech to Text',          desc:'Voice transcription via your browser',                    href:'/speech-to-text',              cat:'text', processing:'none', thirdParty:true },
   { iconType:'letter-space', title:'Letter Spacing Generator',desc:'Add spaces/separators between letters',                   href:'/letter-spacing',              cat:'text', processing:'browser' },
   { iconType:'sentence',     title:'Sentence Counter',        desc:'Sentence stats and readability scores',                   href:'/sentence-counter',            cat:'text', processing:'browser' },
   { iconType:'word-counter', title:'Detailed Word Counter',   desc:'Analyze text in detail',                                  href:'/detailed-word-counter',       cat:'text', processing:'browser' },
@@ -224,7 +224,7 @@ export const TOOLS: Tool[] = [
 
   // === Document Tools ===
   { iconType:'invoice',      title:'Invoice Generator',    desc:'Create professional invoices',            href:'/invoice-generator',           cat:'docs', processing:'server' },
-  { iconType:'receipt',      title:'Receipt Generator',    desc:'Generate receipts instantly',             href:'/receipt-generator',           cat:'docs', processing:'server' },
+  { iconType:'receipt',      title:'Receipt Generator',    desc:'Generate receipts',             href:'/receipt-generator',           cat:'docs', processing:'server' },
   { iconType:'po',           title:'Purchase Order',       desc:'Create purchase orders',                  href:'/purchase-order-generator',    cat:'docs', processing:'server' },
   { iconType:'letterhead',   title:'Letterhead Generator', desc:'Design business letterheads',             href:'/letterhead-generator',        cat:'docs', processing:'server' },
   { iconType:'resume',       title:'Resume Builder',       desc:'Build professional resumes',              href:'/resume-builder',              cat:'docs', processing:'server' },
@@ -236,7 +236,7 @@ export const TOOLS: Tool[] = [
   { iconType:'yt-thumb',     title:'YouTube Thumbnail',    desc:'Download YouTube thumbnails',             href:'/youtube-thumbnail',           cat:'util', processing:'none', thirdParty:true },
 
   // === AI Tools ===
-  { iconType:'ai', title:'AI Summarizer',             desc:'Summarize long text instantly',        href:'/ai-summarizer',       cat:'ai', processing:'ai' },
+  { iconType:'ai', title:'AI Summarizer',             desc:'Summarize long text',        href:'/ai-summarizer',       cat:'ai', processing:'ai' },
   { iconType:'ai', title:'AI Grammar Checker',        desc:'Fix grammar and spelling errors',      href:'/ai-grammar',          cat:'ai', processing:'ai' },
   { iconType:'ai', title:'AI Paraphraser',            desc:'Rewrite text in different styles',     href:'/ai-paraphraser',      cat:'ai', processing:'ai' },
   { iconType:'ai', title:'AI Resume Improver',        desc:'Enhance resume bullet points',         href:'/ai-resume-improver',  cat:'ai', processing:'ai' },
@@ -249,15 +249,20 @@ export const TOOLS: Tool[] = [
 // Single source of truth for the tool count shown anywhere on the site (titles, meta, footer, ...).
 // TOOL_COUNT is exact; TOOL_COUNT_LABEL rounds down to the nearest 10 ("180+") so it stays true as tools are added.
 export const TOOL_COUNT = TOOLS.length
+
+/** Number of registered tools in the given categories (ids from CATS). */
+export function toolCount(...cats: string[]): number {
+  return TOOLS.filter(t => cats.includes(t.cat)).length
+}
 export const TOOL_COUNT_LABEL = `${Math.floor(TOOL_COUNT / 10) * 10}+`
 
 export const COMING: ComingTool[] = [
   { icon:'📄', title:'PDF to Word',         desc:'Convert PDF to editable Word' },
-  { icon:'🖼', title:'Image Compressor',    desc:'Reduce image size instantly' },
+  { icon:'🖼', title:'Image Compressor',    desc:'Reduce image size' },
   { icon:'✂️', title:'Background Remover',  desc:'AI removes image backgrounds' },
   { icon:'🌐', title:'IP Address Lookup',   desc:'Find IP location info' },
   { icon:'📧', title:'Email Validator',     desc:'Validate email addresses' },
-  { icon:'🔑', title:'MD5 Hash Generator',  desc:'Generate MD5 hashes instantly' },
+  { icon:'🔑', title:'MD5 Hash Generator',  desc:'Generate MD5 hashes' },
   { icon:'📋', title:'HTML Formatter',      desc:'Beautify HTML code' },
 ]
 

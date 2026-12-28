@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { toolCount } from '@/lib/tools'
 
 export const metadata: Metadata = {
   title: 'Calculators & Converters — BMI, Tip, Loan, Unit & More',
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: 'Calculators & Converters | ConvertDox',
-    description: 'Free online calculators and converters — 20+ tools for everyday math.',
+    description: `Free online calculators and converters — ${toolCount('calc')} tools for everyday math.`,
     url: 'https://convertdox.com/tools/calculators',
   },
 }

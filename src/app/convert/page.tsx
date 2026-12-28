@@ -93,14 +93,14 @@ function ConvertContent() {
               <div style={{ fontSize:'14px', fontWeight:700, color:'#0F2A4A', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' as const }}>{fileInfo.name}</div>
               <div style={{ fontSize:'12px', color:'#64748b' }}>{fileSizeMB} MB · Ready to convert</div>
             </div>
-            <div style={{ background:'#F0FDF4', color:'#166534', padding:'5px 12px', borderRadius:'999px', fontSize:'12px', fontWeight:700, whiteSpace:'nowrap' as const }}>✓ Uploaded</div>
+            <div style={{ background:'#F0FDF4', color:'#166534', padding:'5px 12px', borderRadius:'999px', fontSize:'12px', fontWeight:700, whiteSpace:'nowrap' as const }}>✓ Selected</div>
           </div>
         )}
 
         {/* Heading */}
         <div style={{ textAlign:'center' as const, marginBottom:'24px' }}>
-          <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'6px' }}>Great Job! 🎉</div>
-          <div style={{ fontSize:'15px', color:'#64748b' }}>Which format do you want to convert to?</div>
+          <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', margin:'0 0 6px' }}>Choose a format to convert to</h1>
+          <div style={{ fontSize:'15px', color:'#64748b' }}>Each option opens the matching ConvertDox tool. Most tool pages show whether that tool works in your browser or uploads the file.</div>
         </div>
 
         {/* Format grid */}

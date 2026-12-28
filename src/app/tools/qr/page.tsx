@@ -16,7 +16,7 @@ const QR_TOOLS = [
     title: 'QR Code Generator',
     desc: 'Create QR codes for URLs, WiFi, email, phone numbers and more — free, no account needed.',
     href: '/qr-generator',
-    features: ['URL, WiFi, email, phone QR codes', 'Custom size and error correction', 'Download as PNG instantly'],
+    features: ['URL, WiFi, email, phone QR codes', 'Custom size and error correction', 'Download as PNG'],
   },
 ] as const
 
@@ -36,7 +36,7 @@ export default function QRToolsPage() {
             Free Online <span style={{ color: '#F48C42' }}>QR Code Generator</span>
           </h1>
           <p style={{ fontSize: 'clamp(15px,2vw,18px)', color: 'rgba(255,255,255,0.65)', maxWidth: '540px', margin: '0 auto', lineHeight: 1.7 }}>
-            Generate QR codes for URLs, WiFi networks, email addresses, phone numbers and more — instantly, no sign-up required.
+            Generate QR codes for URLs, WiFi networks, email addresses, phone numbers and more — no sign-up required.
           </p>
         </div>
       </div>
@@ -48,7 +48,7 @@ export default function QRToolsPage() {
         <div style={{ marginBottom: '40px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#E85D04', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '10px' }}>QR Code Tools</div>
           <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 12px' }}>QR Code Generator</h2>
-          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>Generate QR codes instantly — no account, no watermarks, completely free.</p>
+          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>Generate QR codes — no account, no watermarks, completely free.</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '20px', maxWidth: '640px', margin: '0 auto' }}>

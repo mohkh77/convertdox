@@ -73,7 +73,7 @@ export default function Page() {
         <p style={P}>The <a href="https://convertdox.com/image-to-base64" style={A}>ConvertDox Image to Base64 tool</a> handles the conversion entirely in your browser — no upload, no privacy compromise:</p>
         <ol style={UL}>
           <li>Drop your image (PNG, JPG, GIF, SVG, WebP) onto the upload area.</li>
-          <li>The Base64 string and full data URI appear instantly.</li>
+          <li>The Base64 string and full data URI appear as you type.</li>
           <li>Click <strong style={STRONG}>Copy as Data URI</strong> to paste straight into HTML or CSS.</li>
         </ol>
         <p style={P}>Because the file never leaves your machine, this is safe to use with confidential or work-related assets.</p>

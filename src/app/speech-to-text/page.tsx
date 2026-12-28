@@ -99,12 +99,17 @@ export default function SpeechToTextPage() {
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🎤</div>
           <div>
             <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Speech to Text</h1>
-            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Live voice transcription in your browser.</p>
+            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Live voice transcription using your browser&apos;s speech recognition.</p>
           </div>
         </div>
       </div>
       <TrustStrip />
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 24px' }}>
+        <p data-testid="speech-privacy-note" style={{ background: '#FFF7ED', border: '1.5px solid #FED7AA', borderRadius: '12px', padding: '14px 16px', color: '#7C2D12', fontSize: '14px', lineHeight: 1.6, marginBottom: '20px' }}>
+          <strong>Where your voice goes:</strong> ConvertDox doesn&apos;t receive your audio. Recognition is done by your
+          browser, and many browsers send the audio to their maker to recognise it (for example, Chrome sends it to
+          Google). Check your browser&apos;s privacy policy before dictating anything sensitive.
+        </p>
         {supported === false && (
           <div style={{ background: '#FEF2F2', border: '1.5px solid #FECACA', borderRadius: '12px', padding: '20px', color: '#991B1B', marginBottom: '20px' }}>
             <strong>Not supported in this browser.</strong> Please use Chrome, Edge, or Safari for speech recognition.

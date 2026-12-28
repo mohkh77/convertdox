@@ -33,6 +33,8 @@ export default function LegalPage({ title, fileName }: LegalPageProps) {
               color: #334155;
               line-height: 1.7;
               font-size: 15px;
+              /* Long URLs and emails wrap instead of widening the page on small phones. */
+              overflow-wrap: anywhere;
             }
             .legal-content h1 {
               font-size: 32px !important;

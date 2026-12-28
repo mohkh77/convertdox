@@ -111,7 +111,7 @@ export default function JWTDecoderPage() {
         )}
 
         {decoded ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(400px,1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(400px,100%),1fr))', gap: '20px' }}>
             <div>
               <JsonBlock obj={decoded.header} label="Header" keyName="header" copied={copied} onCopy={copy} />
               <JsonBlock obj={decoded.payload} label="Payload" keyName="payload" copied={copied} onCopy={copy} />

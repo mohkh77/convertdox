@@ -284,7 +284,7 @@ export default function TextDiffPage() {
         )}
 
         {/* Info cards */}
-        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'16px',marginTop:'40px' }}>
+        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(260px,100%),1fr))',gap:'16px',marginTop:'40px' }}>
           {[
             { title:'LCS Algorithm', body:'Uses the Longest Common Subsequence (LCS) algorithm — the same approach used by git diff — to accurately identify changed lines.' },
             { title:'Ignore Options', body:'Toggle "Ignore whitespace" to treat indentation changes as equal. Toggle "Ignore case" to treat uppercase and lowercase as the same.' },

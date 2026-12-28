@@ -1,6 +1,6 @@
 'use client'
-import { useMemo, useState, useRef, useCallback } from 'react'
-import { getPdfJs } from '@/lib/pdf-config'
+import { useMemo, useState, useRef, useCallback, useEffect } from 'react'
+import { openPdf, pdfErrorMessage } from '@/lib/pdf-config'
 import type { PDFDocumentProxy } from '@/lib/pdf-config'
 import type { PageState, SplitRange, PDFEditorProps, UploadSessionResponse } from '@/types/pdf-editor'
 import { downloadSplit, planSplit, type SplitMode } from './split'
@@ -33,12 +33,20 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
   const uploadRef = useRef(0)
   const pdfRef = useRef<PDFDocumentProxy | null>(null)
 
+  // Free the pdf.js worker and memory of the open document.
+  function releasePdf() {
+    void pdfRef.current?.loadingTask.destroy()
+    pdfRef.current = null
+  }
+  useEffect(() => () => releasePdf(), [])
+
   async function handleFileUpload(uploadedFile: File) {
     if (!uploadedFile.type.includes('pdf')) { setError('Please upload a PDF file'); return }
     if (uploadedFile.size > 100 * 1024 * 1024) { setError('File too large. Maximum 100 MB.'); return }
 
     const uploadId = ++uploadRef.current
     setError(''); setUploading(true); setFile(uploadedFile)
+    let readingPdf = false
 
     try {
       const formData = new FormData()
@@ -70,18 +78,19 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
 
       // Load PDF for thumbnail rendering
       setLoadingThumbnails(true)
-      const pdfjs = await getPdfJs()
-      const arrayBuffer = await uploadedFile.arrayBuffer()
-      // isEvalSupported: false — mitigates CVE-2024-4367 (crafted PDF fonts running JS) on pdfjs-dist 3.x
-      const pdf = await pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise
-      if (mode === 'split' && uploadId !== uploadRef.current) return
+      readingPdf = true
+      const task = await openPdf(await uploadedFile.arrayBuffer())
+      const pdf = await task.promise
+      if (mode === 'split' && uploadId !== uploadRef.current) { void task.destroy(); return }
+      releasePdf()
       pdfRef.current = pdf
 
       await renderThumbnails(pdf, data.pageCount)
     } catch (err: unknown) {
       if (mode === 'split' && uploadId !== uploadRef.current) return
-      setError(err instanceof Error ? err.message : 'Upload failed')
+      // Reset first: resetState() clears the error, so setting it before would hide it.
       resetState()
+      setError(readingPdf ? pdfErrorMessage(err) : err instanceof Error ? err.message : 'Upload failed')
     } finally {
       if (mode !== 'split' || uploadId === uploadRef.current) {
         setUploading(false)
@@ -97,16 +106,17 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
         const page = await pdf.getPage(pageNum)
         const viewport = page.getViewport({ scale: 0.4 })
         const canvas = document.createElement('canvas')
-        const context = canvas.getContext('2d')!
         canvas.width = viewport.width
         canvas.height = viewport.height
-        await page.render({ canvasContext: context, viewport }).promise
+        await page.render({ canvas, viewport }).promise
+        page.cleanup()
         if (mode === 'split' && pdf !== pdfRef.current) return
         cache.set(pageNum, canvas.toDataURL('image/jpeg', 0.75))
         // Avoid rebuilding a large split grid for every individual preview.
         if (mode !== 'split' || pageNum <= 12 || pageNum % 20 === 0) setThumbnailCache(new Map(cache))
       } catch {
-        // skip failed page
+        // Stop if this document was closed or replaced; otherwise skip the failed page.
+        if (pdf !== pdfRef.current) return
       }
     }
     if (mode === 'split' && pdf === pdfRef.current) setThumbnailCache(cache)
@@ -199,7 +209,7 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
       handleDragEnd()
     }
     setFile(null); setSessionId(null); setPageStates([]); setThumbnailCache(new Map())
-    setSplitRanges([]); setError(''); pdfRef.current = null
+    setSplitRanges([]); setError(''); releasePdf()
   }
 
   // ── Upload zone ────────────────────────────────────────────────────────────

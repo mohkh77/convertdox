@@ -26,6 +26,8 @@
 
 # ONNX Runtime files copied from node_modules by scripts/copy-ort-runtime.js
 /public/ort/
+# pdf.js worker and data files copied from node_modules by scripts/copy-pdf-worker.js
+/public/pdfjs/
 
 # misc
 .DS_Store

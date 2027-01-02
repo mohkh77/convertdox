@@ -200,7 +200,7 @@ export default function MergePdfPage() {
       <ToolPageSEO
         toolName="Merge PDF"
         whatIs="Merging PDF files means combining two or more separate PDF documents into a single file, with the pages arranged in the order you choose. A PDF merger takes individual documents — contracts, scanned pages, reports, invoices — and stitches them together into one cohesive file that's easier to share, print, and archive. Instead of sending five attachments, you send one. Instead of printing documents separately, you print a single file."
-        whatIsExtended={`ConvertDox merges PDFs on its server — your files are uploaded over an encrypted connection and combined there. ${FILE_HANDLING.server} There's no watermark added to the output, no page limit, and no signup required. The merged PDF preserves the original quality, fonts, and formatting of each source document, so the result looks exactly like the originals placed back to back.`}
+        whatIsExtended={`ConvertDox merges PDFs on its server — your files are uploaded over an encrypted connection and combined there. ${FILE_HANDLING.server} There's no watermark added to the output, no page limit (up to 20 PDFs, 100 MB each and ${MERGE_MAX_TOTAL_MB} MB in total), and no signup required. The merged PDF preserves the original quality, fonts, and formatting of each source document, so the result looks exactly like the originals placed back to back.`}
         howToUse={[
           'Click the upload area and select two or more PDF files from your device (or drag and drop them in)',
           'Wait for the files to upload — you\'ll see each document listed once it\'s ready',
@@ -222,11 +222,11 @@ export default function MergePdfPage() {
           'Name files numerically (01, 02, 03) before uploading if you want them to sort predictably',
           'Check page orientation — if some pages are landscape and others portrait, the merged file keeps each as-is',
           'Compress large scans first with our Compress PDF tool if the merged file will be emailed',
-          'There\'s no page limit, but very large merges (hundreds of pages) take a little longer to process',
+          `There's no page limit, but you can merge up to 20 PDFs (100 MB each, ${MERGE_MAX_TOTAL_MB} MB in total), and very large merges take a little longer to process`,
           'The merged file downloads with no watermark — it\'s yours to use freely',
         ]}
         faqs={[
-          { question: 'Is merging PDFs free?', answer: 'Yes, completely free with no signup, no watermark, and no page limit. You can merge as many PDFs as you need.' },
+          { question: 'Is merging PDFs free?', answer: `Yes, completely free with no signup, no watermark, and no page limit. You can merge up to 20 PDFs at once, 100 MB each and ${MERGE_MAX_TOTAL_MB} MB in total.` },
           { question: 'Are my files kept private?', answer: `Yes. Files are uploaded over an encrypted connection and merged. ${FILE_HANDLING.server} We never read or share your documents.` },
           { question: 'Can I change the order of pages?', answer: 'You can arrange the order of the files before merging by dragging them into place. To reorder individual pages within a file, use our PDF Editor tool first.' },
           { question: 'Will merging reduce the quality of my PDFs?', answer: 'No. Merging combines the original files without recompressing them, so text stays sharp and images keep their original resolution.' },

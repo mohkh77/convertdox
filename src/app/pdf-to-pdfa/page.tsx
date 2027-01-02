@@ -62,7 +62,7 @@ export default function PdfToPdfaPage() {
 
       <div style={{ maxWidth:'860px', margin:'16px auto 0', padding:'0 24px' }}>
         <div style={{ background:'#EFF6FF', border:'1.5px solid #BFDBFE', borderRadius:'10px', padding:'12px 16px', fontSize:'13px', color:'#1e40af', lineHeight:'1.6' }}>
-          📚 <strong>What is PDF/A?</strong> PDF/A is an ISO-standardised archival format designed for long-term preservation. It embeds all fonts, colours, and metadata — ensuring documents render identically for decades. Required by many government, legal, and archival institutions.
+          📚 <strong>What is PDF/A?</strong> PDF/A is an ISO-standardised archival format designed for long-term preservation. It embeds all fonts, colours, and metadata — so documents keep rendering the same for years to come. ConvertDox outputs <strong>PDF/A-2b</strong>. Not every PDF can be made fully compliant, so if you need the file for legal or official use, check it with a PDF/A validator such as veraPDF.
         </div>
       </div>
 
@@ -93,7 +93,7 @@ export default function PdfToPdfaPage() {
         )}
 
         {error && <div style={{ marginTop:'16px', background:'#FEE2E2', border:'1.5px solid #FCA5A5', borderRadius:'10px', padding:'12px 16px', color:'#991B1B', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
-        {success && <div style={{ marginTop:'16px', background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'10px', padding:'12px 16px', color:'#166534', fontSize:'14px', fontWeight:600 }}>✅ Converted to PDF/A! Your archive.pdf has downloaded.</div>}
+        {success && <div style={{ marginTop:'16px', background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'10px', padding:'12px 16px', color:'#166534', fontSize:'14px', fontWeight:600 }}>✅ Converted to PDF/A-2b! Your archive.pdf has downloaded. For legal or official use, check it with a PDF/A validator.</div>}
 
         <div style={{ marginTop:'24px', textAlign:'center' as const }}>
           <button onClick={convert} disabled={!file || processing}
@@ -107,7 +107,7 @@ export default function PdfToPdfaPage() {
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>How to Convert to PDF/A</h2>
           <ol style={{ paddingLeft:'24px', fontSize:'15px', color:'#64748b', lineHeight:'1.8' }}>
-            {['Upload your standard PDF.','Click "Convert to PDF/A".','Our server embeds all fonts, colour profiles, and metadata to meet the PDF/A standard.','Your archive-ready PDF downloads automatically.'].map((s,i) => (
+            {['Upload your standard PDF.','Click "Convert to PDF/A".','Our server embeds the fonts, colour profile and metadata that PDF/A-2b requires.','Your PDF/A file downloads automatically. For legal or official use, check it with a PDF/A validator.'].map((s,i) => (
               <li key={i} style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step {i+1}:</strong> {s}</li>
             ))}
           </ol>
@@ -115,8 +115,9 @@ export default function PdfToPdfaPage() {
         <section>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
-            { q:'Which PDF/A version is used?', a:'We output PDF/A-1b, which is the most widely accepted archival version and required by many institutions.' },
-            { q:'Will my document look different?', a:'Visually the document should look identical. Embedded transparency and some multimedia elements may be flattened to meet the standard.' },
+            { q:'Which PDF/A version is used?', a:'We output PDF/A-2b (ISO 19005-2, conformance level b, which preserves how the document looks). If an organisation asks for a specific version, such as PDF/A-1b, check its requirements first.' },
+            { q:'Can every PDF be converted?', a:'No. Most PDFs convert, but some contain features that PDF/A does not allow, and the result may not be fully compliant. If you need the file for legal or official use, check it with a PDF/A validator such as veraPDF before you submit it.' },
+            { q:'Will my document look different?', a:'In most cases it looks the same. Transparency and some multimedia elements may be flattened or removed to meet the standard.' },
             { q:'Who needs PDF/A?', a:'Government agencies, law firms, hospitals, universities, and any organization required to retain documents for years or decades typically require PDF/A.' },
             { q:'Is there a file size limit?', a:'Yes, PDFs up to 100 MB are supported.' },
           ].map(faq => (

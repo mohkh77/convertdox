@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
+import { MERGE_MAX_TOTAL_MB, formatMb, mergeTotalError, totalBytes } from '@/lib/merge-limits'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -35,8 +36,12 @@ export default function PdfMergeSpecificPage() {
 
   const removeEntry = (idx: number) => setEntries(prev => prev.filter((_, i) => i !== idx))
 
+  // Checked in the browser before anything is uploaded; shown while the list is over the limit.
+  const totalError = mergeTotalError(entries.map(e => e.file))
+
   const merge = async () => {
     if (entries.length < 2) { setError('Add at least 2 PDFs'); return }
+    if (totalError) return
     setProcessing(true); setError(''); setSuccess(false)
     try {
       const formData = new FormData()
@@ -90,7 +95,7 @@ export default function PdfMergeSpecificPage() {
             style={{ background:'#f8fafc', border:'2px dashed #cbd5e1', borderRadius:'16px', padding:'40px 24px', textAlign:'center' as const, cursor:'pointer', transition:'all 0.2s' }}>
             <div style={{ fontSize:'48px', marginBottom:'10px' }}>🔗</div>
             <div style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'18px', fontWeight:700, color:'#0F2A4A', marginBottom:'6px' }}>Add PDF files</div>
-            <div style={{ fontSize:'13px', color:'#64748b', marginBottom:'16px' }}>Up to {MAX_FILES} PDFs — specify pages for each</div>
+            <div style={{ fontSize:'13px', color:'#64748b', marginBottom:'16px' }}>Up to {MAX_FILES} PDFs, {MERGE_MAX_TOTAL_MB} MB in total — specify pages for each</div>
             <button style={{ background:'#E85D04', color:'white', padding:'10px 28px', borderRadius:'10px', border:'none', fontSize:'14px', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>Add PDFs</button>
             <input ref={fileInputRef} type="file" accept="application/pdf" multiple style={{ display:'none' }} onChange={e => handleFiles(e.target.files)} />
           </div>
@@ -119,12 +124,18 @@ export default function PdfMergeSpecificPage() {
           </div>
         )}
 
+        {entries.length > 0 && (
+          <div data-testid="merge-total" style={{ marginTop:'12px', fontSize:'13px', color: totalError ? '#991B1B' : '#64748b', fontWeight:600 }}>
+            Total: {formatMb(totalBytes(entries.map(e => e.file)))} of {MERGE_MAX_TOTAL_MB} MB
+          </div>
+        )}
+        {totalError && <div role="alert" style={{ marginTop:'16px', background:'#FEE2E2', border:'1.5px solid #FCA5A5', borderRadius:'10px', padding:'12px 16px', color:'#991B1B', fontSize:'14px', fontWeight:600 }}>⚠️ {totalError}</div>}
         {error && <div style={{ marginTop:'16px', background:'#FEE2E2', border:'1.5px solid #FCA5A5', borderRadius:'10px', padding:'12px 16px', color:'#991B1B', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
         {success && <div style={{ marginTop:'16px', background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:'10px', padding:'12px 16px', color:'#166534', fontSize:'14px', fontWeight:600 }}>✅ Merged! Your PDF has downloaded.</div>}
 
         <div style={{ marginTop:'24px', textAlign:'center' as const }}>
-          <button onClick={merge} disabled={entries.length < 2 || processing}
-            style={{ background: entries.length < 2 || processing ? '#cbd5e1' : '#E85D04', color:'white', padding:'16px 48px', borderRadius:'12px', border:'none', fontSize:'16px', fontWeight:700, cursor: entries.length < 2 || processing ? 'not-allowed' : 'pointer', fontFamily:'inherit', minWidth:'260px' }}>
+          <button onClick={merge} disabled={entries.length < 2 || processing || Boolean(totalError)}
+            style={{ background: entries.length < 2 || processing || totalError ? '#cbd5e1' : '#E85D04', color:'white', padding:'16px 48px', borderRadius:'12px', border:'none', fontSize:'16px', fontWeight:700, cursor: entries.length < 2 || processing || totalError ? 'not-allowed' : 'pointer', fontFamily:'inherit', minWidth:'260px' }}>
             {processing ? '⏳ Merging…' : entries.length < 2 ? `Add ${2 - entries.length} more PDF${entries.length === 0 ? 's' : ''} to continue` : `🔗 Merge ${entries.length} PDFs`}
           </button>
         </div>
@@ -145,7 +156,7 @@ export default function PdfMergeSpecificPage() {
             { q:'What page format should I use?', a:'Use commas for individual pages (1,3,5) and hyphens for ranges (5-9). Combine both: 1,3,5-9. Leave blank to include all pages.' },
             { q:'What is the maximum number of PDFs?', a:'Up to 5 PDFs per merge. Run the tool again on the result to combine more.' },
             { q:'Will pages be merged in the order I added the files?', a:'Yes — pages are merged in the order the files appear in the list.' },
-            { q:'Is there a file size limit?', a:'Each PDF can be up to 50 MB.' },
+            { q:'Is there a file size limit?', a:`Each PDF can be up to 100 MB, and together they can total up to ${MERGE_MAX_TOTAL_MB} MB. The page checks the total before uploading.` },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
               <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>

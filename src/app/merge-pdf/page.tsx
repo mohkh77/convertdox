@@ -4,6 +4,7 @@ import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
 import ToolPageSEO from '@/components/ToolPageSEO'
 import { FILE_HANDLING } from '@/lib/file-handling'
+import { MERGE_MAX_TOTAL_MB, formatMb, mergeTotalError, totalBytes } from '@/lib/merge-limits'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
@@ -33,8 +34,12 @@ export default function MergePdfPage() {
     setFiles(next)
   }
 
+  // Checked in the browser before anything is uploaded; shown while the list is over the limit.
+  const totalError = mergeTotalError(files)
+
   const mergePdfs = async () => {
     if (files.length < 2) { setError('Please upload at least 2 PDFs'); return }
+    if (totalError) return
     setMerging(true); setError(''); setSuccess(false)
     try {
       const formData = new FormData()
@@ -94,7 +99,7 @@ export default function MergePdfPage() {
           <button style={{ background:'#E85D04', color:'white', padding:'12px 32px', borderRadius:'10px', border:'none', fontSize:'14px', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>
             Select PDFs
           </button>
-          <div style={{ fontSize:'12px', color:'#94a3b8', marginTop:'12px' }}>PDF files only · Max 100 MB each · Up to 20 files</div>
+          <div style={{ fontSize:'12px', color:'#94a3b8', marginTop:'12px' }}>PDF files only · Max 100 MB each · Up to 20 files · {MERGE_MAX_TOTAL_MB} MB in total</div>
           <input ref={fileInputRef} type="file" accept="application/pdf" multiple style={{ display:'none' }}
             onChange={e => handleFiles(e.target.files)} />
         </div>
@@ -126,6 +131,18 @@ export default function MergePdfPage() {
           </div>
         )}
 
+        {files.length > 0 && (
+          <div data-testid="merge-total" style={{ marginTop:'12px', fontSize:'13px', color: totalError ? '#991B1B' : '#64748b', fontWeight:600 }}>
+            Total: {formatMb(totalBytes(files))} of {MERGE_MAX_TOTAL_MB} MB
+          </div>
+        )}
+
+        {totalError && (
+          <div role="alert" style={{ marginTop:'16px', background:'#FEE2E2', border:'1.5px solid #FCA5A5', borderRadius:'10px', padding:'12px 16px', color:'#991B1B', fontSize:'14px', fontWeight:600 }}>
+            ⚠️ {totalError}
+          </div>
+        )}
+
         {/* Error */}
         {error && (
           <div style={{ marginTop:'16px', background:'#FEE2E2', border:'1.5px solid #FCA5A5', borderRadius:'10px', padding:'12px 16px', color:'#991B1B', fontSize:'14px', fontWeight:600 }}>
@@ -142,12 +159,12 @@ export default function MergePdfPage() {
 
         {/* Merge button */}
         <div style={{ marginTop:'24px', textAlign:'center' as const }}>
-          <button onClick={mergePdfs} disabled={files.length < 2 || merging}
+          <button onClick={mergePdfs} disabled={files.length < 2 || merging || Boolean(totalError)}
             style={{
-              background: files.length < 2 || merging ? '#cbd5e1' : '#E85D04',
+              background: files.length < 2 || merging || totalError ? '#cbd5e1' : '#E85D04',
               color: 'white', padding:'16px 48px', borderRadius:'12px', border:'none',
               fontSize:'16px', fontWeight:700,
-              cursor: files.length < 2 || merging ? 'not-allowed' : 'pointer',
+              cursor: files.length < 2 || merging || totalError ? 'not-allowed' : 'pointer',
               fontFamily:'inherit', minWidth:'240px'
             }}>
             {merging ? '⏳ Merging PDFs…'
@@ -213,7 +230,7 @@ export default function MergePdfPage() {
           { question: 'Are my files kept private?', answer: `Yes. Files are uploaded over an encrypted connection and merged. ${FILE_HANDLING.server} We never read or share your documents.` },
           { question: 'Can I change the order of pages?', answer: 'You can arrange the order of the files before merging by dragging them into place. To reorder individual pages within a file, use our PDF Editor tool first.' },
           { question: 'Will merging reduce the quality of my PDFs?', answer: 'No. Merging combines the original files without recompressing them, so text stays sharp and images keep their original resolution.' },
-          { question: 'Is there a limit on file size or number of files?', answer: 'Yes. Each PDF can be up to 100 MB, and you can merge up to 20 PDFs at once.' },
+          { question: 'Is there a limit on file size or number of files?', answer: `Yes. Each PDF can be up to 100 MB, you can merge up to 20 PDFs at once, and together they can total up to ${MERGE_MAX_TOTAL_MB} MB. The page checks the total before uploading.` },
           { question: 'Can I merge password-protected PDFs?', answer: 'You\'ll need to remove the password first using our Unlock PDF tool, then merge the unlocked files.' },
         ]}
         relatedTools={[

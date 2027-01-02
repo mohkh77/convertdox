@@ -30,13 +30,13 @@ export default defineConfig({
         hasTouch: true,
         isMobile: true,
       },
-      testIgnore: /pdf\.spec\.ts|mobile-nav\.spec\.ts/,
+      testIgnore: /pdf\.spec\.ts|mobile-nav\.spec\.ts|phone-layout\.spec\.ts/,
     },
     {
       // Safari's engine, for the PDF tools (pdf.js legacy build supports Safari 18+) and the small-screen menu.
       name: 'webkit',
       use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } },
-      testMatch: /pdf\.spec\.ts|mobile-nav\.spec\.ts/,
+      testMatch: /pdf\.spec\.ts|mobile-nav\.spec\.ts|phone-layout\.spec\.ts/,
     },
   ],
   webServer: {

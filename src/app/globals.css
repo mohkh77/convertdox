@@ -264,3 +264,29 @@ body {
   .cdx-privacy-detail { display: block; }
   .cdx-privacy-detail::first-letter { text-transform: uppercase; }
 }
+
+/* Line items on the invoice, purchase order and receipt generators. Each row sets its desktop columns in
+   --cdx-cols. Under 640px the description takes its own full-width row, the other fields sit below it in
+   --cdx-cols-sm, and each field shows its own small label because the header row is hidden. */
+.cdx-items-row { display: grid; grid-template-columns: var(--cdx-cols); gap: 8px; align-items: center; }
+.cdx-items-row > label { display: block; min-width: 0; }
+.cdx-items-label { display: none; }
+@media (max-width: 639px) {
+  .cdx-items-head { display: none; }
+  .cdx-items-row { grid-template-columns: var(--cdx-cols-sm); align-items: end; row-gap: 6px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; }
+  .cdx-items-row > :first-child { grid-column: 1 / -1; }
+  .cdx-items-label { display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+}
+
+/* Split PDF zoom panel: beside the pages on wide screens; on phones and small tablets it would push the
+   page sideways (480px), so it covers the pages instead, below the site and editor headers. */
+@media (max-width: 767px) {
+  .cdx-zoom-panel {
+    position: fixed !important;
+    top: calc(var(--cdx-nav-h, 0px) + var(--cdx-editor-h, 80px)) !important;
+    left: 0; right: 0; bottom: 0;
+    width: auto !important; height: auto !important;
+    z-index: 150;
+    border-left: none !important;
+  }
+}

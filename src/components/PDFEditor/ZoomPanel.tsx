@@ -20,7 +20,7 @@ export default function ZoomPanel({ pageNumber, sessionId, backendUrl, onClose }
   }, [pageNumber, sessionId, backendUrl])
 
   return (
-    <div style={{ width: '480px', flexShrink: 0, background: 'white', borderLeft: '1.5px solid #e2e8f0', position: 'sticky', top: '80px', height: 'calc(100vh - 80px)', overflowY: 'auto', padding: '24px' }}>
+    <div className="cdx-zoom-panel" style={{ width: '480px', flexShrink: 0, background: 'white', borderLeft: '1.5px solid #e2e8f0', position: 'sticky', top: 'calc(var(--cdx-nav-h, 0px) + var(--cdx-editor-h, 80px))', height: 'calc(100vh - var(--cdx-nav-h, 0px) - var(--cdx-editor-h, 80px))', overflowY: 'auto', padding: '24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <div style={{ fontSize: '18px', fontWeight: 700, color: '#0F2A4A' }}>Page {pageNumber}</div>
         <button onClick={onClose}

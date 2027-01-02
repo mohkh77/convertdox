@@ -62,7 +62,7 @@ export default function PdfToPdfaPage() {
 
       <div style={{ maxWidth:'860px', margin:'16px auto 0', padding:'0 24px' }}>
         <div style={{ background:'#EFF6FF', border:'1.5px solid #BFDBFE', borderRadius:'10px', padding:'12px 16px', fontSize:'13px', color:'#1e40af', lineHeight:'1.6' }}>
-          📚 <strong>What is PDF/A?</strong> PDF/A is an ISO-standardised archival format designed for long-term preservation. It embeds all fonts, colours, and metadata — so documents keep rendering the same for years to come. ConvertDox outputs <strong>PDF/A-2b</strong>. Not every PDF can be made fully compliant, so if you need the file for legal or official use, check it with a PDF/A validator such as veraPDF.
+          📚 <strong>What is PDF/A?</strong> PDF/A is an ISO-standardised archival format designed for long-term preservation. It embeds all fonts, colours, and metadata — so documents keep rendering the same for years to come. ConvertDox outputs <strong>PDF/A-2b</strong>. Not every PDF can be made fully compliant, so if you need the file for legal or official use, check it with a PDF/A validator such as veraPDF. Fillable form fields become plain text and marks on the page, so the answers stay visible but the file cannot be filled in afterwards.
         </div>
       </div>
 
@@ -118,6 +118,7 @@ export default function PdfToPdfaPage() {
             { q:'Which PDF/A version is used?', a:'We output PDF/A-2b (ISO 19005-2, conformance level b, which preserves how the document looks). If an organisation asks for a specific version, such as PDF/A-1b, check its requirements first.' },
             { q:'Can every PDF be converted?', a:'No. Most PDFs convert, but some contain features that PDF/A does not allow, and the result may not be fully compliant. If you need the file for legal or official use, check it with a PDF/A validator such as veraPDF before you submit it.' },
             { q:'Will my document look different?', a:'In most cases it looks the same. Transparency and some multimedia elements may be flattened or removed to meet the standard.' },
+            { q:'What happens to form fields?', a:'Fillable form fields become plain text and marks on the page. The answers and ticks stay visible, but the PDF/A file cannot be filled in or edited afterwards, so keep the original if you still need to fill it in.' },
             { q:'Who needs PDF/A?', a:'Government agencies, law firms, hospitals, universities, and any organization required to retain documents for years or decades typically require PDF/A.' },
             { q:'Is there a file size limit?', a:'Yes, PDFs up to 100 MB are supported.' },
           ].map(faq => (

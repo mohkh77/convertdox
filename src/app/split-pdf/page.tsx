@@ -1,4 +1,5 @@
 'use client'
+import NavBar from '@/components/NavBar'
 import PDFEditor from '@/components/PDFEditor/PDFEditor'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
@@ -18,13 +19,16 @@ export default function SplitPDFPage() {
   }
 
   return (
-    <PDFEditor
-      mode="split"
-      features={['delete', 'rotate', 'zoom']}
-      toolTitle="Split PDF"
-      toolDescription="Split your PDF into individual pages, groups of N pages, or custom ranges. Download the files as a ZIP."
-      onComplete={handleComplete}
-      backendUrl={BACKEND_URL}
-    />
+    <>
+      <NavBar />
+      <PDFEditor
+        mode="split"
+        features={['delete', 'rotate', 'zoom']}
+        toolTitle="Split PDF"
+        toolDescription="Split your PDF into individual pages, groups of N pages, or custom ranges. Download the files as a ZIP."
+        onComplete={handleComplete}
+        backendUrl={BACKEND_URL}
+      />
+    </>
   )
 }

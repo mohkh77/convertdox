@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
 
@@ -109,19 +109,19 @@ export default function ReceiptGeneratorPage() {
         {/* Items */}
         <div style={{ background: 'white', borderRadius: '16px', padding: '24px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1.5px solid #e2e8f0', marginBottom: '20px' }}>
           <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#0F2A4A', margin: '0 0 16px', paddingBottom: '12px', borderBottom: '1.5px solid #f1f5f9' }}>Items</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 120px 40px', gap: '8px', marginBottom: '8px' }}>
+          <div className="cdx-items-row cdx-items-head" style={{ '--cdx-cols': '1fr 120px 40px', marginBottom: '8px' } as CSSProperties}>
             {['Description', 'Amount ($)', ''].map(h => (
               <div key={h} style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{h}</div>
             ))}
           </div>
           {items.map((item, i) => (
-            <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 120px 40px', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
-              <input value={item.description} onChange={e => updateItem(i, 'description', e.target.value)} placeholder="Item description"
-                style={{ padding: '9px 12px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box' }} />
-              <input type="number" value={item.amount} onChange={e => updateItem(i, 'amount', e.target.value)} placeholder="0.00" min="0" step="0.01"
-                style={{ padding: '9px 8px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box', textAlign: 'right' }} />
+            <div key={i} className="cdx-items-row" style={{ '--cdx-cols': '1fr 120px 40px', '--cdx-cols-sm': '1fr 40px', marginBottom: '8px' } as CSSProperties}>
+              <label><span className="cdx-items-label">Description</span><input value={item.description} onChange={e => updateItem(i, 'description', e.target.value)} placeholder="Item description" aria-label="Description"
+                style={{ padding: '9px 12px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box' }} /></label>
+              <label><span className="cdx-items-label">Amount ($)</span><input type="number" aria-label="Amount" value={item.amount} onChange={e => updateItem(i, 'amount', e.target.value)} placeholder="0.00" min="0" step="0.01"
+                style={{ padding: '9px 8px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box', textAlign: 'right' }} /></label>
               {items.length > 1 && (
-                <button onClick={() => removeItem(i)} style={{ background: '#FEE2E2', color: '#DC2626', border: 'none', borderRadius: '6px', width: '32px', height: '32px', cursor: 'pointer', fontSize: '16px', fontWeight: 700 }}>×</button>
+                <button onClick={() => removeItem(i)} aria-label={`Remove item ${i + 1}`} style={{ background: '#FEE2E2', color: '#DC2626', border: 'none', borderRadius: '6px', width: '32px', height: '32px', cursor: 'pointer', fontSize: '16px', fontWeight: 700 }}>×</button>
               )}
             </div>
           ))}

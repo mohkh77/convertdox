@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import NavBar from '@/components/NavBar'
 import TrustStrip from '@/components/TrustStrip'
 
@@ -122,23 +122,23 @@ export default function PurchaseOrderGeneratorPage() {
         {/* Items */}
         <div style={{ background: 'white', borderRadius: '16px', padding: '24px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1.5px solid #e2e8f0', marginBottom: '20px' }}>
           <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#0F2A4A', margin: '0 0 16px', paddingBottom: '12px', borderBottom: '1.5px solid #f1f5f9' }}>Items to Order</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 80px 110px 90px', gap: '8px', marginBottom: '8px' }}>
+          <div className="cdx-items-row cdx-items-head" style={{ '--cdx-cols': '1fr 80px 110px 90px', marginBottom: '8px' } as CSSProperties}>
             {['Description', 'Qty', 'Unit Price', ''].map(h => (
               <div key={h} style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{h}</div>
             ))}
           </div>
           {items.map((item, i) => (
-            <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 80px 110px 90px', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
-              <input value={item.description} onChange={e => updateItem(i, 'description', e.target.value)} placeholder="Product or service"
-                style={{ padding: '9px 12px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box' }} />
-              <input type="number" value={item.qty} onChange={e => updateItem(i, 'qty', e.target.value)} min="0"
-                style={{ padding: '9px 8px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box', textAlign: 'right' }} />
-              <input type="number" value={item.unitPrice} onChange={e => updateItem(i, 'unitPrice', e.target.value)} placeholder="0.00" min="0" step="0.01"
-                style={{ padding: '9px 8px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box', textAlign: 'right' }} />
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div key={i} className="cdx-items-row" style={{ '--cdx-cols': '1fr 80px 110px 90px', '--cdx-cols-sm': '64px 1fr 1fr', marginBottom: '8px' } as CSSProperties}>
+              <label><span className="cdx-items-label">Description</span><input value={item.description} onChange={e => updateItem(i, 'description', e.target.value)} placeholder="Product or service" aria-label="Description"
+                style={{ padding: '9px 12px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box' }} /></label>
+              <label><span className="cdx-items-label">Qty</span><input type="number" aria-label="Quantity" value={item.qty} onChange={e => updateItem(i, 'qty', e.target.value)} min="0"
+                style={{ padding: '9px 8px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box', textAlign: 'right' }} /></label>
+              <label><span className="cdx-items-label">Unit Price</span><input type="number" aria-label="Unit price" value={item.unitPrice} onChange={e => updateItem(i, 'unitPrice', e.target.value)} placeholder="0.00" min="0" step="0.01"
+                style={{ padding: '9px 8px', border: '1.5px solid #e2e8f0', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', width: '100%', boxSizing: 'border-box', textAlign: 'right' }} /></label>
+              <div><span className="cdx-items-label">Amount</span><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', minHeight: '37px' }}>
                 <span style={{ fontSize: '13px', fontWeight: 600, color: '#0F2A4A' }}>{fmt((parseFloat(item.qty) || 0) * (parseFloat(item.unitPrice) || 0))}</span>
-                {items.length > 1 && <button onClick={() => removeItem(i)} style={{ background: '#FEE2E2', color: '#DC2626', border: 'none', borderRadius: '6px', width: '24px', height: '24px', cursor: 'pointer', fontSize: '14px', fontWeight: 700 }}>×</button>}
-              </div>
+                {items.length > 1 && <button onClick={() => removeItem(i)} style={{ background: '#FEE2E2', color: '#DC2626', border: 'none', borderRadius: '6px', width: '24px', height: '24px', cursor: 'pointer', fontSize: '14px', fontWeight: 700, flexShrink: 0 }} aria-label={`Remove item ${i + 1}`}>×</button>}
+              </div></div>
             </div>
           ))}
           <button onClick={addItem} style={{ marginTop: '8px', background: 'white', color: '#E85D04', border: '1.5px dashed #E85D04', borderRadius: '8px', padding: '8px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', width: '100%' }}>

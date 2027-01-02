@@ -1,5 +1,5 @@
 'use client'
-import { useMemo, useState, useRef, useCallback, useEffect } from 'react'
+import { useMemo, useState, useRef, useCallback, useEffect, type CSSProperties } from 'react'
 import { openPdf, pdfErrorMessage } from '@/lib/pdf-config'
 import type { PDFDocumentProxy } from '@/lib/pdf-config'
 import type { PageState, SplitRange, PDFEditorProps, UploadSessionResponse } from '@/types/pdf-editor'
@@ -20,6 +20,17 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
   const [error, setError] = useState('')
   const [processing, setProcessing] = useState(false)
   const [zoomedPage, setZoomedPage] = useState<number | null>(null)
+  // Height of the editor's sticky header, so the sticky zoom panel starts below it (and below the
+  // site NavBar, whose height is --cdx-nav-h). The header grows when its text wraps on a phone.
+  const headerRef = useRef<HTMLDivElement>(null)
+  const [headerHeight, setHeaderHeight] = useState(80)
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const observer = new ResizeObserver(() => setHeaderHeight(Math.ceil(el.getBoundingClientRect().height)))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [sessionId])
   const [splitRanges, setSplitRanges] = useState<SplitRange[]>([])
   const [splitMode, setSplitMode] = useState<SplitMode>('single')
   const [groupSize, setGroupSize] = useState('2')
@@ -262,9 +273,9 @@ export default function PDFEditor({ mode, features = ['delete', 'rotate', 'zoom'
 
   // ── Editor view ────────────────────────────────────────────────────────────
   return (
-    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: '-apple-system,BlinkMacSystemFont,sans-serif' }}>
-      {/* Sticky header */}
-      <div style={{ background: 'white', borderBottom: '1.5px solid #e2e8f0', padding: '14px 24px', position: 'sticky', top: 0, zIndex: 50 }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: '-apple-system,BlinkMacSystemFont,sans-serif', '--cdx-editor-h': `${headerHeight}px` } as CSSProperties}>
+      {/* Sticky header, directly below the sticky site NavBar */}
+      <div ref={headerRef} style={{ background: 'white', borderBottom: '1.5px solid #e2e8f0', padding: '14px 24px', position: 'sticky', top: 'var(--cdx-nav-h, 0px)', zIndex: 50 }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F2A4A' }}>{toolTitle}</div>

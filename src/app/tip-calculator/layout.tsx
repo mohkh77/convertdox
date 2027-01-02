@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   keywords: 'tip calculator, bill splitter, restaurant tip, gratuity calculator',
   openGraph: {
     title: 'Free Tip Calculator | ConvertDox',
-    description: 'Calculate tips and split restaurant bills among friends instantly.',
+    description: 'Calculate tips and split restaurant bills among friends.',
     url: 'https://convertdox.com/tip-calculator',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Tip Calculator | ConvertDox', description: 'Calculate tips and split bills instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Tip Calculator | ConvertDox', description: 'Calculate tips and split bills.' },
   alternates: { canonical: 'https://convertdox.com/tip-calculator' },
 }
 export default function TipCalculatorLayout({ children }: { children: React.ReactNode }) {

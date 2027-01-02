@@ -64,7 +64,7 @@ export default function PasswordGeneratorPage() {
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🔑</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Password Generator</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Generate secure, cryptographically random passwords instantly. Nothing leaves your browser.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Generate secure, cryptographically random passwords. Nothing leaves your browser.</p>
           </div>
         </div>
       </div>
@@ -149,11 +149,11 @@ export default function PasswordGeneratorPage() {
       <div style={{ maxWidth:'860px',margin:'48px auto 0',padding:'0 24px 48px' }}>
         <section style={{ marginBottom:'40px' }}>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'26px',fontWeight:800,color:'#0F2A4A',marginBottom:'16px' }}>How to Use the Password Generator</h2>
-          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Generate a cryptographically strong password in seconds using your browser&apos;s secure random source — never a server.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',lineHeight:'1.7',marginBottom:'16px' }}>Generate a cryptographically strong password using your browser&apos;s secure random source — never a server.</p>
           <ol style={{ paddingLeft:'24px',fontSize:'15px',color:'#64748b',lineHeight:'1.8' }}>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 1:</strong> Choose a length — 16+ characters for important accounts.</li>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 2:</strong> Select which character types to include: uppercase, lowercase, digits, symbols.</li>
-            <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 3:</strong> Click Generate. A new password appears instantly with a strength indicator.</li>
+            <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 3:</strong> Click Generate. A new password appears as you type with a strength indicator.</li>
             <li style={{ marginBottom:'10px' }}><strong style={{ color:'#0F2A4A' }}>Step 4:</strong> Copy the result straight into your password manager — never into a plain text note.</li>
           </ol>
         </section>

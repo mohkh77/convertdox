@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Grayscale Image — Convert Photo to Black & White',
-  description: 'Convert color images to black and white or grayscale online. Free grayscale converter, instant download, no signup.',
+  description: 'Convert color images to black and white or grayscale online. Free grayscale converter, no signup.',
   alternates: { canonical: 'https://convertdox.com/grayscale-image' },
   openGraph: {
     title: 'Grayscale Image — Convert Photo to Black & White',

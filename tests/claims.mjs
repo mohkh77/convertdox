@@ -1,0 +1,76 @@
+// Run with node --test tests/claims.mjs on Node 24. Guards against claims we removed in feat/seo-and-claims.
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import fs from 'node:fs'
+import path from 'node:path'
+import { TOOLS, toolCount } from '../src/lib/tools.ts'
+
+const ROOT = path.resolve(import.meta.dirname, '..')
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name)
+    if (e.isDirectory()) walk(p, out)
+    else if (/\.(tsx?|mdx?|html)$/.test(e.name)) out.push(p)
+  }
+  return out
+}
+const files = [...walk(path.join(ROOT, 'src')), ...walk(path.join(ROOT, 'content'))]
+  .filter(f => !f.includes(`${path.sep}bg-remove${path.sep}`))
+const rel = f => path.relative(ROOT, f)
+
+// Lines where the phrase is true and not about our speed (a computed result, a fact about other software).
+const SPEED_ALLOWED = [
+  /let crackTime = 'instantly'/, // password strength result
+  /password falls in seconds/, // GPU cracking fact in a blog post
+  /speed:'Instant'|\| Instant \|/, // word-count methods comparison table
+]
+
+test('no unproven speed claims ("instantly", "in seconds")', () => {
+  const hits = []
+  for (const f of files) {
+    fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      if (/\binstant(ly)?\b|\b(in|within) seconds\b/i.test(line) && !SPEED_ALLOWED.some(r => r.test(line))) hits.push(`${rel(f)}:${i + 1}`)
+    })
+  }
+  assert.deepEqual(hits, [])
+})
+
+test('tools that upload or use AI never claim to stay in the browser', () => {
+  const remote = TOOLS.filter(t => t.processing === 'server' || t.processing === 'ai')
+  const hits = []
+  for (const t of remote) {
+    const dir = path.join(ROOT, 'src/app', t.href)
+    if (!fs.existsSync(dir)) continue
+    for (const f of fs.readdirSync(dir).filter(n => /\.tsx?$/.test(n))) {
+      fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach((line, i) => {
+        // Video to Text keeps the video in the browser and says which frames are sent.
+        if (t.href === '/video-to-text' && /video/i.test(line)) return
+        if (/never (be )?uploaded|stays? (in|on) your (browser|device)|never leaves|without uploading|100% private/i.test(line)) hits.push(`${t.href}/${f}:${i + 1}`)
+      })
+    }
+  }
+  assert.deepEqual(hits, [])
+})
+
+test('category pages list exactly the registry tools of their category, with computed counts', () => {
+  const pages = { calculators: 'calc', developer: 'dev', fun: 'fun', text: 'text', security: 'security', color: 'color', qr: 'qr' }
+  for (const [page, cat] of Object.entries(pages)) {
+    const src = fs.readFileSync(path.join(ROOT, 'src/app/tools', page, 'page.tsx'), 'utf8')
+    const start = src.search(/^const [A-Z]+_TOOLS = \[/m)
+    const body = src.slice(start, src.indexOf('\n]', start))
+    const listed = [...body.matchAll(/href: '([^']+)'/g)].map(m => m[1]).sort()
+    const registry = TOOLS.filter(t => t.cat === cat).map(t => t.href).sort()
+    assert.deepEqual(listed, registry, `/tools/${page}`)
+    assert.equal(toolCount(cat), registry.length)
+    assert.doesNotMatch(src, />\d+ (TOOLS|free) /, `/tools/${page} has a hard-coded count`)
+  }
+})
+
+test('speech tools say the browser may send audio or text to its maker', () => {
+  for (const page of ['speech-to-text', 'text-to-speech']) {
+    const src = fs.readFileSync(path.join(ROOT, 'src/app', page, 'page.tsx'), 'utf8')
+    assert.match(src, /data-testid="speech-privacy-note"/)
+    assert.match(src, /browser&apos;s maker|to their maker/)
+    assert.equal(TOOLS.find(t => t.href === `/${page}`).thirdParty, true)
+  }
+})

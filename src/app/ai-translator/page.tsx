@@ -50,7 +50,7 @@ export default function AITranslator() {
           <div style={{ width:'56px', height:'56px', background:'rgba(6,182,212,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>🌐</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>AI Translator</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Translate text between 30+ languages instantly.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Translate text between 30+ languages.</p>
           </div>
         </div>
       </div>

@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   keywords: 'base64 encoder, base64 decoder, base64 converter, encode decode base64',
   openGraph: {
     title: 'Free Base64 Encoder & Decoder | ConvertDox',
-    description: 'Encode text to Base64 or decode Base64 strings instantly online.',
+    description: 'Encode text to Base64 or decode Base64 strings online.',
     url: 'https://convertdox.com/base64-encoder',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Base64 Encoder/Decoder | ConvertDox', description: 'Encode and decode Base64 strings instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Base64 Encoder/Decoder | ConvertDox', description: 'Encode and decode Base64 strings.' },
   alternates: { canonical: 'https://convertdox.com/base64-encoder' },
 }
 export default function Base64EncoderLayout({ children }: { children: React.ReactNode }) {

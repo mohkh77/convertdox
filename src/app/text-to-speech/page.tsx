@@ -79,6 +79,10 @@ export default function TextToSpeechPage() {
       </div>
       <TrustStrip />
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 24px' }}>
+        <p data-testid="speech-privacy-note" style={{ background: '#FFF7ED', border: '1.5px solid #FED7AA', borderRadius: '12px', padding: '14px 16px', color: '#7C2D12', fontSize: '14px', lineHeight: 1.6, marginBottom: '20px' }}>
+          <strong>Where your text goes:</strong> ConvertDox doesn&apos;t receive it. Your browser speaks it, and some
+          voices are online voices that send the text to the browser&apos;s maker (for example, Google voices in Chrome).
+        </p>
         <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Type or paste text to speak..."
           style={{ width: '100%', minHeight: '160px', padding: '16px', border: '1.5px solid #e2e8f0', borderRadius: '12px', fontSize: '15px', fontFamily: 'inherit', resize: 'vertical', boxSizing: 'border-box', outline: 'none', color: '#0F2A4A', lineHeight: 1.6 }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px' }}>

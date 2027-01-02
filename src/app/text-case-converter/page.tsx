@@ -48,7 +48,7 @@ export default function TextCaseConverterPage() {
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🔤</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Text Case Converter</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Convert text to 8 different cases instantly — UPPER, lower, Title, camelCase, snake_case and more.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Convert text to 8 different cases — UPPER, lower, Title, camelCase, snake_case and more.</p>
           </div>
         </div>
       </div>
@@ -64,7 +64,7 @@ export default function TextCaseConverterPage() {
             <button onClick={()=>setText('')} style={{ background:'#FEF2F2',border:'1px solid #FECACA',color:'#DC2626',padding:'5px 12px',borderRadius:'7px',fontFamily:'inherit',fontSize:'12.5px',fontWeight:600,cursor:'pointer' }}>🗑 Clear</button>
           </div>
           <textarea value={text} onChange={e=>setText(e.target.value)}
-            placeholder="Type or paste your text here... All 8 cases update instantly below."
+            placeholder="Type or paste your text here... All 8 cases update as you type below."
             style={{ width:'100%',minHeight:'120px',padding:'18px 20px',border:'none',outline:'none',resize:'vertical',fontFamily:'inherit',fontSize:'15px',color:'#0F2A4A',lineHeight:'1.7',background:'transparent' }}/>
         </div>
 

@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   keywords: 'word counter, character count, reading time calculator, word frequency',
   openGraph: {
     title: 'Free Word Counter | ConvertDox',
-    description: 'Count words, characters, sentences and reading time instantly.',
+    description: 'Count words, characters, sentences and reading time.',
     url: 'https://convertdox.com/word-counter',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Word Counter | ConvertDox', description: 'Count words and characters instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Word Counter | ConvertDox', description: 'Count words and characters.' },
   alternates: { canonical: 'https://convertdox.com/word-counter' },
 }
 export default function WordCounterLayout({ children }: { children: React.ReactNode }) {

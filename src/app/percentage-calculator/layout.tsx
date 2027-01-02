@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Free Percentage Calculator — 5 Types of % Calculations',
-  description: 'Calculate percentages instantly. Find what percentage, percentage of a number, increase/decrease, and more. Free online percentage calculator.',
+  description: 'Calculate percentages. Find what percentage, percentage of a number, increase/decrease, and more. Free online percentage calculator.',
   keywords: 'percentage calculator, percent calculator, percentage increase, percentage decrease',
   openGraph: {
     title: 'Free Percentage Calculator | ConvertDox',
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Percentage Calculator | ConvertDox', description: 'Calculate percentages instantly — 5 types of calculations.' },
+  twitter: { card: 'summary_large_image', title: 'Free Percentage Calculator | ConvertDox', description: 'Calculate percentages — 5 types of calculations.' },
   alternates: { canonical: 'https://convertdox.com/percentage-calculator' },
 }
 export default function PercentageCalculatorLayout({ children }: { children: React.ReactNode }) {

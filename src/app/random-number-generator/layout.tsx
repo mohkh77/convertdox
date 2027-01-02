@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Free Random Number Generator — Any Range',
-  description: 'Generate random numbers in any range instantly. Set min and max values, generate multiple numbers. Free online random number generator.',
+  description: 'Generate random numbers in any range. Set min and max values, generate multiple numbers. Free online random number generator.',
   keywords: 'random number generator, random number, dice roller, number randomizer',
   openGraph: {
     title: 'Free Random Number Generator | ConvertDox',
-    description: 'Generate random numbers in any range instantly. Set min and max values.',
+    description: 'Generate random numbers in any range. Set min and max values.',
     url: 'https://convertdox.com/random-number-generator',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Random Number Generator | ConvertDox', description: 'Generate random numbers in any range instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Random Number Generator | ConvertDox', description: 'Generate random numbers in any range.' },
   alternates: { canonical: 'https://convertdox.com/random-number-generator' },
 }
 export default function RandomNumberGeneratorLayout({ children }: { children: React.ReactNode }) {

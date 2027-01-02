@@ -194,14 +194,14 @@ export default function TaxCalculatorPage() {
       <ToolPageSEO
         toolName="Tax Calculator"
         whatIs="A tax calculator estimates the tax on an amount based on a tax rate you provide. It can work out the tax portion of a price, the total including tax, or the pre-tax amount when you know the total. This is useful for quick estimates — adding sales tax to a purchase, working out the tax included in a total, or budgeting for tax on income at a given rate. It handles the arithmetic so you get a fast, accurate figure."
-        whatIsExtended="Tax rules vary enormously by country, region, and situation, and real tax owed depends on many factors a simple calculator can't capture — brackets, deductions, exemptions, and local rules. This tool is designed for straightforward percentage-based tax estimates, not for preparing or filing taxes. The ConvertDox Tax Calculator computes results instantly in your browser. For your actual tax obligations, the figures from your tax authority and a qualified tax professional are what matter."
+        whatIsExtended="Tax rules vary enormously by country, region, and situation, and real tax owed depends on many factors a simple calculator can't capture — brackets, deductions, exemptions, and local rules. This tool is designed for straightforward percentage-based tax estimates, not for preparing or filing taxes. The ConvertDox Tax Calculator computes results in your browser. For your actual tax obligations, the figures from your tax authority and a qualified tax professional are what matter."
         howToUse={[
           'Enter the amount you want to calculate tax on',
           'Enter the applicable tax rate as a percentage',
           'Choose whether to add tax, find tax included in a total, or work backward to the pre-tax amount',
           'The calculator shows the tax amount and the relevant total',
           'Adjust the rate or amount to compare different scenarios',
-          'The calculation happens instantly in your browser',
+          'The calculation happens in your browser',
         ]}
         useCases={[
           { title: 'Adding Sales Tax', description: 'Work out the final price of a purchase once sales tax at a given rate is added.' },

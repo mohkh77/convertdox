@@ -105,7 +105,7 @@ export default function HTMLEntitiesPage() {
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 800, fontFamily: 'monospace', color: '#E85D04' }}>&amp;</div>
           <div>
             <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>HTML Entity Encoder</h1>
-            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Encode and decode HTML entities instantly</p>
+            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Encode and decode HTML entities</p>
           </div>
         </div>
       </div>

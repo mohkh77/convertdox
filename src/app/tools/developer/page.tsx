@@ -20,7 +20,7 @@ const DEV_TOOLS = [
   },
   {
     title: 'Base64 Encoder/Decoder',
-    desc: 'Encode text to Base64 or decode Base64 strings instantly.',
+    desc: 'Encode text to Base64 or decode Base64 strings.',
     href: '/base64-encoder',
     features: ['Encode and decode Base64', 'URL-safe Base64 option', 'Binary file support'],
   },
@@ -38,7 +38,7 @@ const DEV_TOOLS = [
   },
   {
     title: 'UUID Generator',
-    desc: 'Generate random UUID v4 identifiers instantly.',
+    desc: 'Generate random UUID v4 identifiers.',
     href: '/uuid-generator',
     features: ['RFC 4122 UUID v4', 'One-click copy', 'Multiple UUID generation'],
   },
@@ -62,7 +62,7 @@ const DEV_TOOLS = [
   },
   {
     title: 'YAML ↔ JSON Converter',
-    desc: 'Convert between YAML and JSON formats instantly.',
+    desc: 'Convert between YAML and JSON formats.',
     href: '/yaml-to-json',
     features: ['YAML to JSON conversion', 'JSON to YAML conversion', 'Preserves data types'],
   },
@@ -118,7 +118,7 @@ const DEV_TOOLS = [
     title: 'Number Base Converter',
     desc: 'Convert numbers between binary, decimal, hex, and octal.',
     href: '/base-converter',
-    features: ['Binary, decimal, hex, octal', 'Instant conversion', 'Large number support'],
+    features: ['Binary, decimal, hex, octal', 'Large number support'],
   },
   {
     title: 'Timestamp Converter',
@@ -148,7 +148,7 @@ const DEV_TOOLS = [
     title: 'Markdown Cheatsheet',
     desc: 'Interactive Markdown reference with live editor.',
     href: '/markdown-cheatsheet',
-    features: ['Full syntax reference', 'Live editor preview', 'Copy examples instantly'],
+    features: ['Full syntax reference', 'Live editor preview', 'Copy examples'],
   },
   {
     title: 'Code Beautifier',
@@ -180,6 +180,18 @@ const DEV_TOOLS = [
     href: '/favicon-generator',
     features: ['Canvas-based', 'Custom colors', 'PNG download'],
   },
+  {
+    title: 'Binary ↔ Decimal',
+    desc: 'Convert between binary, decimal, hexadecimal and octal.',
+    href: '/binary-decimal',
+    features: ['Converts in both directions', 'Input validation', 'Quick examples for common values'],
+  },
+  {
+    title: 'Meta Description Generator',
+    desc: 'Generate meta description ideas for a web page.',
+    href: '/meta-description-generator',
+    features: ['3 variations', 'Character count and length indicator', 'One-click copy'],
+  },
 ] as const
 
 export default function DeveloperToolsPage() {
@@ -191,14 +203,14 @@ export default function DeveloperToolsPage() {
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '80px 24px 64px', textAlign: 'center' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '999px', padding: '5px 16px', fontSize: '13px', color: 'rgba(255,255,255,0.85)', marginBottom: '28px' }}>
-            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>28 TOOLS</span>
+            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>{DEV_TOOLS.length} TOOLS</span>
             Developer Tools
           </div>
           <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,5vw,52px)', fontWeight: 800, color: 'white', lineHeight: 1.15, letterSpacing: '-0.5px', margin: '0 0 18px' }}>
             Free Online <span style={{ color: '#F48C42' }}>Developer Tools</span>
           </h1>
           <p style={{ fontSize: 'clamp(15px,2vw,18px)', color: 'rgba(255,255,255,0.65)', maxWidth: '540px', margin: '0 auto', lineHeight: 1.7 }}>
-            JSON formatters, Base64 encoders, UUID generators, regex testers and more — all the tools developers use daily, free and instant.
+            JSON formatters, Base64 encoders, UUID generators, regex testers and more — all the tools developers use daily, free, with no sign-up.
           </p>
         </div>
       </div>
@@ -210,7 +222,7 @@ export default function DeveloperToolsPage() {
         <div style={{ marginBottom: '40px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#E85D04', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '10px' }}>Developer Tools</div>
           <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 12px' }}>All Developer Tools</h2>
-          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>28 free tools for developers, engineers, and technical professionals.</p>
+          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>{DEV_TOOLS.length} free tools for developers, engineers, and technical professionals.</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(300px,100%),1fr))', gap: '20px' }}>

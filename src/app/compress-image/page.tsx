@@ -64,7 +64,7 @@ export default function CompressImagePage() {
           <div style={{ width:'56px', height:'56px', background:'rgba(232,93,4,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>📐</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Compress Image</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Reduce image file size while controlling quality</p>
+            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Make a JPG, PNG or WebP smaller by choosing the quality. The result is saved as a JPG.</p>
           </div>
         </div>
       </div>
@@ -137,11 +137,11 @@ export default function CompressImagePage() {
       <ToolPageSEO
         toolName="Image Compressor"
         whatIs="Compressing an image means reducing its file size while keeping it looking as close to the original as possible. Photos from phones and cameras are often several megabytes each — far larger than needed for websites, email, or messaging. An image compressor removes redundant data and optimizes how the image is stored, producing a much smaller file that loads faster and uploads easily, with little or no visible difference in quality."
-        whatIsExtended={`There are two kinds of compression: lossy, which removes some image data to achieve much smaller sizes (ideal for photos), and lossless, which shrinks the file without discarding any detail. ConvertDox balances size and quality so your images stay sharp while getting dramatically lighter. Files are processed securely, with no watermark. ${FILE_HANDLING.server} Smaller images don't just save space — they make websites faster, which improves user experience and search ranking.`}
+        whatIsExtended={`There are two kinds of compression: lossy, which removes some image data to achieve much smaller sizes (ideal for photos), and lossless, which shrinks the file without discarding any detail. With ConvertDox you choose the quality from 10% to 100% (70% by default), and the image is saved as a JPG at that quality. Files are processed securely, with no watermark. ${FILE_HANDLING.server} Smaller images don't just save space — they make websites faster, which improves user experience and search ranking.`}
         howToUse={[
           'Upload the image you want to compress by clicking the upload area or dragging it in',
           'Wait a moment while the file uploads and the compressor processes it',
-          'The tool optimizes the image to reduce its size while preserving quality',
+          'The image is re-saved as a JPG at the quality you chose',
           'Compare the new file size against the original',
           'Download the compressed image, ready to upload, email, or post',
           FILE_HANDLING.server,
@@ -164,9 +164,9 @@ export default function CompressImagePage() {
         ]}
         faqs={[
           { question: 'Is the image compressor free?', answer: 'Yes, completely free with no signup and no watermark added to your images.' },
-          { question: 'Will compression make my image look bad?', answer: 'The tool balances size and quality, so most images look virtually identical at a much smaller size. Very high compression can soften fine detail, so review the result if quality is critical.' },
-          { question: 'How much smaller will my image get?', answer: 'It varies by image, but photos often shrink by 50–80% with little visible difference. Images that are already optimized compress less.' },
-          { question: 'What formats are supported?', answer: 'Common formats including JPG, PNG, and WebP are supported. For converting between formats, use our Image Converter tool.' },
+          { question: 'Will compression make my image look bad?', answer: 'That depends on the quality you choose. Lower values give smaller files but more visible blur and blockiness, especially in fine detail. Compare the result with the original before you replace it.' },
+          { question: 'How much smaller will my image get?', answer: 'It depends on the image and the quality you choose. Large camera photos usually shrink the most; images that are already compressed may barely change. The tool shows the new size so you can compare.' },
+          { question: 'What formats are supported?', answer: 'You can upload JPG, PNG or WebP images up to 20 MB. The compressed file is always a JPG. JPG has no transparency, so transparent areas of a PNG are not kept. To change formats without compressing, use our Image Converter.' },
           { question: 'Are my images private?', answer: `Yes. Your image is uploaded securely and compressed. ${FILE_HANDLING.server} We never share your files.` },
           { question: 'Can I compress several images at once?', answer: 'For multiple images, use our Batch Image Compressor to compress them all in one go.' },
         ]}

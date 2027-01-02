@@ -6,7 +6,7 @@ const LATEST_POSTS = [
   {
     slug: 'heic-to-jpg-convert-iphone-photos',
     title: 'How to Convert HEIC to JPG (Free, No Download Required) - 2026 Guide',
-    description: "Stuck with iPhone HEIC photos that won't open on Windows or share online? Learn 5 free ways to convert HEIC to JPG in seconds.",
+    description: "Stuck with iPhone HEIC photos that won't open on Windows or share online? Learn 5 free ways to convert HEIC to JPG.",
     category: 'Image Tools',
     readingTime: '7 min read',
   },

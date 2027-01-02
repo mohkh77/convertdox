@@ -43,7 +43,7 @@ const SAMPLE = `The quick brown fox jumps over the lazy dog. This sentence conta
 
 Pangrams have been used historically to display typefaces, test equipment, and practice handwriting. A perfect pangram uses each letter exactly once, while a typical pangram like this one repeats letters for readability.
 
-ConvertDox makes text analysis simple and fast. Paste any content to get an instant breakdown of your writing statistics.`
+ConvertDox makes text analysis simple and fast. Paste any content to get a breakdown of your writing statistics.`
 
 function StatCard({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
   return (
@@ -154,7 +154,7 @@ export default function DetailedWordCounterPage() {
         <div style={{ marginTop: '60px', background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1.5px solid #e2e8f0' }}>
           <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>Detailed Word Counter — Full Text Analysis</h2>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
-            Our detailed word counter goes far beyond basic word counting. Whether you&apos;re a student checking essay length, a content marketer analyzing SEO readability, or a developer testing text, this tool gives you everything you need instantly.
+            Our detailed word counter goes far beyond basic word counting. Whether you&apos;re a student checking essay length, a content marketer analyzing SEO readability, or a developer testing text, this tool gives you everything you need.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
             The Flesch Reading Ease score estimates how difficult your text is to read. Scores of 70–100 are considered easy (5th grade level), 50–70 is standard (plain English), 30–50 is fairly difficult (college level), and below 30 is very difficult (professional/academic). Most web content targets a score of 60–70 for broad audience accessibility.

@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   keywords: 'hex to rgb, rgb to hex, colour converter, color code converter, hex colour',
   openGraph: {
     title: 'Free HEX ↔ RGB Colour Converter | ConvertDox',
-    description: 'Convert HEX to RGB, HSL and other colour formats instantly.',
+    description: 'Convert HEX to RGB, HSL and other colour formats.',
     url: 'https://convertdox.com/hex-rgb-converter',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free HEX RGB Converter | ConvertDox', description: 'Convert between HEX, RGB and HSL colour codes instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free HEX RGB Converter | ConvertDox', description: 'Convert between HEX, RGB and HSL colour codes.' },
   alternates: { canonical: 'https://convertdox.com/hex-rgb-converter' },
 }
 export default function HexRgbConverterLayout({ children }: { children: React.ReactNode }) {

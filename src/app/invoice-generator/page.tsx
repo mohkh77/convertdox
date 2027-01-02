@@ -81,7 +81,7 @@ export default function InvoiceGeneratorPage() {
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>🧾</div>
           <div>
             <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Free Invoice Generator</h1>
-            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Create professional invoices instantly. Free, no signup required.</p>
+            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Create professional invoices. Free, no signup required.</p>
           </div>
         </div>
       </div>
@@ -190,7 +190,7 @@ export default function InvoiceGeneratorPage() {
         <div style={{ marginTop: '60px', background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1.5px solid #e2e8f0' }}>
           <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>Free Professional Invoice Generator</h2>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
-            Creating professional invoices is essential for freelancers, small businesses, and contractors. Our free invoice generator lets you create polished, print-ready PDF invoices in under a minute. Fill in your business details, add your client information, list your services or products, and download the PDF instantly.
+            Creating professional invoices is essential for freelancers, small businesses, and contractors. Our free invoice generator lets you create polished, print-ready PDF invoices in under a minute. Fill in your business details, add your client information, list your services or products, and download the PDF.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
             A good invoice includes your business name and contact info, the client&apos;s details, a unique invoice number, payment due date, itemized line items with quantities and unit prices, tax calculations, and any payment terms. Our generator covers all of these automatically.

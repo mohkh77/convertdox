@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { toolCount } from '@/lib/tools'
 
 export const metadata: Metadata = {
   title: 'Fun & Decision Tools — Coin Flip, Magic 8 Ball, Random & More',
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: 'Fun & Decision Tools | ConvertDox',
-    description: 'Free online fun tools — 10 tools for entertainment and decisions.',
+    description: `Free online fun tools — ${toolCount('fun')} tools for entertainment and decisions.`,
     url: 'https://convertdox.com/tools/fun',
   },
 }

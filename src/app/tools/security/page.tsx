@@ -20,7 +20,7 @@ const SECURITY_TOOLS = [
   },
   {
     title: 'Password Strength Checker',
-    desc: 'Test how strong your password is with instant feedback.',
+    desc: 'Test how strong your password is with feedback as you type.',
     href: '/password-strength',
     features: ['Strength score and rating', 'Entropy calculation', 'Improvement suggestions'],
   },
@@ -47,7 +47,7 @@ export default function SecurityToolsPage() {
       <div style={{ background: 'linear-gradient(135deg,#0F2A4A,#1a3a5c)', padding: '80px 24px 64px', textAlign: 'center' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '999px', padding: '5px 16px', fontSize: '13px', color: 'rgba(255,255,255,0.85)', marginBottom: '28px' }}>
-            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>4 TOOLS</span>
+            <span style={{ background: '#E85D04', borderRadius: '999px', padding: '1px 8px', fontWeight: 700, color: 'white', fontSize: '11px' }}>{SECURITY_TOOLS.length} TOOLS</span>
             Security Tools
           </div>
           <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,5vw,52px)', fontWeight: 800, color: 'white', lineHeight: 1.15, letterSpacing: '-0.5px', margin: '0 0 18px' }}>
@@ -66,7 +66,7 @@ export default function SecurityToolsPage() {
         <div style={{ marginBottom: '40px', textAlign: 'center' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: '#E85D04', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '10px' }}>Security Tools</div>
           <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: '#0F2A4A', margin: '0 0 12px' }}>All Security Tools</h2>
-          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>4 free security tools — all processing happens in your browser, nothing is sent to any server.</p>
+          <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>{SECURITY_TOOLS.length} free security tools — all processing happens in your browser, nothing is sent to any server.</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(300px,100%),1fr))', gap: '20px' }}>

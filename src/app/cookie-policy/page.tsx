@@ -1,8 +1,8 @@
 import LegalPage from '@/components/LegalPage'
 
 export const metadata = {
-  title: 'Cookie Policy',
-  description: 'ConvertDox uses no advertising or tracking cookies. How our cookieless analytics and browser storage work.',
+  title: 'Cookie Policy — No Tracking or Advertising Cookies',
+  description: 'ConvertDox sets no advertising or tracking cookies. What our cookieless analytics measure and what a few tools keep in your browser storage.',
 }
 
 export default function Page() {

@@ -82,7 +82,7 @@ export default function HashGeneratorPage() {
           <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,4,0.2)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>#️⃣</div>
           <div>
             <h1 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 800, color: 'white', margin: 0 }}>Hash Generator</h1>
-            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Generate MD5, SHA-1, SHA-256, and SHA-512 hashes instantly</p>
+            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '15px', margin: '6px 0 0' }}>Generate MD5, SHA-1, SHA-256, and SHA-512 hashes</p>
           </div>
         </div>
       </div>

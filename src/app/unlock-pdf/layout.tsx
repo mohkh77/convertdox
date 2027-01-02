@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Unlock PDF — Remove PDF Password Free',
-  description: 'Remove password protection from PDF files online. Unlock encrypted PDFs instantly. Free PDF unlocker, no signup.',
+  description: 'Remove password protection from PDF files online. Unlock encrypted PDFs. Free PDF unlocker, no signup.',
   alternates: { canonical: 'https://convertdox.com/unlock-pdf' },
   openGraph: {
     title: 'Unlock PDF — Remove PDF Password Free',

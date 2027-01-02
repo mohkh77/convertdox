@@ -53,7 +53,7 @@ export default function InstagramSquarePage() {
           <div style={{ width:'56px', height:'56px', background:'rgba(232,93,4,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>📷</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>Instagram Square Crop</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Force any image to perfect 1:1 Instagram square (1080×1080px)</p>
+            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Center-crop any photo to a 1:1 square and save it at 1080×1080 px for Instagram.</p>
           </div>
         </div>
       </div>
@@ -118,10 +118,11 @@ export default function InstagramSquarePage() {
         <section>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
-            { q:'Why 1080×1080?', a:'Instagram displays grid posts at up to 1080×1080px. Uploading at this exact size ensures maximum sharpness and prevents Instagram from upscaling or downscaling your image.' },
+            { q:'Why 1080×1080?', a:'1080×1080 px is the size Instagram recommends for square posts. Uploading at that size means the square crop is decided by you, not by the app.' },
             { q:'What if important content is at the edges?', a:'Center-crop is used, so content at the far left/right (for landscape) or top/bottom (for portrait) may be trimmed. Compose your original shot with the subject centered for best results.' },
             { q:'Can I use this for Instagram Stories?', a:'Stories use a 9:16 ratio (1080×1920px). Use our Social Media Crops tool to get the Story size along with other formats.' },
             { q:'Is there a file size limit?', a:'Images up to 20 MB are supported.' },
+            { q:'Can I add white bars instead of cropping?', a:'Not at the moment. This tool always crops to fill the square, so keep the important part of the photo near the centre.' },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
               <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>

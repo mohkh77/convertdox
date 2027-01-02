@@ -119,7 +119,7 @@ export default function LetterheadGeneratorPage() {
             Letterheads are used for formal business letters, proposals, contracts, reference letters, partnership communications, and any official document that represents your company. A well-designed letterhead reinforces brand identity and makes your documents look polished and trustworthy.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8 }}>
-            Our free letterhead generator creates properly formatted business letters in PDF format. You can include all your business contact details in the header, write your complete letter in the body, and download a print-ready PDF in seconds. No design skills or subscription required.
+            Our free letterhead generator creates properly formatted business letters in PDF format. You can include all your business contact details in the header, write your complete letter in the body, and download a print-ready PDF. No design skills or subscription required.
           </p>
         </div>
       </div>

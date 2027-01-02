@@ -109,14 +109,14 @@ export default function PercentageCalculatorPage() {
       </div>
       <ToolPageSEO
         toolName="Percentage Calculator"
-        whatIs="A percentage calculator works out percentage-based math quickly and accurately. Percentages come up constantly in everyday life — calculating a discount, working out a tip, figuring a tax amount, finding what fraction one number is of another, or seeing how much something increased or decreased. Rather than remembering the formulas and doing the arithmetic by hand, a percentage calculator gives you the answer instantly across several common types of percentage problems."
-        whatIsExtended="There isn't just one percentage calculation — there are several distinct types, and people often mix them up. What is X% of Y? X is what percent of Y? What is the percentage increase or decrease from one number to another? The ConvertDox Percentage Calculator handles each of these as a separate, clearly-labeled calculation, so you pick the question you're actually asking and get the right answer. Everything is computed in your browser, instantly, with no signup."
+        whatIs="A percentage calculator works out percentage-based math quickly and accurately. Percentages come up constantly in everyday life — calculating a discount, working out a tip, figuring a tax amount, finding what fraction one number is of another, or seeing how much something increased or decreased. Rather than remembering the formulas and doing the arithmetic by hand, a percentage calculator gives you the answer across several common types of percentage problems."
+        whatIsExtended="There isn't just one percentage calculation — there are several distinct types, and people often mix them up. What is X% of Y? X is what percent of Y? What is the percentage increase or decrease from one number to another? The ConvertDox Percentage Calculator handles each of these as a separate, clearly-labeled calculation, so you pick the question you're actually asking and get the right answer. Everything is computed in your browser,, with no signup."
         howToUse={[
           'Choose the type of percentage calculation you need from the options',
           'Enter your numbers into the relevant fields',
           'The result is calculated automatically as you type',
           'Read the answer, along with the formula used where shown',
-          'Adjust the numbers to try different scenarios instantly',
+          'Adjust the numbers to try different scenarios',
           'No signup needed — the calculation happens right in your browser',
         ]}
         useCases={[

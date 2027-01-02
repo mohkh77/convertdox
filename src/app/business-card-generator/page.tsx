@@ -148,7 +148,7 @@ export default function BusinessCardGeneratorPage() {
         <div style={{ marginTop: '60px', background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1.5px solid #e2e8f0' }}>
           <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F2A4A', marginBottom: '16px' }}>Free Business Card Generator</h2>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
-            A professional business card makes a lasting first impression at networking events, client meetings, and conferences. Our free business card generator lets you create a clean, modern business card design and download it as a print-ready PDF instantly.
+            A professional business card makes a lasting first impression at networking events, client meetings, and conferences. Our free business card generator lets you create a clean, modern business card design and download it as a print-ready PDF.
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8, marginBottom: '14px' }}>
             The PDF output is formatted at the standard business card size (3.5 × 2 inches) with 2 cards per A4 page. You can take this PDF to any local print shop or online printing service to get professional cards printed. Choose from pre-set color palettes or customize every color to match your brand.

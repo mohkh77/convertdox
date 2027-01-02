@@ -52,7 +52,7 @@ const parseMarkdown = (md: string): string => {
 
 const SAMPLE_MD = `# Welcome to Markdown to HTML
 
-This tool converts **Markdown** to *HTML* instantly.
+This tool converts **Markdown** to *HTML*.
 
 ## Features
 

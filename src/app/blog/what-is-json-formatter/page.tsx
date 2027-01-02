@@ -12,7 +12,7 @@ const PRE: React.CSSProperties = { background:'#0F2A4A',color:'#e2e8f0',padding:
 const FAQ: { q: string; a: string }[] = [
   { q:'Is JSON formatting the same as JSON validation?', a:'They go together but they\'re different jobs. Formatting adds indentation and line breaks; validation checks whether the JSON is syntactically correct. A good formatter does both — it will refuse to format invalid input and tell you where the error is.' },
   { q:'Is my JSON sent to a server when I use an online formatter?', a:'Not with ConvertDox — formatting happens entirely in your browser. Some other online tools do send data to a server, which is a problem if your payload contains tokens, PII, or trade secrets. Always check before pasting sensitive data.' },
-  { q:'How big a JSON file can a browser formatter handle?', a:'Most modern browsers comfortably format files up to about 10–20 MB. For larger files, a CLI tool like jq is more reliable. ConvertDox handles typical API responses (under 1 MB) instantly.' },
+  { q:'How big a JSON file can a browser formatter handle?', a:'Most modern browsers comfortably format files up to about 10–20 MB. For larger files, a CLI tool like jq is more reliable. ConvertDox handles typical API responses (under 1 MB).' },
   { q:'Can I format JSON inside a code editor?', a:'Yes — VS Code formats JSON via right-click → Format Document (Shift+Alt+F). The Prettier extension also auto-formats on save. For quick one-off checks, a web tool is usually faster.' },
   { q:'What is the difference between JSON and JSON5?', a:'JSON5 is a relaxed superset that allows comments, trailing commas, and unquoted keys. It\'s convenient for config files but isn\'t valid JSON — most APIs reject it. Stick with strict JSON unless your tooling specifically supports JSON5.' },
 ]
@@ -182,7 +182,7 @@ export default function Page() {
         '@context': 'https://schema.org',
         '@type': 'Article',
         'headline': 'What Is a JSON Formatter and Why Every Developer Needs One',
-        'description': 'Learn what JSON formatters do, the most common validation errors, and how to format any payload in seconds.',
+        'description': 'Learn what JSON formatters do, the most common validation errors, and how to format any payload.',
         'image': 'https://convertdox.com/og-image-v2.png',
         'datePublished': '2026-01-15',
         'dateModified': '2026-01-15',

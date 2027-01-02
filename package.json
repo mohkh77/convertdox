@@ -7,7 +7,7 @@
     "build": "node scripts/copy-pdf-worker.js && node scripts/copy-ort-runtime.js && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/split.mjs tests/bg-remove.mjs && playwright test",
+    "test": "node --test tests/split.mjs tests/bg-remove.mjs tests/claims.mjs tests/merge-limits.mjs && playwright test",
     "postinstall": "node scripts/copy-pdf-worker.js && node scripts/copy-ort-runtime.js"
   },
   "dependencies": {

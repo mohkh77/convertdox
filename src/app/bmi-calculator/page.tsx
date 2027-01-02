@@ -59,7 +59,7 @@ export default function BMICalculatorPage() {
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>⚖️</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk), system-ui, sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>BMI Calculator</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Calculate your Body Mass Index instantly. Supports metric and imperial units.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Calculate your Body Mass Index. Supports metric and imperial units.</p>
           </div>
         </div>
       </div>
@@ -191,7 +191,7 @@ export default function BMICalculatorPage() {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         'name': 'BMI Calculator',
-        'description': 'Free BMI calculator with metric and imperial units. Instant body mass index calculation with category and healthy range.',
+        'description': 'Free BMI calculator with metric and imperial units. Body mass index calculation with category and healthy range.',
         'url': 'https://convertdox.com/bmi-calculator',
         'applicationCategory': 'UtilityApplication',
         'operatingSystem': 'Any',
@@ -201,12 +201,12 @@ export default function BMICalculatorPage() {
       <ToolPageSEO
         toolName="BMI Calculator"
         whatIs="A BMI calculator works out your Body Mass Index — a number that estimates whether your weight is in a healthy range for your height. BMI is calculated by dividing your weight by the square of your height, and the result places you into categories: underweight, normal weight, overweight, or obese. It's a quick, widely-used screening tool that gives a general sense of whether weight may be affecting your health."
-        whatIsExtended="This calculator supports both metric (kilograms and centimetres) and imperial (pounds and feet/inches) units, and computes your BMI instantly in your browser — nothing is uploaded or stored. While BMI is a useful starting point, it's a general indicator rather than a complete picture of health: it doesn't distinguish muscle from fat, so very muscular people may read as 'overweight' despite low body fat. Use it as one signal among many, alongside guidance from a healthcare professional."
+        whatIsExtended="This calculator supports both metric (kilograms and centimetres) and imperial (pounds and feet/inches) units, and computes your BMI in your browser — nothing is uploaded or stored. While BMI is a useful starting point, it's a general indicator rather than a complete picture of health: it doesn't distinguish muscle from fat, so very muscular people may read as 'overweight' despite low body fat. Use it as one signal among many, alongside guidance from a healthcare professional."
         howToUse={[
           'Choose your unit system — metric (kg/cm) or imperial (lb/ft-in)',
           'Enter your height in the selected units',
           'Enter your current weight',
-          'The calculator instantly displays your BMI value',
+          'The calculator displays your BMI value',
           'See which category your BMI falls into — underweight, normal, overweight, or obese',
           'Use the result as a general guide, and consult a professional for personalized advice',
         ]}

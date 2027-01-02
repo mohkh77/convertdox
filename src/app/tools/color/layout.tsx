@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { toolCount } from '@/lib/tools'
 
 export const metadata: Metadata = {
   title: 'Color Tools — HEX RGB, CSS Gradient, Color Palette & More',
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: 'Color Tools | ConvertDox',
-    description: 'Free online color tools — 7 tools for designers and developers.',
+    description: `Free online color tools — ${toolCount('color')} tools for designers and developers.`,
     url: 'https://convertdox.com/tools/color',
   },
 }

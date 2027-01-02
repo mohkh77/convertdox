@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   keywords: 'unit converter, length converter, weight converter, temperature converter, metric imperial',
   openGraph: {
     title: 'Free Unit Converter | ConvertDox',
-    description: 'Convert length, weight, temperature, volume and more units instantly.',
+    description: 'Convert length, weight, temperature, volume and more units.',
     url: 'https://convertdox.com/unit-converter',
     siteName: 'ConvertDox',
     type: 'website',

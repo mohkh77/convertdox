@@ -63,7 +63,7 @@ export default function Page() {
 
         <h3 style={H3}>Pros</h3>
         <ul style={UL}>
-          <li>Instant, live updates</li>
+          <li>Live updates as you type</li>
           <li>Works on any device with a browser</li>
           <li>Often includes extras (reading time, density)</li>
           <li>Nothing to install</li>
@@ -149,7 +149,7 @@ wc article.txt`}</code></pre>
         <div style={{ background:'linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 100%)',border:'1.5px solid #FED7AA',borderRadius:'16px',padding:'28px',marginTop:'40px',textAlign:'center' }}>
           <div style={{ fontSize:'32px',marginBottom:'8px' }}>📝</div>
           <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:'0 0 8px' }}>Try the ConvertDox Word Counter</h3>
-          <p style={{ fontSize:'15px',color:'#64748b',margin:'0 0 18px' }}>Free, instant, browser-only — with reading time and word density built in.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',margin:'0 0 18px' }}>Free, live, browser-only — with reading time and word density built in.</p>
           <a href="/word-counter" style={{ display:'inline-block',background:'#E85D04',color:'white',padding:'12px 26px',borderRadius:'10px',fontSize:'15px',fontWeight:700,textDecoration:'none' }}>Open Word Counter →</a>
         </div>
 

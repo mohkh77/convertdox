@@ -182,7 +182,7 @@ export default function ResumeBuilderPage() {
             The work experience section supports multiple entries with achievement-focused descriptions. Use bullet points (•) in your descriptions to list accomplishments clearly. Quantify results where possible — e.g., &quot;Increased sales by 30%&quot; or &quot;Managed a team of 8 engineers.&quot;
           </p>
           <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.8 }}>
-            After building your resume, use our AI Resume Improver to polish your bullet points and professional summary with AI-powered suggestions tailored to your industry. Your resume PDF downloads instantly with no watermarks, no subscription, and no stored data.
+            After building your resume, use our AI Resume Improver to polish your bullet points and professional summary with AI-powered suggestions tailored to your industry. Your resume PDF downloads with no watermarks, no subscription, and no stored data.
           </p>
         </div>
       </div>

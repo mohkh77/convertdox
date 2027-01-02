@@ -49,7 +49,7 @@ export default function EmailWriter() {
           <div style={{ width:'56px', height:'56px', background:'rgba(245,158,11,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>✉</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>AI Email Writer</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Write professional emails for any purpose in seconds.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Write professional emails for any purpose.</p>
           </div>
         </div>
       </div>

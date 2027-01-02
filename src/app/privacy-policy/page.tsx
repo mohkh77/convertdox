@@ -1,8 +1,8 @@
 import LegalPage from '@/components/LegalPage'
 
 export const metadata = {
-  title: 'Privacy Policy',
-  description: 'Learn how ConvertDox collects, uses, and protects your data: uploaded files, cookieless analytics, no ads, and your privacy rights.',
+  title: 'Privacy Policy — Files, Analytics and Your Rights',
+  description: 'What ConvertDox does with your data: uploaded files are deleted within 1 hour, AI tools send text to OpenAI, analytics are cookieless, there are no ads, and how to use your privacy rights.',
 }
 
 export default function Page() {

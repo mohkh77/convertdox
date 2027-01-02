@@ -29,6 +29,7 @@ const BMI_AGE: { group: string; healthy: string }[] = [
 
 const FAQ: { q: string; a: string }[] = [
   { q:'Is BMI accurate?', a:'BMI is a reasonable screening tool at population level, but it doesn\'t measure body fat directly. It can misclassify muscular people as overweight and people with low muscle mass as normal. Use it as one signal among several, not a verdict.' },
+  { q:'Is BMI calculated differently for men and women?', a:'No. Adults use the same formula and the same categories whatever their sex. Children and teenagers are different: their BMI is compared with age- and sex-specific percentile charts.' },
   { q:'What BMI is considered healthy?', a:'For most adults, a BMI between 18.5 and 24.9 is considered the healthy range. Some research suggests slightly higher BMIs (up to about 27) are associated with the lowest mortality in adults over 65.' },
   { q:'How often should I check my BMI?', a:'Once every few months is plenty if you\'re a healthy weight. If you\'re actively trying to gain or lose, weekly is enough — daily fluctuations are mostly water and digestion, not body composition.' },
   { q:'Can BMI be wrong?', a:'It can be misleading. Athletes, pregnant women, the elderly, and people with limb differences all tend to get unreliable BMI readings. Body composition scans or waist measurements give a fuller picture.' },
@@ -55,7 +56,7 @@ export default function Page() {
         </h1>
 
         <p style={{ fontSize:'18px',color:'#64748b',lineHeight:'1.7',paddingBottom:'24px',borderBottom:'1.5px solid #e2e8f0',marginBottom:'32px' }}>
-          BMI is the most widely cited health metric in the world — and one of the most misunderstood. This guide covers the formula in both unit systems, walks through a real calculation, lists the standard categories, and explains where BMI fails so you can interpret your number sensibly.
+          To calculate BMI, divide your weight in kilograms by your height in metres squared, or multiply pounds divided by inches squared by 703. This guide covers the formula in both unit systems, walks through a real calculation, lists the standard categories, and explains where BMI fails so you can interpret your number sensibly.
         </p>
 
         <h2 style={H2}>What Is BMI?</h2>
@@ -117,7 +118,7 @@ BMI = 23.5`}</code></pre>
           </table>
         </div>
 
-        <h2 style={H2}>How to Calculate BMI Instantly</h2>
+        <h2 style={H2}>How to Calculate BMI</h2>
         <p style={P}>The fastest way is the <a href="https://convertdox.com/bmi-calculator" style={A}>ConvertDox BMI Calculator</a>: pick metric or imperial, enter height and weight, get your number and category in one screen. The calculator handles the conversion if you have mixed units (e.g. feet/inches with kilograms).</p>
         <p style={P}>For more context, the result also shows the healthy weight range for your height — useful if you&apos;re tracking changes over time.</p>
 

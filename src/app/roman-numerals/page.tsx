@@ -117,7 +117,7 @@ export default function RomanNumeralsPage() {
           </div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Roman Numeral Converter</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Convert numbers to Roman numerals and back — instantly</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Convert numbers to Roman numerals and back</p>
           </div>
         </div>
       </div>

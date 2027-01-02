@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: { absolute: 'Contact ConvertDox — Get in Touch' },
-  description: 'Contact the ConvertDox team. Report a bug, suggest a tool, or ask a question. We respond to all messages.',
+  description: 'Contact ConvertDox to report a bug, suggest a new tool, ask a question, or send a legal or DMCA notice.',
   keywords: 'contact convertdox, support, feedback, tool request',
   openGraph: {
     title: 'Contact ConvertDox',

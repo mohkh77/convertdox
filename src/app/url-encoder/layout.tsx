@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Free URL Encoder & Decoder — Encode URLs Online',
-  description: 'Encode or decode URL strings online. Free URL encoder/decoder tool for developers. Handle special characters and percent encoding instantly.',
+  description: 'Encode or decode URL strings online. Free URL encoder/decoder tool for developers. Handle special characters and percent encoding.',
   keywords: 'url encoder, url decoder, percent encoding, url encode decode, url escape',
   openGraph: {
     title: 'Free URL Encoder & Decoder | ConvertDox',
-    description: 'Encode and decode URL strings with percent encoding instantly.',
+    description: 'Encode and decode URL strings with percent encoding.',
     url: 'https://convertdox.com/url-encoder',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free URL Encoder/Decoder | ConvertDox', description: 'Encode and decode URL strings instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free URL Encoder/Decoder | ConvertDox', description: 'Encode and decode URL strings.' },
   alternates: { canonical: 'https://convertdox.com/url-encoder' },
 }
 export default function UrlEncoderLayout({ children }: { children: React.ReactNode }) {

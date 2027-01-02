@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   keywords: 'lorem ipsum generator, placeholder text, dummy text, filler text',
   openGraph: {
     title: 'Free Lorem Ipsum Generator | ConvertDox',
-    description: 'Generate lorem ipsum placeholder text for designs and mockups instantly.',
+    description: 'Generate lorem ipsum placeholder text for designs and mockups.',
     url: 'https://convertdox.com/lorem-ipsum',
     siteName: 'ConvertDox',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Free Lorem Ipsum Generator | ConvertDox', description: 'Generate placeholder text for your designs instantly.' },
+  twitter: { card: 'summary_large_image', title: 'Free Lorem Ipsum Generator | ConvertDox', description: 'Generate placeholder text for your designs.' },
   alternates: { canonical: 'https://convertdox.com/lorem-ipsum' },
 }
 export default function LoremIpsumLayout({ children }: { children: React.ReactNode }) {

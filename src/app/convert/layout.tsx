@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Convert File — Choose Output Format',
-  description: 'Select your desired output format after uploading a file to ConvertDox. Free online file converter.',
+  title: 'Convert a File — Choose the Output Format',
+  description: 'Pick what to convert your file to: PDF to Word, Excel, PowerPoint, JPG or PNG; images to JPG, PNG, WebP, PDF or Base64; Word and Excel to PDF. Free, no sign-up.',
   alternates: { canonical: 'https://convertdox.com/convert' },
 }
 

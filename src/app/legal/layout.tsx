@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Legal — Privacy Policy & Terms of Use',
-  description: 'Read the ConvertDox privacy policy, terms of use, cookie policy and GDPR information. We are committed to your privacy and data security.',
-  keywords: 'privacy policy, terms of use, cookie policy, GDPR, convertdox legal',
+  description: 'The ConvertDox privacy policy, terms of service, cookie policy, file security and auto-delete policy, DMCA policy and acceptable use policy.',
+  keywords: 'privacy policy, terms of service, cookie policy, convertdox legal',
   openGraph: {
     title: 'Legal | ConvertDox',
     description: 'Privacy policy, terms of use and cookie policy for ConvertDox.',

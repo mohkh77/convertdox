@@ -71,7 +71,7 @@ export default function Base64Page() {
           <div style={{ width:'56px',height:'56px',background:'rgba(232,93,4,0.2)',borderRadius:'14px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0 }}>🔐</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'clamp(24px,3vw,36px)',fontWeight:800,color:'white',margin:0 }}>Base64 Encoder / Decoder</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Encode text to Base64 or decode Base64 back to plain text. Instant, free, private.</p>
+            <p style={{ color:'rgba(255,255,255,0.65)',fontSize:'15px',margin:'6px 0 0' }}>Encode text to Base64 or decode Base64 back to plain text. Free and private.</p>
           </div>
         </div>
       </div>
@@ -214,7 +214,7 @@ export default function Base64Page() {
         ]}
         tips={[
           'Base64 is encoding, not encryption — it\'s easily reversible and provides no security',
-          'Never rely on Base64 to hide sensitive data; anyone can decode it instantly',
+          'Never rely on Base64 to hide sensitive data; anyone can decode it',
           'Base64 data is about 33% larger than the original — only embed small files this way',
           'For embedding in CSS/HTML, use the data-URI format with the correct MIME type prefix',
           'Decoding fails if the input isn\'t valid Base64 — check for stray characters or spaces',

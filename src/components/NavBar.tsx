@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { TOOL_COUNT_LABEL } from '@/lib/tools'
+import { TOOL_COUNT_LABEL, searchTools, getCategory } from '@/lib/tools'
 
 
 // ─── Logo ────────────────────────────────────────────────────────────────────
@@ -274,18 +274,14 @@ const MEGA_MENU: MegaMenu = {
   },
 }
 
-// Flatten all tools for search
-const ALL_TOOLS: { name: string; href: string; category: string }[] =
-  Object.values(MEGA_MENU).flatMap(cat =>
-    cat.groups.flatMap(g => g.tools.map(t => ({ ...t, category: cat.label })))
-  )
+type SearchResult = { name: string; href: string; category: string }
 
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function NavBar() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const [searchResults, setSearchResults] = useState<typeof ALL_TOOLS>([])
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([])
   const [showSearch, setShowSearch] = useState(false)
   const searchRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -298,11 +294,10 @@ export default function NavBar() {
       setSearchResults([])
       return
     }
-    const q = searchQuery.toLowerCase()
+    // Same search as the home page: every word (or a synonym) must match the tool's title,
+    // description, category or URL, over the full tool list (src/lib/tools.ts).
     setSearchResults(
-      ALL_TOOLS.filter(t =>
-        t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)
-      ).slice(0, 8)
+      searchTools(searchQuery).slice(0, 8).map(t => ({ name: t.title, href: t.href, category: getCategory(t.cat)?.label ?? '' }))
     )
   }, [searchQuery])
 
@@ -342,6 +337,7 @@ export default function NavBar() {
   return (
     <>
       <style>{`
+        :root { --cdx-nav-h: 65px; } /* bar height (64px + border), for sticky content below the NavBar */
         .cdx-desktop { display: flex; }
         .cdx-mobile-toggle { display: none; }
         .cdx-search-w { width: 260px; }
@@ -420,8 +416,12 @@ export default function NavBar() {
                 placeholder={`Search ${TOOL_COUNT_LABEL} tools…`}
                 aria-label={`Search ${TOOL_COUNT_LABEL} tools`}
                 value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
+                onChange={e => { setSearchQuery(e.target.value); setShowSearch(true) }}
                 onFocus={() => setShowSearch(true)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && searchResults.length > 0) handleSelectTool(searchResults[0].href)
+                  if (e.key === 'Escape') setShowSearch(false)
+                }}
                 style={{
                   width: '100%',
                   padding: '8px 14px 8px 34px',
@@ -459,8 +459,12 @@ export default function NavBar() {
                       </button>
                     ))
                   ) : (
-                    <div style={{ padding: '14px', fontSize: '13px', color: '#94a3b8', textAlign: 'center' }}>
-                      No tools found for &quot;{searchQuery}&quot;
+                    <div role="status" style={{ padding: '14px', fontSize: '13px', color: '#64748b', textAlign: 'center', lineHeight: 1.5 }}>
+                      No tools match &quot;{searchQuery}&quot;.{' '}
+                      <Link href="/all-tools" onClick={() => { setSearchQuery(''); setShowSearch(false); setMobileOpen(false) }}
+                        style={{ color: '#E85D04', fontWeight: 600, textDecoration: 'underline' }}>
+                        Browse all {TOOL_COUNT_LABEL} tools
+                      </Link>
                     </div>
                   )}
                 </div>

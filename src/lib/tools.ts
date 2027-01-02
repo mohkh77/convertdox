@@ -301,10 +301,20 @@ export function getPopularTools(): Tool[] {
 
 const wordsOf = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 
+// Everyday words for what a tool does that its title and description don't use. A query word also
+// matches when one of these alternatives starts a word of the tool ("shrink image" finds Compress Image).
+const SEARCH_SYNONYMS: Record<string, string[]> = {
+  shrink: ['compress', 'reduce', 'resize'],
+  smaller: ['compress', 'reduce', 'resize'],
+  reduce: ['compress'],
+  combine: ['merge'],
+  join: ['merge'],
+}
+
 /**
- * Tools where every word of `query` starts a word of the tool's title, description, category
- * name or URL ("pdf word" finds PDF to Word but not "password"; "bg" finds /bg-remove).
- * Title matches come first, then registry order.
+ * Tools where every word of `query` (or one of its SEARCH_SYNONYMS) starts a word of the tool's title,
+ * description, category name or URL ("pdf word" finds PDF to Word but not "password"; "bg" finds
+ * /bg-remove). Title matches come first, then registry order. The home page and the NavBar both use it.
  */
 export function searchTools(query: string): Tool[] {
   const q = query.trim().toLowerCase()
@@ -313,7 +323,7 @@ export function searchTools(query: string): Tool[] {
   const joined = words.length > 1 ? words.join('') : '' // "Wi-Fi" also tries "wifi", "e mail" "email"
   const matches = (text: string) => {
     const textWords = wordsOf(text)
-    return words.every(w => textWords.some(tw => tw.startsWith(w))) ||
+    return words.every(w => [w, ...(SEARCH_SYNONYMS[w] ?? [])].some(alt => textWords.some(tw => tw.startsWith(alt)))) ||
       (joined !== '' && textWords.some(tw => tw.startsWith(joined)))
   }
   const rank = (title: string) =>

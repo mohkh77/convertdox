@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import NavBar from '@/components/NavBar'
 import { TOOLS, CATS, POPULAR_TOOL_HREFS, TOOL_COUNT, TOOL_COUNT_LABEL, toolCount } from '@/lib/tools'
 import { SITE_FILE_HANDLING } from '@/lib/file-handling'
 
@@ -43,6 +44,8 @@ const CATEGORIES = CATS.filter(cat => cat.id !== 'all').map(cat => {
 
 export default function AllToolsPage() {
   return (
+    <>
+    <NavBar />
     <div style={{ minHeight: '100vh', background: '#f8fafc', padding: '40px 20px' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
@@ -147,5 +150,6 @@ export default function AllToolsPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }

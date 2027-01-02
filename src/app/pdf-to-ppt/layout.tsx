@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'PDF to PowerPoint — Convert PDF to PPTX Free',
-  description: 'Convert PDF presentations to editable PowerPoint files online. Preserve slides and layout. Free PDF to PPTX converter.',
+  description: 'Convert a PDF to PowerPoint for free. Each slide contains an image of one PDF page.',
   alternates: { canonical: 'https://convertdox.com/pdf-to-ppt' },
   openGraph: {
     title: 'PDF to PowerPoint — Convert PDF to PPTX Free',

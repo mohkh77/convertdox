@@ -30,4 +30,22 @@ test('/convert does not claim a file was uploaded', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Choose a format to convert to' })).toBeVisible()
   await expect(page.getByText('✓ Selected')).toBeVisible()
   await expect(page.getByText('Uploaded', { exact: false })).toHaveCount(0)
+  await expect(page.getByText('Excel', { exact: true })).toHaveCount(0)
 })
+
+test('PDF to Excel offers alternatives without accepting uploads or indexing', async ({ page }) => {
+  await page.goto('/pdf-to-excel')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('not available yet')
+  await expect(page.locator('input[type="file"]')).toHaveCount(0)
+  const main = page.getByRole('main')
+  await expect(main.getByRole('link', { name: 'PDF to Word' })).toHaveAttribute('href', '/pdf-to-word')
+  await expect(main.getByRole('link', { name: 'PDF to Text' })).toHaveAttribute('href', '/pdf-to-text')
+})
+
+for (const path of ['/ai-resume-improver', '/ai-cover-letter']) {
+  test(`${path} asks users to check the facts`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.getByText(/Check every fact before using/)).toBeVisible()
+  })
+}

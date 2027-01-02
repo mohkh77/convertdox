@@ -14,7 +14,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakart
 const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap' })
 
 const previewImage = 'https://convertdox.com/og-image-v2.png'
-const previewAlt = 'ConvertDox — 180+ free file tools. PDF, images, documents, AI and calculators. No ads, no cookies, no sign-up.'
+const previewAlt = `ConvertDox — ${TOOL_COUNT_LABEL} free file tools. PDF, images, documents, AI and calculators. No ads, no cookies, no sign-up.`
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://convertdox.com'),

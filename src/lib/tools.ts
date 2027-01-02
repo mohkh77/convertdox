@@ -158,7 +158,6 @@ export const TOOLS: Tool[] = [
   { iconType:'pdf-protect',  title:'Protect PDF',          desc:'Password-protect PDF files',              href:'/protect-pdf',                 cat:'pdf', processing:'server' },
   { iconType:'pdf-info',     title:'PDF Info',             desc:'Page count and PDF metadata',             href:'/pdf-info',                    cat:'pdf', processing:'server' },
   { iconType:'pdf-text',     title:'Extract PDF Text',     desc:'Get text content from PDF',               href:'/pdf-to-text',                 cat:'pdf', processing:'server' },
-  { iconType:'pdf-excel',    title:'PDF to Excel',         desc:'Convert PDF to spreadsheet',              href:'/pdf-to-excel',                cat:'pdf', processing:'server' },
   { iconType:'excel-pdf',    title:'Excel to PDF',         desc:'Convert spreadsheet to PDF',              href:'/excel-to-pdf',                cat:'pdf', processing:'server' },
   { iconType:'pdf-ppt',      title:'PDF to PowerPoint',    desc:'Convert PDF to slides',                   href:'/pdf-to-ppt',                  cat:'pdf', processing:'server' },
   { iconType:'ppt-pdf',      title:'PowerPoint to PDF',    desc:'Convert slides to PDF',                   href:'/ppt-to-pdf',                  cat:'pdf', processing:'server' },
@@ -247,14 +246,13 @@ export const TOOLS: Tool[] = [
 ]
 
 // Single source of truth for the tool count shown anywhere on the site (titles, meta, footer, ...).
-// TOOL_COUNT is exact; TOOL_COUNT_LABEL rounds down to the nearest 10 ("180+") so it stays true as tools are added.
 export const TOOL_COUNT = TOOLS.length
 
 /** Number of registered tools in the given categories (ids from CATS). */
 export function toolCount(...cats: string[]): number {
   return TOOLS.filter(t => cats.includes(t.cat)).length
 }
-export const TOOL_COUNT_LABEL = `${Math.floor(TOOL_COUNT / 10) * 10}+`
+export const TOOL_COUNT_LABEL = String(TOOL_COUNT)
 
 export const COMING: ComingTool[] = [
   { icon:'📄', title:'PDF to Word',         desc:'Convert PDF to editable Word' },

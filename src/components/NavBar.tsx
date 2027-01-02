@@ -52,7 +52,6 @@ const MEGA_MENU: MegaMenu = {
         { name: 'PDF to JPG', href: '/pdf-to-jpg' },
         { name: 'PDF to PNG', href: '/pdf-to-png' },
         { name: 'PDF to Word', href: '/pdf-to-word' },
-        { name: 'PDF to Excel', href: '/pdf-to-excel' },
         { name: 'PDF to PowerPoint', href: '/pdf-to-ppt' },
         { name: 'PDF to Text', href: '/pdf-to-text' },
       ]},

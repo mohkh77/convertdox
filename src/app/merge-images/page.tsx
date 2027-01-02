@@ -6,7 +6,8 @@ import { FILE_HANDLING } from '@/lib/file-handling'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
-const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp']
+// The server (sharp) can't read BMP, so it isn't offered.
+const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 
 export default function MergeImagesPage() {
   const [files, setFiles] = useState<File[]>([])
@@ -19,7 +20,7 @@ export default function MergeImagesPage() {
   const handleFiles = (newFiles: FileList | null) => {
     if (!newFiles) return
     const imgs = Array.from(newFiles).filter(f => ACCEPTED_TYPES.includes(f.type))
-    if (imgs.length !== newFiles.length) setError('Only image files (JPG, PNG, WebP, GIF, BMP) are accepted')
+    if (imgs.length !== newFiles.length) setError('Only JPG, PNG, WebP and GIF images are accepted')
     else setError('')
     setFiles(prev => [...prev, ...imgs])
     setSuccess(false)
@@ -42,7 +43,7 @@ export default function MergeImagesPage() {
       const formData = new FormData()
       files.forEach(f => formData.append('files', f))
       formData.append('direction', direction)
-      const res = await fetch(`${BACKEND_URL}/api/images/merge`, { method: 'POST', body: formData })
+      const res = await fetch(`${BACKEND_URL}/api/image/merge`, { method: 'POST', body: formData })
       if (!res.ok) {
         const data = await res.json().catch(() => ({ error: 'Unknown error' })) as { error?: string }
         throw new Error(data.error ?? `Server error: ${res.status}`)
@@ -131,7 +132,7 @@ export default function MergeImagesPage() {
           <button style={{ background:'#E85D04', color:'white', padding:'12px 32px', borderRadius:'10px', border:'none', fontSize:'14px', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>
             Select Images
           </button>
-          <div style={{ fontSize:'12px', color:'#94a3b8', marginTop:'12px' }}>JPG, PNG, WebP, GIF, BMP · Max 20 MB each · Up to 20 images</div>
+          <div style={{ fontSize:'12px', color:'#94a3b8', marginTop:'12px' }}>JPG, PNG, WebP, GIF · Max 20 MB each · Up to 20 images</div>
           <input ref={fileInputRef} type="file" accept="image/*" multiple style={{ display:'none' }}
             onChange={e => handleFiles(e.target.files)} />
         </div>
@@ -236,11 +237,11 @@ export default function MergeImagesPage() {
         <section>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
-            { q:'What image formats are supported?', a:'JPG, PNG, WebP, GIF, and BMP are all supported. You can mix formats in a single merge.' },
+            { q:'What image formats are supported?', a:'JPG, PNG, WebP and GIF are supported. You can mix formats in a single merge.' },
             { q:'What is the difference between vertical and horizontal?', a:'Vertical stacks images top to bottom into a tall image. Horizontal places them side by side into a wide image.' },
             { q:'Is there a file size limit?', a:'Each image can be up to 20 MB. You can merge up to 20 images in one go.' },
             { q:'Are my files kept private?', a:`Yes. Files are sent over HTTPS and processed immediately. ${FILE_HANDLING.server}` },
-            { q:'What format is the output?', a:'The merged image is returned as a PNG to preserve quality across all input formats.' },
+            { q:'What format is the output?', a:'The merged image is a high-quality JPG. Transparent areas become white.' },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
               <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>

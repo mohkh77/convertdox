@@ -51,7 +51,7 @@ export default function QRToolsPage() {
           <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>Generate QR codes — no account, no watermarks, completely free.</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '20px', maxWidth: '640px', margin: '0 auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(300px,100%),1fr))', gap: '20px', maxWidth: '640px', margin: '0 auto' }}>
           {QR_TOOLS.map(tool => (
             <a key={tool.href} href={tool.href}
               style={{ background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '24px', textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: '12px', boxShadow: '0 2px 8px rgba(15,42,74,0.04)' }}>

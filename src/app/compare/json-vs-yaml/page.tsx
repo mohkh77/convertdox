@@ -155,7 +155,7 @@ users:
         </ul>
 
         <h2 style={H2}>Pros & Cons</h2>
-        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'16px',marginBottom:'24px' }}>
+        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(280px,100%),1fr))',gap:'16px',marginBottom:'24px' }}>
           <div style={{ background:'#f0fdf4',border:'1.5px solid #bbf7d0',borderRadius:'12px',padding:'18px' }}>
             <h3 style={{ ...H3,marginTop:0,color:'#166534' }}>JSON — Pros</h3>
             <ul style={UL}>

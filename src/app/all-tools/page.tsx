@@ -97,7 +97,7 @@ export default function AllToolsPage() {
               <p style={{ fontSize: '16px', color: '#64748b' }}>{category.description}</p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px,100%), 1fr))', gap: '12px' }}>
               {category.tools.map(tool => (
                 <Link
                   key={tool.href}

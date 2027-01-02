@@ -127,7 +127,7 @@ export default function MarkdownCheatsheetPage() {
         {/* Cheatsheet */}
         <h2 style={{ fontFamily: "var(--font-grotesk),system-ui,sans-serif", fontSize: '22px', fontWeight: 700, color: '#0F2A4A', marginBottom: '20px' }}>Interactive Cheatsheet</h2>
         <p style={{ color: '#64748b', fontSize: '14px', marginBottom: '20px' }}>Click &quot;Insert&quot; to add any syntax to the editor above.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(320px,1fr))', gap: '16px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(320px,100%),1fr))', gap: '16px' }}>
           {CHEATSHEET.map(cat => (
             <div key={cat.category} style={{ background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '18px' }}>
               <div style={{ fontWeight: 700, color: '#0F2A4A', marginBottom: '12px', fontSize: '15px' }}>{cat.category}</div>

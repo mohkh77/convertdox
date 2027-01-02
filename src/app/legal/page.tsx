@@ -33,7 +33,7 @@ export default function LegalHub() {
         </div>
       </div>
       <main style={{ maxWidth:'900px', margin:'40px auto 80px', padding:'0 24px' }}>
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(260px,1fr))', gap:'16px' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(min(260px,100%),1fr))', gap:'16px' }}>
           {LINKS.map(l => (
             <Link key={l.href} href={l.href} style={{ background:'white', border:'1.5px solid #e2e8f0', borderRadius:'16px', padding:'24px', textDecoration:'none', display:'flex', flexDirection:'column', gap:'8px' }}>
               <div style={{ fontSize:'28px' }}>{l.icon}</div>

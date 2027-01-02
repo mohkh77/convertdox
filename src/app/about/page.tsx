@@ -53,7 +53,7 @@ export default function AboutPage() {
           <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#0F2A4A', marginBottom: '24px', fontFamily: "var(--font-grotesk),system-ui,sans-serif" }}>
             What ConvertDox Offers
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: '20px' }}>
             <Category icon="📄" title="PDF Tools" count={`${toolCount('pdf')} tools`}
               items="Merge, Split, Compress, Rotate, Convert PDF↔Word/Excel/PowerPoint/JPG, Sign, Annotate, Page Numbers, Unlock, Protect, and more" />
             <Category icon="🖼️" title="Image Tools" count={`${toolCount('image')} tools`}

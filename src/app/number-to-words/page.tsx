@@ -197,7 +197,7 @@ export default function NumberToWordsPage() {
         )}
 
         {/* Info section */}
-        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'16px',marginTop:'40px' }}>
+        <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(260px,100%),1fr))',gap:'16px',marginTop:'40px' }}>
           {[
             { title:'Supported Range', body:'Numbers from -999,999,999,999 to 999,999,999,999 (negative billions to positive billions).' },
             { title:'Decimal Support', body:'Enter decimals like 3.14 and each digit after the point is spelled individually: "Three Point One Four".' },

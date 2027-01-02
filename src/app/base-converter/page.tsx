@@ -83,7 +83,7 @@ export default function BaseConverterPage() {
           </div>
         </div>
 
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))', gap:'12px' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(min(280px,100%),1fr))', gap:'12px' }}>
           {BASES.map(({ label, base, prefix }) => {
             const result = isValid ? decimal!.toString(base).toUpperCase() : '—'
             const displayVal = isValid ? `${prefix}${result}` : '—'

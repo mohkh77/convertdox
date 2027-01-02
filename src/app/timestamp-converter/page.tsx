@@ -127,7 +127,7 @@ export default function TimestampConverterPage() {
         </div>
 
         {formats.length > 0 && (
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))', gap:'12px' }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(min(280px,100%),1fr))', gap:'12px' }}>
             {formats.map(({ label, value }) => (
               <div key={label} style={{ background:'white', border:'1.5px solid #e2e8f0', borderRadius:'14px', padding:'16px' }}>
                 <div style={{ fontSize:'12px', fontWeight:700, color:'#64748b', textTransform:'uppercase' as const, letterSpacing:'0.5px', marginBottom:'6px' }}>{label}</div>

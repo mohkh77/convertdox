@@ -1340,7 +1340,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'32px' }}>
+          <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(280px,100%),1fr))',gap:'32px' }}>
 
             <div style={{ textAlign:'center',padding:'8px' }}>
               <div style={{ width:'72px',height:'72px',background:'#0F2A4A',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 20px' }}>

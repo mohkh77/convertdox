@@ -207,7 +207,7 @@ export default function CalculatorsPage() {
           <p style={{ fontSize: '15px', color: '#64748b', margin: 0 }}>{CALC_TOOLS.length} free calculators and converters for everyday maths and measurements.</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(300px,100%),1fr))', gap: '20px' }}>
           {CALC_TOOLS.map(tool => (
             <a key={tool.href} href={tool.href}
               style={{ background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '24px', textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: '12px', boxShadow: '0 2px 8px rgba(15,42,74,0.04)' }}>

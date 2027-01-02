@@ -168,7 +168,7 @@ export default function RegexTesterPage() {
         </button>
         {showCheat && (
           <div style={{ marginTop: '12px', background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '16px' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(260px,100%),1fr))', gap: '8px' }}>
               {CHEAT_SHEET.map(({ pattern: p, desc }) => (
                 <div key={p} style={{ display: 'flex', gap: '10px', alignItems: 'center', padding: '6px 8px', background: 'white', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
                   <code style={{ color: '#E85D04', fontWeight: 700, fontSize: '14px', minWidth: '60px' }}>{p}</code>

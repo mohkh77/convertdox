@@ -15,7 +15,6 @@ function walk(dir, out = []) {
   return out
 }
 const files = [...walk(path.join(ROOT, 'src')), ...walk(path.join(ROOT, 'content'))]
-  .filter(f => !f.includes(`${path.sep}bg-remove${path.sep}`))
 const rel = f => path.relative(ROOT, f)
 
 // Lines where the phrase is true and not about our speed (a computed result, a fact about other software).
@@ -140,4 +139,12 @@ test('PDF to PDF/A names PDF/A-2b and points to a validator', () => {
   assert.match(page, /Can every PDF be converted\?', a:'No\./)
   assert.match(page, /legal or official use, check it with a PDF\/A validator/)
   assert.match(layout, /PDF\/A-2b/)
+  assert.match(page, /form fields become plain text and marks on the page/i)
+  assert.match(page, /cannot be filled in/)
+})
+
+test('the claims checks cover every page, Background Remover included', () => {
+  assert.ok(files.some(f => f.endsWith(path.join('bg-remove', 'layout.tsx'))), 'src/app/bg-remove is not scanned')
+  const bg = fs.readFileSync(path.join(ROOT, 'src/app/bg-remove/layout.tsx'), 'utf8')
+  assert.doesNotMatch(bg, /in seconds/i)
 })

@@ -107,3 +107,23 @@ test('the About page says "$0 · Free to Use" and "Free to Use: no sign-up and n
   assert.match(about, /<StatCard number="\$0" label="Free to Use" \/>/)
   assert.match(about, /<Feature icon="🆓" title="Free to Use"\s+text="No sign-up and no credit card\." \/>/)
 })
+
+// Merging is limited to 20 PDFs, 100 MB each and 300 MB in total (backend src/routes/pdf.ts).
+test('Merge PDF states its real limits', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'src/app/merge-pdf/page.tsx'), 'utf8')
+  assert.doesNotMatch(page, /as many PDFs as you need/i)
+  const noPageLimit = page.split('\n').filter(l => /no page limit/i.test(l))
+  assert.ok(noPageLimit.length > 0)
+  for (const line of noPageLimit) {
+    assert.match(line, /20 PDFs/, `"no page limit" without the file limit: ${line.trim().slice(0, 80)}`)
+    assert.match(line, /100 MB/, `"no page limit" without the size limit: ${line.trim().slice(0, 80)}`)
+    assert.match(line, /\$\{MERGE_MAX_TOTAL_MB\} MB|300 MB/, `"no page limit" without the total limit: ${line.trim().slice(0, 80)}`)
+  }
+})
+
+test('the merge blog post gives ConvertDox\'s real limits', () => {
+  const post = fs.readFileSync(path.join(ROOT, 'content/blog/how-to-merge-pdfs.mdx'), 'utf8')
+  assert.doesNotMatch(post, /No file count limit/i)
+  assert.doesNotMatch(post, /ConvertDox: No hard limit/i)
+  assert.match(post, /ConvertDox: up to 20 PDFs at once, 100 MB each and 300 MB in total/)
+})

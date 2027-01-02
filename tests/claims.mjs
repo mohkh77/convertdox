@@ -127,3 +127,17 @@ test('the merge blog post gives ConvertDox\'s real limits', () => {
   assert.doesNotMatch(post, /ConvertDox: No hard limit/i)
   assert.match(post, /ConvertDox: up to 20 PDFs at once, 100 MB each and 300 MB in total/)
 })
+
+// The backend converts with Ghostscript -dPDFA=2, and not every PDF can be made compliant.
+test('PDF to PDF/A names PDF/A-2b and points to a validator', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'src/app/pdf-to-pdfa/page.tsx'), 'utf8')
+  const layout = fs.readFileSync(path.join(ROOT, 'src/app/pdf-to-pdfa/layout.tsx'), 'utf8')
+  for (const src of [page, layout]) {
+    assert.doesNotMatch(src, /output PDF\/A-1b|PDF\/A-1b, which/i)
+    assert.doesNotMatch(src, /Ensure long-term|render(s)? identically|meet the PDF\/A standard|archive-ready/i)
+  }
+  assert.match(page, /We output PDF\/A-2b/)
+  assert.match(page, /Can every PDF be converted\?', a:'No\./)
+  assert.match(page, /legal or official use, check it with a PDF\/A validator/)
+  assert.match(layout, /PDF\/A-2b/)
+})

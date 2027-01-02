@@ -202,7 +202,7 @@ export default function PasswordGeneratorPage() {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         'name': 'Password Generator',
-        'description': 'Cryptographically secure password generator. Client-side, customizable length and character classes, free forever.',
+        'description': 'Cryptographically secure password generator. Client-side, customizable length and character classes, free to use.',
         'url': 'https://convertdox.com/password-generator',
         'applicationCategory': 'UtilityApplication',
         'operatingSystem': 'Any',

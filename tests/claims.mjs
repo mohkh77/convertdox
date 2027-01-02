@@ -87,3 +87,23 @@ test('the invoice generator does not promise a discount field it lacks', () => {
   assert.doesNotMatch(src, /setDiscount|discount\s*[:=]/i)
   assert.deepEqual(src.split('\n').filter(l => /discount/i.test(l) && !/There is no discount field/.test(l)), [])
 })
+
+// Paid features may come later, so no page promises the tools stay free or rules out paid options.
+// What is true today stays: the tools are free, with no sign-up and no ads.
+const FREE_PROMISES = /free forever|forever free|always free|100% free forever|no premium tiers?|paywalls?|no hidden (fees|costs)|free for everyone|maintained as completely free|premium tiers?\b/i
+
+test('no promise that the tools stay free forever', () => {
+  const hits = []
+  for (const f of files) {
+    fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      if (FREE_PROMISES.test(line)) hits.push(`${rel(f)}:${i + 1}`)
+    })
+  }
+  assert.deepEqual(hits, [])
+})
+
+test('the About page says "$0 · Free to Use" and "Free to Use: no sign-up and no credit card"', () => {
+  const about = fs.readFileSync(path.join(ROOT, 'src/app/about/page.tsx'), 'utf8')
+  assert.match(about, /<StatCard number="\$0" label="Free to Use" \/>/)
+  assert.match(about, /<Feature icon="🆓" title="Free to Use"\s+text="No sign-up and no credit card\." \/>/)
+})

@@ -173,7 +173,7 @@ export default function Page() {
         <div style={{ background:'linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 100%)',border:'1.5px solid #FED7AA',borderRadius:'16px',padding:'28px',marginTop:'40px',textAlign:'center' }}>
           <div style={{ fontSize:'32px',marginBottom:'8px' }}>🔒</div>
           <h3 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif",fontSize:'22px',fontWeight:800,color:'#0F2A4A',margin:'0 0 8px' }}>Generate a Strong Password Now</h3>
-          <p style={{ fontSize:'15px',color:'#64748b',margin:'0 0 18px' }}>Cryptographically secure, fully client-side, free forever.</p>
+          <p style={{ fontSize:'15px',color:'#64748b',margin:'0 0 18px' }}>Cryptographically secure, fully client-side, free to use.</p>
           <a href="/password-generator" style={{ display:'inline-block',background:'#E85D04',color:'white',padding:'12px 26px',borderRadius:'10px',fontSize:'15px',fontWeight:700,textDecoration:'none' }}>Open Password Generator →</a>
         </div>
 

@@ -1448,7 +1448,7 @@ export default function HomePage() {
                 { icon:'🛡', title:'Auto-Delete', desc:SITE_FILE_HANDLING_SHORT },
                 { icon:'🙅', title:'No Account', desc:'No sign-up needed' },
                 { icon:'🌍', title:'Global Edge', desc:'Served worldwide by Vercel' },
-                { icon:'🆓', title:'Always Free', desc:'No hidden fees' },
+                { icon:'🆓', title:'Free to Use', desc:'No credit card needed' },
               ].map(b => (
                 <div key={b.title} className="cdx-badge" style={{ background:'#f8fafc',border:'1.5px solid #e2e8f0',borderRadius:'12px',padding:'16px 12px',textAlign:'center' }}>
                   <div style={{ fontSize:'28px',marginBottom:'6px' }}>{b.icon}</div>

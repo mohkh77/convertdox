@@ -209,7 +209,7 @@ export default function InvoiceGeneratorPage() {
           'Add your client\'s name and billing information',
           'Set an invoice number and the invoice and due dates',
           'List each item or service with its description, quantity, and price',
-          'Add any tax, discount, or notes, then review the calculated total',
+          'Add a tax rate and any notes, then review the calculated total',
           'Download your finished invoice, ready to send to your client',
         ]}
         useCases={[
@@ -232,7 +232,7 @@ export default function InvoiceGeneratorPage() {
           { question: 'Is the invoice generator free?', answer: 'Yes, completely free with no signup and no watermark on your invoice.' },
           { question: 'Do I need an account?', answer: 'No. You can create and download an invoice without registering. You enter your details directly into the tool.' },
           { question: 'What should an invoice include?', answer: 'A professional invoice includes your business details, the client\'s details, a unique invoice number, the invoice and due dates, an itemized list of goods or services, the total due, and payment terms.' },
-          { question: 'Can I add tax and discounts?', answer: 'Yes. You can add tax and discounts, and the tool calculates the adjusted total for you.' },
+          { question: 'Can I add tax?', answer: 'Yes. Enter a tax rate as a percentage and the tool adds the tax to the total for you. There is no discount field.' },
           { question: 'Can I use this for my business legally?', answer: 'Yes, the invoices are free for personal and commercial use. Note that specific invoicing and tax requirements vary by country — check your local rules or consult an accountant if unsure.' },
           { question: 'How do I send the invoice?', answer: 'Download the finished invoice and send it to your client by email or your preferred method.' },
         ]}

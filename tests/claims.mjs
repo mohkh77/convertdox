@@ -74,3 +74,16 @@ test('speech tools say the browser may send audio or text to its maker', () => {
     assert.equal(TOOLS.find(t => t.href === `/${page}`).thirdParty, true)
   }
 })
+
+test('no unlimited-use claims: the AI tools allow 20 uses a day', () => {
+  const about = fs.readFileSync(path.join(ROOT, 'src/app/about/page.tsx'), 'utf8')
+  assert.doesNotMatch(about, /number="∞"/)
+  assert.match(about, /<StatCard number="20" label="AI Tool Uses Per Day" \/>/)
+})
+
+test('the invoice generator does not promise a discount field it lacks', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'src/app/invoice-generator/page.tsx'), 'utf8')
+  // If a discount field is added, this claim check can go.
+  assert.doesNotMatch(src, /setDiscount|discount\s*[:=]/i)
+  assert.deepEqual(src.split('\n').filter(l => /discount/i.test(l) && !/There is no discount field/.test(l)), [])
+})

@@ -45,7 +45,7 @@ export default function AboutPage() {
           <StatCard number={TOOL_COUNT_LABEL} label="Free Tools" />
           <StatCard number="100%" label="Free Forever" />
           <StatCard number="1 hour" label="Max File Storage" />
-          <StatCard number="∞" label="Uses Per Day" />
+          <StatCard number="20" label="AI Tool Uses Per Day" />
         </div>
 
         {/* What We Offer */}

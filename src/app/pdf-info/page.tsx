@@ -5,19 +5,21 @@ import TrustStrip from '@/components/TrustStrip'
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://convertdox-backend-production.up.railway.app'
 
+// What /api/pdf/info returns: pages, title, author, creator and sizeKB. The other fields are shown
+// only if the backend starts sending them.
 interface PdfInfo {
   pages?: number
   title?: string
   author?: string
-  subject?: string
   creator?: string
+  sizeKB?: number
+  subject?: string
   producer?: string
   creationDate?: string
   modDate?: string
-  fileSize?: number
-  encrypted?: boolean
-  [key: string]: unknown
 }
+
+const ENCRYPTED_MESSAGE = 'This PDF is password-protected, so its details can\'t be read. Remove the password with Unlock PDF first, then try again.'
 
 export default function PdfInfoPage() {
   const [file, setFile] = useState<File | null>(null)
@@ -41,7 +43,8 @@ export default function PdfInfoPage() {
       const res = await fetch(`${BACKEND_URL}/api/pdf/info`, { method: 'POST', body: formData })
       if (!res.ok) {
         const data = await res.json().catch(() => ({ error: 'Unknown error' })) as { error?: string }
-        throw new Error(data.error ?? `Server error: ${res.status}`)
+        // pdf-lib refuses encrypted files with a long technical message.
+        throw new Error(/encrypt/i.test(data.error ?? '') ? ENCRYPTED_MESSAGE : (data.error ?? `Server error: ${res.status}`))
       }
       const data = await res.json() as PdfInfo
       setInfo(data)
@@ -54,17 +57,18 @@ export default function PdfInfoPage() {
 
   const fmt = (b: number) => b < 1_048_576 ? `${(b / 1024).toFixed(1)} KB` : `${(b / 1_048_576).toFixed(1)} MB`
 
+  const optional = (label: string, value: string | undefined, icon: string) => (value ? [{ label, value, icon }] : [])
   const infoCards = info ? [
     { label: 'Pages', value: info.pages ?? '—', icon: '📄' },
-    { label: 'File Size', value: info.fileSize ? fmt(info.fileSize) : fmt(file?.size ?? 0), icon: '💾' },
-    { label: 'Encrypted', value: info.encrypted ? 'Yes' : 'No', icon: '🔒' },
-    { label: 'Title', value: (info.title as string) || '—', icon: '📝' },
-    { label: 'Author', value: (info.author as string) || '—', icon: '👤' },
-    { label: 'Subject', value: (info.subject as string) || '—', icon: '🏷️' },
-    { label: 'Creator', value: (info.creator as string) || '—', icon: '🛠' },
-    { label: 'Producer', value: (info.producer as string) || '—', icon: '⚙️' },
-    { label: 'Created', value: (info.creationDate as string) || '—', icon: '📅' },
-    { label: 'Modified', value: (info.modDate as string) || '—', icon: '✏️' },
+    // The browser knows the exact size; sizeKB is the backend's rounded figure.
+    { label: 'File Size', value: file ? fmt(file.size) : info.sizeKB !== undefined ? `${info.sizeKB} KB` : '—', icon: '💾' },
+    { label: 'Title', value: info.title || '—', icon: '📝' },
+    { label: 'Author', value: info.author || '—', icon: '👤' },
+    { label: 'Creator', value: info.creator || '—', icon: '🛠' },
+    ...optional('Subject', info.subject, '🏷️'),
+    ...optional('Producer', info.producer, '⚙️'),
+    ...optional('Created', info.creationDate, '📅'),
+    ...optional('Modified', info.modDate, '✏️'),
   ] : []
 
   return (
@@ -75,7 +79,7 @@ export default function PdfInfoPage() {
           <div style={{ width:'56px', height:'56px', background:'rgba(232,93,4,0.2)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>ℹ️</div>
           <div>
             <h1 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'clamp(24px,3vw,36px)', fontWeight:800, color:'white', margin:0 }}>PDF Info</h1>
-            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>Inspect metadata — pages, author, creation date, encryption, and more</p>
+            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'15px', margin:'6px 0 0' }}>See the page count, title, author, creator app and file size of any PDF</p>
           </div>
         </div>
       </div>
@@ -137,9 +141,9 @@ export default function PdfInfoPage() {
         <section>
           <h2 style={{ fontFamily:"var(--font-grotesk),system-ui,sans-serif", fontSize:'26px', fontWeight:800, color:'#0F2A4A', marginBottom:'16px' }}>Frequently Asked Questions</h2>
           {[
-            { q:'What information is shown?', a:'Page count, file size, encryption status, title, author, subject, creator application, PDF producer, creation date, and modification date.' },
+            { q:'What information is shown?', a:'Page count, file size, title, author, and the app that created the PDF. If the PDF has no title or author, it shows Untitled or Unknown.' },
             { q:'Is the PDF uploaded to a server?', a:'Yes — it is sent over HTTPS to extract metadata, then immediately deleted. No content is stored.' },
-            { q:'Can it read encrypted PDFs?', a:'Basic metadata like page count can often be read without a password. Full metadata requires the correct password.' },
+            { q:'Can it read password-protected PDFs?', a:'No. Remove the password with Unlock PDF first, then check the unlocked file here.' },
           ].map(faq => (
             <details key={faq.q} style={{ background:'#f8fafc', border:'1.5px solid #e2e8f0', borderRadius:'10px', padding:'14px 18px', marginBottom:'8px' }}>
               <summary style={{ fontSize:'15px', fontWeight:600, color:'#0F2A4A', cursor:'pointer' }}>{faq.q}</summary>

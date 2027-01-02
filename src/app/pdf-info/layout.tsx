@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'PDF Info — View PDF Metadata & Properties Free',
-  description: 'View PDF metadata, file properties, page count, author, and creation date. Free online PDF inspector, no signup.',
+  description: 'View the page count, title, author, creator app and file size of a PDF. Free online PDF inspector, no signup.',
   alternates: { canonical: 'https://convertdox.com/pdf-info' },
   openGraph: {
     title: 'PDF Info — View PDF Metadata & Properties Free',

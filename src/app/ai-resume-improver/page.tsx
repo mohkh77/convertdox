@@ -68,6 +68,10 @@ export default function ResumeImprover() {
             {loading ? '⏳ Improving…' : '📄 Improve Resume'}
           </button>
 
+          <p style={{ marginTop:'12px', fontSize:'14px', color:'#475569' }}>
+            Check every fact before using the AI-generated text.
+          </p>
+
           {error && <div role="alert" style={{ marginTop:'20px', padding:'14px 18px', background:'#FEF2F2', border:'1.5px solid #FECACA', borderRadius:'10px', color:'#DC2626', fontSize:'14px', fontWeight:600 }}>⚠️ {error}</div>}
 
           {result && (

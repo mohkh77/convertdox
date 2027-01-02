@@ -9,7 +9,7 @@ import { SITE_FILE_HANDLING, SITE_FILE_HANDLING_SHORT } from '@/lib/file-handlin
 
 const ICON_COLORS: Record<string, string> = {
   'pdf-unlock':'#DC2626','pdf-protect':'#16A34A','pdf-info':'#3B82F6',
-  'pdf-text':'#0EA5E9','pdf-excel':'#16A34A','excel-pdf':'#DC2626',
+  'pdf-text':'#0EA5E9','excel-pdf':'#DC2626',
   'pdf-ppt':'#D24726','ppt-pdf':'#DC2626','pdf-archive':'#64748b',
   'html-pdf':'#F59E0B','img-compress':'#3B82F6','img-resize':'#8B5CF6',
   'img-convert':'#06B6D4','img-crop':'#EC4899','img-rotate':'#F59E0B',

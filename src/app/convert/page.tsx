@@ -24,7 +24,6 @@ interface FormatOption {
 const FORMAT_OPTIONS: Record<string, FormatOption[]> = {
   pdf: [
     { id:'word',  name:'Word',       desc:'.docx file',        color:'#2B579A', icon:'W',   available:true, href:'/pdf-to-word' },
-    { id:'excel', name:'Excel',      desc:'.xlsx file',        color:'#217346', icon:'X',   available:true, href:'/pdf-to-excel' },
     { id:'jpg',   name:'JPG',        desc:'Image format',      color:'#F59E0B', icon:'J',   available:true, href:'/pdf-to-jpg' },
     { id:'png',   name:'PNG',        desc:'With transparency', color:'#64748b', icon:'P',   available:true, href:'/pdf-to-png' },
     { id:'pptx',  name:'PowerPoint', desc:'.pptx file',        color:'#D24726', icon:'PP',  available:true, href:'/pdf-to-ppt' },
